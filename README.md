@@ -1,1 +1,23 @@
-# aro-agents-for-copilot
+# Aro Agents for Copilot
+
+A VS Code extension that publishes Aro's advisor and specialist agents for GitHub Copilot Chat.
+
+## Structure
+
+- `agents/` - Markdown agent definitions.
+- `scripts/` - Validation and maintenance scripts.
+- `test/` - Tests for extension behavior.
+- `docs/` - Agent and routing documentation.
+
+## Dependencies
+
+The agent extension depends on [Aro Skills for Copilot](https://github.com/UtopikPrompt/aro-skills-for-copilot) and GitHub Copilot Chat.
+
+## Development
+
+```powershell
+npm install
+npm test
+npm run lint
+npm run package
+```

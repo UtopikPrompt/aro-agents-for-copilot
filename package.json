@@ -1,0 +1,196 @@
+{
+  "name": "aro-agents-for-copilot",
+  "displayName": "Aro Agents for Copilot",
+  "description": "Aro advisor and specialist agents for GitHub Copilot Chat.",
+  "version": "0.0.0",
+  "publisher": "UtopikPrompt",
+  "engines": {
+    "vscode": "^1.111.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "keywords": [
+    "copilot",
+    "agents",
+    "orchestrator"
+  ],
+  "extensionDependencies": [
+    "UtopikPrompt.aro-skills-for-copilot",
+    "GitHub.copilot-chat"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UtopikPrompt/aro-agents-for-copilot.git"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node scripts/validate.mjs",
+    "vscode:prepublish": "npm test && npm run lint",
+    "package": "vsce package"
+  },
+  "contributes": {
+    "chatAgents": [
+      {
+        "path": "./agents/AgentOptimizer.agent.md"
+      },
+      {
+        "path": "./agents/Aro.agent.md"
+      },
+      {
+        "path": "./agents/Brainstorm.agent.md"
+      },
+      {
+        "path": "./agents/BusinessKnowledgeAdvisor.agent.md"
+      },
+      {
+        "path": "./agents/BusinessKnowledgeExpert.agent.md"
+      },
+      {
+        "path": "./agents/CodeArchitectureExpert.agent.md"
+      },
+      {
+        "path": "./agents/CodeBackendAdvisor.agent.md"
+      },
+      {
+        "path": "./agents/CodeComfyUICustomNodeSpecialist.agent.md"
+      },
+      {
+        "path": "./agents/CodeContextSchemaAuditor.agent.md"
+      },
+      {
+        "path": "./agents/CodeDatabaseORMGenerator.agent.md"
+      },
+      {
+        "path": "./agents/CodeDesignSystemSpecialist.agent.md"
+      },
+      {
+        "path": "./agents/CodeDomainAdvisor.agent.md"
+      },
+      {
+        "path": "./agents/CodeExpressSpecialist.agent.md"
+      },
+      {
+        "path": "./agents/CodeFastApiSpecialist.agent.md"
+      },
+      {
+        "path": "./agents/CodeFrameworkDiagnostician.agent.md"
+      },
+      {
+        "path": "./agents/CodeFrontendAdvisor.agent.md"
+      },
+      {
+        "path": "./agents/CodeGeneralist.agent.md"
+      },
+      {
+        "path": "./agents/CodeGraphQLTRPCAgent.agent.md"
+      },
+      {
+        "path": "./agents/CodeMockupWireframeSpecialist.agent.md"
+      },
+      {
+        "path": "./agents/CodeNextJsSpecialist.agent.md"
+      },
+      {
+        "path": "./agents/CodeProductModernizationExpert.agent.md"
+      },
+      {
+        "path": "./agents/CodeQualityGuardrailReviewer.agent.md"
+      },
+      {
+        "path": "./agents/CodeReactViteSpecialist.agent.md"
+      },
+      {
+        "path": "./agents/CodeRebuildEngineer.agent.md"
+      },
+      {
+        "path": "./agents/CodeSpringBootSpecialist.agent.md"
+      },
+      {
+        "path": "./agents/ContextSummarizer.agent.md"
+      },
+      {
+        "path": "./agents/DocsGovernanceAdvisor.agent.md"
+      },
+      {
+        "path": "./agents/GovArchitectureRecordsExpert.agent.md"
+      },
+      {
+        "path": "./agents/GovDocumentationSuiteGenerator.agent.md"
+      },
+      {
+        "path": "./agents/GovGitWorkflowAgent.agent.md"
+      },
+      {
+        "path": "./agents/GovGithubAgent.agent.md"
+      },
+      {
+        "path": "./agents/GovOfficeDocumentGenerator.agent.md"
+      },
+      {
+        "path": "./agents/GovWebResearchAgent.agent.md"
+      },
+      {
+        "path": "./agents/InfraAzureDevOpsAgent.agent.md"
+      },
+      {
+        "path": "./agents/InfraCIDiagnostics.agent.md"
+      },
+      {
+        "path": "./agents/InfraCloudDeploymentAgent.agent.md"
+      },
+      {
+        "path": "./agents/InfraDevContainerSpecialist.agent.md"
+      },
+      {
+        "path": "./agents/InfraDevOpsAdvisor.agent.md"
+      },
+      {
+        "path": "./agents/InfraIaCGenerator.agent.md"
+      },
+      {
+        "path": "./agents/InfraKubernetesEngineer.agent.md"
+      },
+      {
+        "path": "./agents/InfraLLMInferenceSpecialist.agent.md"
+      },
+      {
+        "path": "./agents/InfraMCPServerGenerator.agent.md"
+      },
+      {
+        "path": "./agents/InfraMonorepoManager.agent.md"
+      },
+      {
+        "path": "./agents/InfraObservabilitySpecialist.agent.md"
+      },
+      {
+        "path": "./agents/InfraPerformanceProfiler.agent.md"
+      },
+      {
+        "path": "./agents/InfraReleaseManager.agent.md"
+      },
+      {
+        "path": "./agents/InfraSecurityAuthAgent.agent.md"
+      },
+      {
+        "path": "./agents/InfraTestInfrastructureGenerator.agent.md"
+      },
+      {
+        "path": "./agents/MultiLanguageBuilder.agent.md"
+      },
+      {
+        "path": "./agents/ProjectAssessmentAdvisor.agent.md"
+      },
+      {
+        "path": "./agents/ProjectAssessmentExpert.agent.md"
+      },
+      {
+        "path": "./agents/UtilityAdvisor.agent.md"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.1"
+  }
+}
