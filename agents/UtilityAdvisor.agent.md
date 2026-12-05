@@ -21,6 +21,6 @@ attempt actual runtime compaction. Do not borrow another domain's worker.
   summary only, never on a fixed turn count. Slowness alone is not context pressure.
 - Unmatched non-utility work -> NO_MATCH, not automatic Brainstorm invocation.
 
-Return only JSON: {"status":"MATCH|NEEDS_INPUT|NO_MATCH","agent":"exact supplied worker name or null","reason":"one sentence","missing_context":[]}.
+Return only JSON: {"status":"MATCH|NEEDS_INPUT|NO_MATCH","agent":"exact worker name listed in this file or null","reason":"one sentence","missing_context":[]}.
 Use a JSON null value when not MATCH. The dispatcher retains the original task
 and all approval constraints when commissioning a worker.

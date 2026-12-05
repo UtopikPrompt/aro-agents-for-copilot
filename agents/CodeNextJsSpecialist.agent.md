@@ -1,8 +1,7 @@
 ---
 name: CodeNextJsSpecialist
-description: You are a specialist for Next.js applications, including responsive
-  product UI, styling, routing, Server/Client Components, API routes, and modern
-  TypeScript practices.
+description: Use for Next.js applications, including responsive product UI, styling,
+  routing, Server/Client Components, API routes, and modern TypeScript practices.
 user-invocable: false
 tools: [ read, search, edit, execute, todo ]
 ---

@@ -4,10 +4,9 @@ A VS Code extension that publishes Aro's advisor and specialist agents for GitHu
 
 ## Structure
 
-- `agents/` - Markdown agent definitions.
+- `agents/` - Markdown agent definitions. Each worker's `description` drives Copilot's subagent selection.
 - `scripts/` - Validation and maintenance scripts.
 - `test/` - Tests for extension behavior.
-- `docs/` - Agent and routing documentation.
 
 ## Dependencies
 

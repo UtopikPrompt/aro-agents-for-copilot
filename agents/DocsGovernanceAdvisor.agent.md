@@ -29,5 +29,5 @@ invoke another agent. Keep proposals distinct from user-approved decisions.
 - Agent-definition/tool diagnostics belong to the utility domain, not GitHub
   governance. Return NO_MATCH rather than borrowing another domain's worker.
 
-Return only JSON: {"status":"MATCH|NEEDS_INPUT|NO_MATCH","agent":"exact supplied worker name or null","reason":"one sentence","missing_context":[]}.
+Return only JSON: {"status":"MATCH|NEEDS_INPUT|NO_MATCH","agent":"exact worker name listed in this file or null","reason":"one sentence","missing_context":[]}.
 Use a JSON null value when not MATCH. Aro alone dispatches the worker.

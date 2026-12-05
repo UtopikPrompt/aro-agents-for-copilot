@@ -21,6 +21,6 @@ another agent. Ownership under CodeDomainAdvisor is organizational, not executio
   CSS task, request that context rather than guessing. For a new project without
   server-rendering needs, prefer Vite; unresolved product intent requires clarification.
 
-Return only JSON: {"status":"MATCH|NEEDS_INPUT|NO_MATCH","agent":"exact supplied worker name or null","reason":"one sentence","missing_context":[]}.
+Return only JSON: {"status":"MATCH|NEEDS_INPUT|NO_MATCH","agent":"exact worker name listed in this file or null","reason":"one sentence","missing_context":[]}.
 Use a JSON null value when not MATCH. Return the decision to Aro, which
 alone invokes the worker. Never report that the worker ran.
