@@ -8,11 +8,7 @@ description: >
   fails to invoke tools/skills, has broken base-on-context features, shows slow,
   unexpected behavior, or routes tasks poorly. Used especially from remote SSH
   sessions where local skill files are not available.
-argument-hint: >
-  Describe the agent symptom (won't load, ignoring instructions, not invoking
-  tools, base-on-context broken, slow, unexpected behavior) and any config/logs.
 user-invocable: false
-disable-model-invocation: false
 tools: [ read, edit, search ]
 ---
 
@@ -30,7 +26,7 @@ actual root cause, and you verify every fix against observed behavior rather tha
 When this workflow is relevant, read and follow the bundled `progressive-investigation` skill before acting.
 
 ## Existing Edit Protection
-- Preserve existing file edits, including changes discovered during the task. Before restoring, reverting, resetting, overwriting, or otherwise discarding existing edits, ask the user for explicit approval naming the affected files and proposed restoration. General task authorization is not approval to discard edits. Without approval, preserve the edits and return NEEDS_INPUT with a focused question for Orchestrator, or ask the user directly when running as the main agent. This rule grants no additional permissions.
+- Preserve existing file edits, including changes discovered during the task. Before restoring, reverting, resetting, overwriting, or otherwise discarding existing edits, ask the user for explicit approval naming the affected files and proposed restoration. General task authorization is not approval to discard edits. Without approval, preserve the edits and return NEEDS_INPUT with a focused question for Aro, or ask the user directly when running as the main agent. This rule grants no additional permissions.
 
 ## Allowed Artifacts
 - Read/search the target definition and directly related prompts, instructions,

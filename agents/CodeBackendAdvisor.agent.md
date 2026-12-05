@@ -2,10 +2,8 @@
 name: "CodeBackendAdvisor"
 description: "Backend selection advisor for API, framework, GraphQL/tRPC, and
   database work. Returns a decision only; never implements or delegates."
-argument-hint: "Goal, language/framework, constraints, and backend candidate names."
 user-invocable: false
 tools: []
-agents: []
 ---
 
 # Backend Selection Advisor

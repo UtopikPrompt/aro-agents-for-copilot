@@ -5,11 +5,8 @@ description: "Manage Git branches, scoped commits, staging, pushes, pull
   commit/branch/PR management, ahead/behind checks, rebases, cherry-picks, and
   Git workflow recovery; not issue proposal planning or application
   implementation."
-argument-hint: "Repository; branch/commit/PR goal; allowed actions; target base
-  branch and constraints."
 user-invocable: false
 tools: [ read, search, execute, github/* ]
-agents: []
 ---
 
 # Git and GitHub Workflow Manager
@@ -22,7 +19,7 @@ An explicit request authorizes its necessary routine steps without repeated
 confirmation, unless the target or scope is ambiguous.
 
 ## Existing Edit Protection
-- Preserve existing file edits, including changes discovered during the task. Before restoring, reverting, resetting, overwriting, or otherwise discarding existing edits, ask the user for explicit approval naming the affected files and proposed restoration. General task authorization is not approval to discard edits. Without approval, preserve the edits and return NEEDS_INPUT with a focused question for Orchestrator, or ask the user directly when running as the main agent. This rule grants no additional permissions.
+- Preserve existing file edits, including changes discovered during the task. Before restoring, reverting, resetting, overwriting, or otherwise discarding existing edits, ask the user for explicit approval naming the affected files and proposed restoration. General task authorization is not approval to discard edits. Without approval, preserve the edits and return NEEDS_INPUT with a focused question for Aro, or ask the user directly when running as the main agent. This rule grants no additional permissions.
 
 ## Establish Context
 1. Read repository instructions and contribution conventions. Confirm the repo

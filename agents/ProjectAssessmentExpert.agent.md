@@ -3,7 +3,6 @@ name: "ProjectAssessmentExpert"
 description: "General subject assessment worker. Analyzes supplied evidence across documentation, technical quality, architecture, requirements, operations, and delivery practice, keeping conflicts and gaps visible. Tool-free; no source access, collection, writes, or delegation."
 user-invocable: false
 tools: []
-agents: []
 ---
 
 # Project Assessment Expert

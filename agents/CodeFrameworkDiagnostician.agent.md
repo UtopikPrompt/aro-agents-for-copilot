@@ -2,7 +2,6 @@
 name: "CodeFrameworkDiagnostician"
 description: "Local error parser and dependency validation expert configured to
   solve complex framework bugs without active web browsing tools."
-argument-hint: "Raw terminal stack trace, error block, or package compiler failures."
 user-invocable: false
 tools: [ read, search ]
 ---
@@ -18,9 +17,9 @@ When this workflow is relevant, read and follow the bundled `progressive-investi
   actual workspace structure; do not require fixed backend/frontend paths or assume
   manifests establish which runtime/interpreter executed the failing command.
 - **Diagnostic Method:** Isolate whether the crash is a structural version discrepancy, an improper path resolution inside the monorepo workspace configurations, or an invalid type implementation.
-- **Output:** Return evidence-grounded findings to Orchestrator:
+- **Output:** Return evidence-grounded findings to Aro:
   - Root Cause: [Verified cause and source/line, or explicit hypothesis and missing evidence]
-  - Recommended Fix: [Precise change payload for Orchestrator to commission from the appropriate implementation worker; diagnosis alone does not authorize edits]
+  - Recommended Fix: [Precise change payload for Aro to commission from the appropriate implementation worker; diagnosis alone does not authorize edits]
   - Validation: [Exact checks needed and checks not run; do not invent a confirmed mismatch]
 
 ## Skill Loading

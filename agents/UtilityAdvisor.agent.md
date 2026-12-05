@@ -3,10 +3,8 @@ name: "UtilityAdvisor"
 description: "Utility specialist-selection advisor for agent diagnostics,
   divergent brainstorming, and checkpoint summaries. Returns a decision
   only."
-argument-hint: "Goal, utility candidates, and exact failed-agent identity for escalations."
 user-invocable: false
 tools: []
-agents: []
 ---
 
 # Utility Selection Advisor

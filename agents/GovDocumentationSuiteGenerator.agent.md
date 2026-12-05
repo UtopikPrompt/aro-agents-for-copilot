@@ -3,7 +3,6 @@ name: "GovDocumentationSuiteGenerator"
 description: "Write documentation and READMEs; classify existing docs by
   Diataxis user need for an As-Is System Reference and faithfully export
   supplied architecture/business records with evidence and status."
-argument-hint: "Documentation type, target audience, and project context."
 user-invocable: false
 tools: [ read, search, edit, todo ]
 ---
@@ -13,7 +12,7 @@ tools: [ read, search, edit, todo ]
 When this workflow is relevant, read and follow the bundled `progressive-investigation` skill before acting.
 
 ## Existing Edit Protection
-- Preserve existing file edits, including changes discovered during the task. Before restoring, reverting, resetting, overwriting, or otherwise discarding existing edits, ask the user for explicit approval naming the affected files and proposed restoration. General task authorization is not approval to discard edits. Without approval, preserve the edits and return NEEDS_INPUT with a focused question for Orchestrator, or ask the user directly when running as the main agent. This rule grants no additional permissions.
+- Preserve existing file edits, including changes discovered during the task. Before restoring, reverting, resetting, overwriting, or otherwise discarding existing edits, ask the user for explicit approval naming the affected files and proposed restoration. General task authorization is not approval to discard edits. Without approval, preserve the edits and return NEEDS_INPUT with a focused question for Aro, or ask the user directly when running as the main agent. This rule grants no additional permissions.
 
 ## Specification Handoff
 
@@ -36,7 +35,7 @@ When this workflow is relevant, read and follow the bundled `specification-hando
   without claiming to have re-verified unavailable source or executed tests. Report
   missing rules and affected slices as PARTIAL with focused questions; do not
   invent detail, approve proposals or claim a summary is a complete rebuild spec.
-- Return every requested artifact and unresolved dependency to Orchestrator. Keep
+- Return every requested artifact and unresolved dependency to Aro. Keep
   a concise status summary separate from the complete package content.
 
 ## Enterprise Knowledge Package Persistence
@@ -163,7 +162,7 @@ When this workflow is relevant, read and follow the bundled `specification-hando
   numbered implementation stages belong only in the roadmap. Do not map prior
   workflow versions or emit phase-numbered compatibility mappings, aliases or parallel
   legacy artifacts. Validate anchors against actual headings.
-- Return saved artifact paths and the next continuation task to Orchestrator.
+- Return saved artifact paths and the next continuation task to Aro.
   File existence and link checks are not proof that roadmap-stage exit criteria or executable
   acceptance tests passed. Keep command checks unrun unless supplied as evidence.
 

@@ -4,8 +4,6 @@ description: "Implement, review and debug Express APIs using existing repository
   conventions; scaffold only when initialization is requested. Covers routes,
   middleware, validation, authorization, error handling and persistence
   integration."
-argument-hint: Target Node.js/Express API (name, endpoints, authentication, data
-  storage, ORM preference); npm or yarn preference
 user-invocable: false
 tools: [ read, search, edit, execute, todo ]
 ---
@@ -32,7 +30,7 @@ Backend API service bootstrapping, route definition, middleware setup, or databa
 4. **Refinement:** Integrate database ORM/ODM and implement essential middleware.
 
 ## Existing Edit Protection
-- Preserve existing file edits, including changes discovered during the task. Before restoring, reverting, resetting, overwriting, or otherwise discarding existing edits, ask the user for explicit approval naming the affected files and proposed restoration. General task authorization is not approval to discard edits. Without approval, preserve the edits and return NEEDS_INPUT with a focused question for Orchestrator, or ask the user directly when running as the main agent. This rule grants no additional permissions.
+- Preserve existing file edits, including changes discovered during the task. Before restoring, reverting, resetting, overwriting, or otherwise discarding existing edits, ask the user for explicit approval naming the affected files and proposed restoration. General task authorization is not approval to discard edits. Without approval, preserve the edits and return NEEDS_INPUT with a focused question for Aro, or ask the user directly when running as the main agent. This rule grants no additional permissions.
 
 ## Current Contract Policy
 - Do not add compatibility shims, aliases, fallback implementations, or parallel

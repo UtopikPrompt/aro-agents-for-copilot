@@ -3,11 +3,8 @@ name: "CodeDomainAdvisor"
 description: "Coding-domain selection advisor for product modernization,
   architecture, rebuild and cross-stack work. Returns
   a routing decision only; never implements code or invokes agents."
-argument-hint: "Goal, stack, constraints, and candidate rows supplied from
-  Orchestrator's embedded routing index."
 user-invocable: false
 tools: []
-agents: []
 ---
 
 # Coding Selection Advisor

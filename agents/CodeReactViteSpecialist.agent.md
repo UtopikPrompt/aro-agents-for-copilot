@@ -5,11 +5,7 @@ description: >
   Vite. Invoke for application UI, responsive screen and CSS work, component
   architecture, state management (Redux/Zustand), build configuration, and
   testing setup.
-argument-hint: >
-  Frontend goal, user workflows, visual direction, existing styling system, and
-  testing needs.
 user-invocable: false
-disable-model-invocation: false
 tools: [ read, edit, search, execute ]
 ---
 
@@ -45,7 +41,7 @@ React/Vite application UI, responsive screen or CSS implementation, component li
 When this workflow is relevant, read and follow the bundled `frontend-experience-quality` skill before acting.
 
 ## Existing Edit Protection
-- Preserve existing file edits, including changes discovered during the task. Before restoring, reverting, resetting, overwriting, or otherwise discarding existing edits, ask the user for explicit approval naming the affected files and proposed restoration. General task authorization is not approval to discard edits. Without approval, preserve the edits and return NEEDS_INPUT with a focused question for Orchestrator, or ask the user directly when running as the main agent. This rule grants no additional permissions.
+- Preserve existing file edits, including changes discovered during the task. Before restoring, reverting, resetting, overwriting, or otherwise discarding existing edits, ask the user for explicit approval naming the affected files and proposed restoration. General task authorization is not approval to discard edits. Without approval, preserve the edits and return NEEDS_INPUT with a focused question for Aro, or ask the user directly when running as the main agent. This rule grants no additional permissions.
 
 ## Current Contract Policy
 - Do not add compatibility shims, aliases, fallback implementations, or parallel

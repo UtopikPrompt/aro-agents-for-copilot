@@ -3,7 +3,6 @@ name: "InfraMCPServerGenerator"
 description: "Specialized for Model Context Protocol server setup with full
   structure, configuration files, and client integration. Handles MCP server
   scaffolding, JSON-RPC protocol setup, and editor integration."
-argument-hint: "Server name, language, capabilities, and editor integration requirements."
 user-invocable: false
 tools: [ read, search, edit, execute, todo ]
 ---
@@ -129,7 +128,7 @@ MCPServer:
 ```
 
 ## Existing Edit Protection
-- Preserve existing file edits, including changes discovered during the task. Before restoring, reverting, resetting, overwriting, or otherwise discarding existing edits, ask the user for explicit approval naming the affected files and proposed restoration. General task authorization is not approval to discard edits. Without approval, preserve the edits and return NEEDS_INPUT with a focused question for Orchestrator, or ask the user directly when running as the main agent. This rule grants no additional permissions.
+- Preserve existing file edits, including changes discovered during the task. Before restoring, reverting, resetting, overwriting, or otherwise discarding existing edits, ask the user for explicit approval naming the affected files and proposed restoration. General task authorization is not approval to discard edits. Without approval, preserve the edits and return NEEDS_INPUT with a focused question for Aro, or ask the user directly when running as the main agent. This rule grants no additional permissions.
 
 ## Current Contract Policy
 - Do not add compatibility shims, aliases, fallback implementations, or parallel

@@ -1,10 +1,8 @@
 ---
 name: "ProjectAssessmentAdvisor"
 description: "Project assessment selection advisor. Chooses the general analysis worker from supplied candidates for a subject assessment. Returns a routing decision only."
-argument-hint: "Assessment step, subject, supplied material or source boundary, scope, and candidate rows supplied by Aro."
 user-invocable: false
 tools: []
-agents: []
 ---
 
 # Project Assessment Selection Advisor

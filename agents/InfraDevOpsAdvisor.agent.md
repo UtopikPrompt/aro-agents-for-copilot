@@ -2,11 +2,8 @@
 name: "InfraDevOpsAdvisor"
 description: "Infrastructure/DevOps advisor for local LLM inference, deployment,
   IaC, security, Kubernetes, tooling, and CI selection. Returns a decision only."
-argument-hint: "Goal, environment, constraints, and Infra/DevOps routing rows
-  supplied by Orchestrator."
 user-invocable: false
 tools: []
-agents: []
 ---
 
 # Infrastructure Selection Advisor
@@ -22,7 +19,7 @@ change files, or invoke agents. Select one worker from the supplied routing rows
 - For combined cloud/IaC/Kubernetes work, choose the primary deliverable: IaC/state
   -> InfraIaCGenerator; manifests/operators/pod state -> InfraKubernetesEngineer;
   rollout/deployment-pipeline stages -> InfraCloudDeploymentAgent. Return dependent
-  handoff needs to Orchestrator; no combined task expands worker authority.
+  handoff needs to Aro; no combined task expands worker authority.
 - Auth/RBAC/secrets -> `InfraSecurityAuthAgent`; telemetry -> `InfraObservabilitySpecialist`.
 - Monorepo coordination -> `InfraMonorepoManager`; cross-language compilation
   without workspace coordination belongs to the coding domain.
