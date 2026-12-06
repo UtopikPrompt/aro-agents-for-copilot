@@ -1,10 +1,11 @@
 ---
-aro.group: "Gov / Docs"
+target: github-copilot
 name: "GovArchitectureRecordsExpert"
 description: "Draft and maintain repository-native ADRs, RFCs, and architecture
   records. Preserve human decision authority; proposals are not approved
   decisions. No application implementation or delegation."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit ]
 ---
 

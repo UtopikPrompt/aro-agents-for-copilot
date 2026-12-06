@@ -1,5 +1,5 @@
 ---
-aro.group: "Miscellaneous"
+target: github-copilot
 name: AgentOptimizer
 description: >
   Analyze and optimize a VS Code agent (its definition, tools, description/WHEN
@@ -10,6 +10,7 @@ description: >
   unexpected behavior, or routes tasks poorly. Used especially from remote SSH
   sessions where local skill files are not available.
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, edit, search ]
 ---
 

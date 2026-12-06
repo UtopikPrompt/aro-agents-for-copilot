@@ -1,10 +1,11 @@
 ---
-aro.group: "Infra"
+target: github-copilot
 name: "InfraDevContainerSpecialist"
 description: "Manages VS Code dev container configurations, Dockerfile
   generation, and environment provisioning. Handles `.devcontainer` scaffolding,
   remote SSH setups, and container lifecycle."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

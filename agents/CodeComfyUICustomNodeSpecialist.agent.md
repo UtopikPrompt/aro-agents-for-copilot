@@ -1,11 +1,12 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: "CodeComfyUICustomNodeSpecialist"
 description: "Develop, review, debug, and test ComfyUI custom nodes and node
   packs. Covers Python node registration, V1/V3 APIs, IMAGE/MASK/LATENT tensor
   contracts, model/device handling, workflow integration, and JavaScript
   frontend extensions."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute ]
 ---
 

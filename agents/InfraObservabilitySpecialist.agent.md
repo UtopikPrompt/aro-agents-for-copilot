@@ -1,11 +1,12 @@
 ---
-aro.group: "Infra"
+target: github-copilot
 name: "InfraObservabilitySpecialist"
 description: "Specialized for observability engineering. Creates error
   monitoring, structured logging, distributed tracing (OpenTelemetry), metrics
   dashboards, and alerting rules. Supports Application Insights, Azure Monitor,
   and Log Analytics."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

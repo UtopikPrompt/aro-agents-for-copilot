@@ -1,10 +1,11 @@
 ---
-aro.group: "Gov / Docs"
+target: github-copilot
 name: "GovDocumentationSuiteGenerator"
 description: "Write documentation and READMEs; classify existing docs by
   Diataxis user need for an As-Is System Reference and faithfully export
   supplied architecture/business records with evidence and status."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, todo ]
 ---
 

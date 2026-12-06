@@ -1,10 +1,11 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: "CodeMockupWireframeSpecialist"
 description: "Specialized in producing direct, readable mockups with Unicode
   box-drawing in Copilot Chat. Turns requirements into numbered node and screen
   layouts with concise design notes and no process narration."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

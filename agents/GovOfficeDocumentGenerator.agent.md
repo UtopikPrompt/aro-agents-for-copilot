@@ -1,9 +1,10 @@
 ---
-aro.group: "Gov / Docs"
+target: github-copilot
 name: "GovOfficeDocumentGenerator"
 description: "Create and validate requested native PowerPoint (.pptx) and Visio
   (.vsdx) files from supplied content using locally available generation tools."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute ]
 ---
 

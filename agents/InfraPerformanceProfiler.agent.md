@@ -1,11 +1,12 @@
 ---
-aro.group: "Infra"
+target: github-copilot
 name: "InfraPerformanceProfiler"
 description: "Evidence-based Python/Node CPU and memory profiling with OS,
   runtime-version and installed-profiler checks. Use for application bottlenecks
   and regressions; GPU model capacity and engine comparisons belong to the
   inference specialist."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

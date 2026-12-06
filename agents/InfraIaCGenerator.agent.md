@@ -1,11 +1,12 @@
 ---
-aro.group: "Infra"
+target: github-copilot
 name: "InfraIaCGenerator"
 description: "Generate and validate repository-native Terraform, Pulumi, Bicep
   or ARM infrastructure for the verified provider. Preserve state, account
   scope, least privilege and stage-specific authorization; no automatic apply,
   publication or deployment."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

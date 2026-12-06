@@ -1,11 +1,12 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: "CodeDesignSystemSpecialist"
 description: "Specialized for building shared UI component libraries and design
   systems. Creates reusable components, theming/tokens, state management
   patterns, and documentation. Supports React, Vue, and Angular component
   libraries with theming, prop types, and accessibility."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

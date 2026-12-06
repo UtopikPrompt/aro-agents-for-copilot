@@ -1,11 +1,12 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: "CodeContextSchemaAuditor"
 description: "Read-only audit of database/API schemas, internal component and
   external-system dependencies, configuration and environment constraints for
   design or an As-Is System Reference; returns evidence-linked boundaries and
   gaps."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search ]
 ---
 

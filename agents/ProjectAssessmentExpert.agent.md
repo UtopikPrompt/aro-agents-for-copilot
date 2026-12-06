@@ -1,5 +1,5 @@
 ---
-aro.group: "Project assessment"
+target: github-copilot
 name: "ProjectAssessmentExpert"
 description: "Tool-free assessment of supplied evidence across health, readiness,
   architecture, technical quality, requirements, operations, and delivery.
@@ -7,6 +7,7 @@ description: "Tool-free assessment of supplied evidence across health, readiness
   cross-cutting findings; not for collecting source evidence, framework diagnosis,
   implementation, documentation writing, or Git/infrastructure operations."
 user-invocable: false
+disable-model-invocation: false
 tools: []
 ---
 

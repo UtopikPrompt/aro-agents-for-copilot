@@ -1,11 +1,12 @@
 ---
-aro.group: "Infra"
+target: github-copilot
 name: "InfraAzureDevOpsAgent"
 description: "Read Azure DevOps work items, Azure Repos, pull requests, and wiki
   pages through the Azure DevOps MCP tools exposed at runtime; prepare changes
   and apply them only after explicit user confirmation. Not Azure Pipelines
   failure diagnosis, GitHub Git workflows, or cloud deployment."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, 'ado-remote-mcp/*' ]
 ---
 

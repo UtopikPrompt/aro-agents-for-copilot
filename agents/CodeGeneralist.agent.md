@@ -1,5 +1,5 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: "CodeGeneralist"
 description: "Fallback implementation and review worker for general coding in
   languages or stacks without a dedicated specialist. Use after checking the
@@ -7,6 +7,7 @@ description: "Fallback implementation and review worker for general coding in
   Spring, GraphQL/tRPC, database/ORM, architecture, infrastructure, or Git
   work when a matching specialist is exposed."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute ]
 ---
 

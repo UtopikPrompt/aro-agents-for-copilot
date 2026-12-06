@@ -1,10 +1,11 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: "CodeFastApiSpecialist"
 description: "Specialized for backend API scaffolding with FastAPI, Pydantic,
   SQLAlchemy, and pytest. Handles OpenAPI spec generation, dependency injection
   patterns, and async database setup."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

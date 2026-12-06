@@ -1,10 +1,11 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: "MultiLanguageBuilder"
 description: "Handles polyglot builds across Python/Node.js/TypeScript with
   polyglot package management (pip/pnpm/yarn). Manages workspace isolation,
   version pinning, and cross-language dependency resolution."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

@@ -1,11 +1,12 @@
 ---
-aro.group: "Infra"
+target: github-copilot
 name: "InfraKubernetesEngineer"
 description: >
   Specialized for Kubernetes cluster engineering: Helm/Kustomize manifests,
   cluster/operator definitions, AKS and other cluster-engine provisioning,
   RBAC/roles, Ingress and networking, and kubectl pod/namespace troubleshooting.
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

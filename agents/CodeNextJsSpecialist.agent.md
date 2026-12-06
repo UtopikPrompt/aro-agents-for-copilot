@@ -1,9 +1,10 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: CodeNextJsSpecialist
 description: Use for Next.js applications, including responsive product UI, styling,
   routing, Server/Client Components, API routes, and modern TypeScript practices.
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

@@ -1,11 +1,12 @@
 ---
-aro.group: "Business"
+target: github-copilot
 name: "BusinessKnowledgeExpert"
 description: "Professional evidence-grounded analysis of business needs,
   requirements and business logic from supplied code, policies, regulations,
   processes and data; produces detailed catalogues, enterprise knowledge maps,
   traceability/impact answers and explicit quality audits."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search ]
 ---
 

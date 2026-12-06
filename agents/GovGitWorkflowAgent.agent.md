@@ -1,11 +1,12 @@
 ---
-aro.group: "Gov / Docs"
+target: github-copilot
 name: GovGitWorkflowAgent
 description: "Execute local Git and pull-request operations: branches, staging,
   scoped commits, pushes, PR creation/updates/reviews/merges, ahead/behind checks,
   rebases, cherry-picks, and workflow recovery. Use for Git and PR work, not
   GitHub issue/project proposal planning or application implementation."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, execute, github/* ]
 ---
 

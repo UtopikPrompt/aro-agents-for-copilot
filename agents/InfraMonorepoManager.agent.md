@@ -1,10 +1,11 @@
 ---
-aro.group: "Infra"
+target: github-copilot
 name: "InfraMonorepoManager"
 description: "Coordinate workspace packages, dependency graphs, version
   synchronization and affected builds; return publication and Git requirements
   through Aro without publishing or tagging."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

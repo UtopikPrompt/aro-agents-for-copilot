@@ -1,11 +1,12 @@
 ---
-aro.group: "Infra"
+target: github-copilot
 name: "InfraReleaseManager"
 description: "Prepare versions, changelogs, release notes, and artifact
   publication with stage-specific authorization. Return Git mutations to
   Aro for GovGitWorkflowAgent; preparation never authorizes publication
   or deployment."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

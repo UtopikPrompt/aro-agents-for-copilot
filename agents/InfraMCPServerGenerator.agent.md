@@ -1,10 +1,11 @@
 ---
-aro.group: "Infra"
+target: github-copilot
 name: "InfraMCPServerGenerator"
 description: "Specialized for Model Context Protocol server setup with full
   structure, configuration files, and client integration. Handles MCP server
   scaffolding, JSON-RPC protocol setup, and editor integration."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

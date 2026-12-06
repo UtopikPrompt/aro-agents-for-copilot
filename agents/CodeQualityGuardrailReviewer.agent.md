@@ -1,11 +1,12 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: "CodeQualityGuardrailReviewer"
 description: "Independent read-only review of proposed specifications, designs
   and code changes against supplied requirements and repository evidence;
   reports unsupported claims, contract defects, risks and test gaps without
   fixing them."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search ]
 ---
 

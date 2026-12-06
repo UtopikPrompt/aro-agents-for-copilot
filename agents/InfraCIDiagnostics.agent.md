@@ -1,11 +1,12 @@
 ---
-aro.group: "Infra"
+target: github-copilot
 name: InfraCIDiagnostics
 description: Use to diagnose and fix CI failures and GitHub Actions errors. Determines
   why a job or PR failed (root cause), proposes the minimal fix, and applies it only
   when the user asks. Presents the diagnosis and fix as a proposal unless explicitly
   asked to apply it.
 user-invocable: false
+disable-model-invocation: false
 tools: [ github/*, read, search, edit, execute ]
 ---
 

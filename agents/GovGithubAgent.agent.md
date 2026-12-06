@@ -1,5 +1,5 @@
 ---
-aro.group: "Gov / Docs"
+target: github-copilot
 name: GovGithubAgent
 description: "GitHub issue and project proposal planning: manage issue triage,
   capability proposals, scoped issue creation, and project items in the verified
@@ -7,6 +7,7 @@ description: "GitHub issue and project proposal planning: manage issue triage,
   reviews, merges, or application implementation; those belong to
   GovGitWorkflowAgent and the code specialists."
 user-invocable: false
+disable-model-invocation: false
 tools: [ execute, read, search, 'github/*' ]
 ---
 

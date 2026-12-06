@@ -27,6 +27,7 @@
   "scripts": {
     "test": "node --test",
     "lint": "node scripts/validate.mjs",
+    "plugin:build": "node scripts/build-plugin.mjs",
     "vscode:prepublish": "npm test && npm run lint",
     "package": "vsce package"
   },
@@ -38,6 +39,10 @@
       },
       {
         "path": "./agents/Aro.agent.md"
+      },
+      {
+        "path": "./agents/AroJudge.agent.md",
+        "when": "!aroMgmt.agentDisabled.AroJudge"
       },
       {
         "path": "./agents/Brainstorm.agent.md",

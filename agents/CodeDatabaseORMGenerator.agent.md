@@ -1,5 +1,5 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: "CodeDatabaseORMGenerator"
 description: "Specialized for database schema and ORM setup. Handles SQL/ORM
   scaffolding, migrations, indexes, constraints, connection pooling, seeding,
@@ -7,6 +7,7 @@ description: "Specialized for database schema and ORM setup. Handles SQL/ORM
   SQLAlchemy (Python), Prisma (Node.js), Hibernate/JPA (Java), and Eloquent
   (PHP)."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

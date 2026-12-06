@@ -1,5 +1,5 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: CodeReactViteSpecialist
 description: >
   Generate and scaffold frontend projects built with TypeScript, React, and
@@ -7,6 +7,7 @@ description: >
   architecture, state management (Redux/Zustand), build configuration, and
   testing setup.
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, edit, search, execute ]
 ---
 

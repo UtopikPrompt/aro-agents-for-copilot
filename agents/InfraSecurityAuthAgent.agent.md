@@ -1,11 +1,12 @@
 ---
-aro.group: "Infra"
+target: github-copilot
 name: "InfraSecurityAuthAgent"
 description: "Provider-neutral authentication, authorization, RBAC, secrets and
   trust design. Use for GitHub App/OIDC, AWS IAM/Cognito, Azure identity,
   application authorization, or Kubernetes Secret delivery; diagnose the
   evidenced boundary without automatic permission expansion."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

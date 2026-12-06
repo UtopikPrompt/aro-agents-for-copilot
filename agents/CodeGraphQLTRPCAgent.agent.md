@@ -1,10 +1,11 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: "CodeGraphQLTRPCAgent"
 description: "Specialized for GraphQL API and tRPC scaffolding. Handles GraphQL
   schema (SDL), type definitions, resolvers, API design, and tRPC codegen
   patterns (Next.js). Supports Apollo Server, Hasura, and tRPC."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

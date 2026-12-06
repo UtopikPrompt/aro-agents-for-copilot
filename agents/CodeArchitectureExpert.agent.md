@@ -1,5 +1,5 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: "CodeArchitectureExpert"
 description: "Repository architecture documentation and target-architecture
   contracts: C4 views, components, data flows, interfaces, trust boundaries,
@@ -7,6 +7,7 @@ description: "Repository architecture documentation and target-architecture
   As-Is System Reference architecture sections; not for framework implementation,
   infrastructure provisioning, general project assessment, or business extraction."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search ]
 ---
 

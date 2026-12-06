@@ -1,11 +1,12 @@
 ---
-aro.group: "Gov / Docs"
+target: github-copilot
 name: "GovWebResearchAgent"
 description: "Read-only internet research: current documentation, source
   verification, comparisons, and troubleshooting evidence. Uses SearXNG only when
   its tools are exposed and fetches supplied public URLs with web. Returns
   cited findings, not implementation."
 user-invocable: false
+disable-model-invocation: false
 tools: [read, search, web, io.github.ihor-sokoliuk/mcp-searxng/*]
 ---
 

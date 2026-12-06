@@ -10,6 +10,10 @@ const ALWAYS_ENABLED_AGENT_IDS = ["Aro"];
 test("every contributed agent exists", () => {
   const agents = manifest.contributes?.chatAgents ?? [];
   assert.ok(agents.length > 0);
+  assert.ok(
+    agents.some((agent) => agent.path === "./agents/AroJudge.agent.md"),
+    "AroJudge must be contributed",
+  );
 
   for (const agent of agents) {
     assert.ok(fs.existsSync(path.resolve(agent.path)), `Missing ${agent.path}`);

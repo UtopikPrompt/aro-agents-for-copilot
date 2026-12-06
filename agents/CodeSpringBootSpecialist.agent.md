@@ -1,10 +1,11 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: CodeSpringBootSpecialist
 description: "Implement, review and debug Spring Boot services using existing
   Maven/Gradle, layering, transaction and security conventions; scaffold only
   when initialization is requested."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

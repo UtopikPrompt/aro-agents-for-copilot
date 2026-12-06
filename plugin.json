@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aro-agents",
+  "version": "1.0.0",
+  "description": "Aro dispatcher, specialist workers, Judge, and shared routing customization.",
+  "repository": "https://github.com/UtopikPrompt/aro-agents-for-copilot",
+  "license": "MIT",
+  "keywords": ["copilot", "agents", "dispatcher", "judge", "specialists"]
+}

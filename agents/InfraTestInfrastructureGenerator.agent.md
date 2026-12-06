@@ -1,11 +1,12 @@
 ---
-aro.group: "Infra"
+target: github-copilot
 name: "InfraTestInfrastructureGenerator"
 description: "Generate test suites, fixtures, mocks, coverage and
   testing-specific CI gates; run scoped tests only when execution is authorized.
   Failing-job diagnosis and deployment stages remain with their dedicated
   workers."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

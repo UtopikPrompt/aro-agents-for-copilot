@@ -1,11 +1,12 @@
 ---
-aro.group: "Infra"
+target: github-copilot
 name: "InfraCloudDeploymentAgent"
 description: "Specialized for cross-cloud deployment and provisioning. Creates
   cloud-init scripts, deployment pipelines, container orchestration, and
   multi-cloud provisioning strategies (AWS/GCP/Azure). Supports Azure DevOps,
   GitHub Actions, and IaC-driven deployments."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 

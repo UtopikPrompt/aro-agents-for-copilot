@@ -1,10 +1,11 @@
 ---
-aro.group: "Miscellaneous"
+target: github-copilot
 name: "Brainstorm"
 description: "Divergent thinking agent optimized for generating low-token
   architectural alternatives, edge-case evaluations, and code pattern options
   under strict local sandbox limits."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search ]
 ---
 

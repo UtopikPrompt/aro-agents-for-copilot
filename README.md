@@ -4,7 +4,8 @@ A VS Code extension that publishes Aro's worker agents for GitHub Copilot Chat.
 
 ## Structure
 
-- `agents/` - Markdown agent definitions with an `aro.group` frontmatter field. Aro is a thin dispatcher: it picks a worker by its `description`, and the group field assigns each agent to a management group. Advisors were removed to reduce always-loaded context.
+- `agents/` - Markdown agent definitions for Copilot. Aro is a thin dispatcher: it picks a worker by `description` and acceptance criteria, uses AroJudge for consequential review, and returns evidence-based results.
+- `plugin.json` and `scripts/build-plugin.mjs` - Build a Copilot Agent Plugin distribution.
 - `scripts/` - Validation and maintenance scripts.
 - `test/` - Tests for extension behavior.
 

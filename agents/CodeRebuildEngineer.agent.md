@@ -1,11 +1,12 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: "CodeRebuildEngineer"
 description: "Use for 'Build the As-Is System Reference for [repository]' or
   rebuild assessment. Coordinate and integrate a complete evidence-linked
   current-state reference, or supplied modernization/architecture reports, with
   an indexed resume point; no implementation or delegation."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search ]
 ---
 

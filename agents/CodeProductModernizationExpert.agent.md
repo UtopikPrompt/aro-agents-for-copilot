@@ -1,11 +1,12 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: "CodeProductModernizationExpert"
 description: "Assess product features and modernization opportunities using
   supplied business evidence; propose keep/improve/replace/remove/add decisions,
   target workflows and detailed to-be requirements without implementing or
   approving scope."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search ]
 ---
 

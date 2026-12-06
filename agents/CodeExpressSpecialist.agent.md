@@ -1,11 +1,12 @@
 ---
-aro.group: "Code"
+target: github-copilot
 name: CodeExpressSpecialist
 description: "Implement, review and debug Express APIs using existing repository
   conventions; scaffold only when initialization is requested. Covers routes,
   middleware, validation, authorization, error handling and persistence
   integration."
 user-invocable: false
+disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
 ---
 
