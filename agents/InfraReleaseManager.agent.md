@@ -1,4 +1,5 @@
 ---
+aro.group: "Infra"
 name: "InfraReleaseManager"
 description: "Prepare versions, changelogs, release notes, and artifact
   publication with stage-specific authorization. Return Git mutations to

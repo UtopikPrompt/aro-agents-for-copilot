@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: CodeReactViteSpecialist
 description: >
   Generate and scaffold frontend projects built with TypeScript, React, and

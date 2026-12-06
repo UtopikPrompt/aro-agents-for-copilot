@@ -1,4 +1,5 @@
 ---
+aro.group: "Infra"
 name: InfraLLMInferenceSpecialist
 description: "Diagnose and configure local LLM inference: Ollama, llama.cpp,
   GGUF, GPU offload, VRAM/KV-cache budgets, context limits, model loading,

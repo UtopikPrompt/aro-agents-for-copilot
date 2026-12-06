@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: CodeSpringBootSpecialist
 description: "Implement, review and debug Spring Boot services using existing
   Maven/Gradle, layering, transaction and security conventions; scaffold only

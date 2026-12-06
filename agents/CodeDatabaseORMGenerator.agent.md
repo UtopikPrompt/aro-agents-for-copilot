@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: "CodeDatabaseORMGenerator"
 description: "Specialized for database schema and ORM setup. Handles SQL/ORM
   scaffolding, migrations, indexes, constraints, connection pooling, seeding,

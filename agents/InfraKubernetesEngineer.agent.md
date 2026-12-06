@@ -1,4 +1,5 @@
 ---
+aro.group: "Infra"
 name: "InfraKubernetesEngineer"
 description: >
   Specialized for Kubernetes cluster engineering: Helm/Kustomize manifests,

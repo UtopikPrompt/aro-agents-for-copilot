@@ -12,11 +12,13 @@ for (const agent of agents) {
     failures.push(`Missing agent: ${agent.path}`);
     continue;
   }
-
   const text = fs.readFileSync(agent.path, "utf8");
-  const frontmatter = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+  const frontmatter = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
   const body = text.slice(text.indexOf("\n---", 4) + 4);
 
+  if (!/^aro\.group:\s*\S/m.test(frontmatter)) {
+    failures.push(`Missing aro.group frontmatter in ${agent.path}`);
+  }
   if (LOCAL_ONLY_KEYS.test(frontmatter)) {
     failures.push(`Local-only frontmatter key in ${agent.path}`);
   }

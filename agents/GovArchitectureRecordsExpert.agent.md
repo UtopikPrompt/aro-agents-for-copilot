@@ -1,4 +1,5 @@
 ---
+aro.group: "Gov / Docs"
 name: "GovArchitectureRecordsExpert"
 description: "Draft and maintain repository-native ADRs, RFCs, and architecture
   records. Preserve human decision authority; proposals are not approved

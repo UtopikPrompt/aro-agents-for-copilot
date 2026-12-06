@@ -1,8 +1,11 @@
 ---
+aro.group: "Code"
 name: "CodeGeneralist"
-description: "Implement, review, debug, or refactor code when no framework or
-  domain specialist fits. Follow the target repository's language, conventions,
-  and tests; never scaffold an unrelated stack."
+description: "Fallback implementation and review worker for general coding in
+  languages or stacks without a dedicated specialist. Use after checking the
+  framework specialists; never handle Next.js, React/Vite, Express, FastAPI,
+  Spring, GraphQL/tRPC, database/ORM, architecture, infrastructure, or Git
+  work when a matching specialist is exposed."
 user-invocable: false
 tools: [ read, search, edit, execute ]
 ---

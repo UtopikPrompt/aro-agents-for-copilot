@@ -1,9 +1,11 @@
 ---
+aro.group: "Code"
 name: "CodeArchitectureExpert"
-description: "Document current architecture as C4 views for an As-Is System
-  Reference, or propose proportionate target architecture from supplied
-  business/product evidence; define component/data/interface and trust contracts
-  without implementation or approval."
+description: "Repository architecture documentation and target-architecture
+  contracts: C4 views, components, data flows, interfaces, trust boundaries,
+  compatibility, and migration constraints. Use for architecture design or
+  As-Is System Reference architecture sections; not for framework implementation,
+  infrastructure provisioning, general project assessment, or business extraction."
 user-invocable: false
 tools: [ read, search ]
 ---

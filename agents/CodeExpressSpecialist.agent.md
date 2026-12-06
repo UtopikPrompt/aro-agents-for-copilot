@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: CodeExpressSpecialist
 description: "Implement, review and debug Express APIs using existing repository
   conventions; scaffold only when initialization is requested. Covers routes,

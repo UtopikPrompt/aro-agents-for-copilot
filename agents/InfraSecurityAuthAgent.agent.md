@@ -1,4 +1,5 @@
 ---
+aro.group: "Infra"
 name: "InfraSecurityAuthAgent"
 description: "Provider-neutral authentication, authorization, RBAC, secrets and
   trust design. Use for GitHub App/OIDC, AWS IAM/Cognito, Azure identity,

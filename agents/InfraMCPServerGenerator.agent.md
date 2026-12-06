@@ -1,4 +1,5 @@
 ---
+aro.group: "Infra"
 name: "InfraMCPServerGenerator"
 description: "Specialized for Model Context Protocol server setup with full
   structure, configuration files, and client integration. Handles MCP server

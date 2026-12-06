@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: "CodeDesignSystemSpecialist"
 description: "Specialized for building shared UI component libraries and design
   systems. Creates reusable components, theming/tokens, state management

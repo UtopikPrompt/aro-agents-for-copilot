@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: "CodeRebuildEngineer"
 description: "Use for 'Build the As-Is System Reference for [repository]' or
   rebuild assessment. Coordinate and integrate a complete evidence-linked
@@ -102,7 +103,7 @@ missing-input requests to Aro; never invoke workers or implement code.
   Changed inputs invalidate affected downstream reports/reviews; never reuse stale PASS.
 - Requested persistence goes to GovDocumentationSuiteGenerator; verify actual saved
   paths before claiming completion. Return complete findings, artifact content and
-  proposed paths to Aro for its advisor-selected writer handoff; do not invoke the
+  proposed paths to Aro for its writer handoff; do not invoke the
   writer yourself. Missing edit tools do not block read-only analysis. If a required
   procedure is unavailable, return its skill name and failed lookup to Aro for
   resolution, preserving supported findings and independent authorized work.

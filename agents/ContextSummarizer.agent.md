@@ -1,4 +1,5 @@
 ---
+aro.group: "Miscellaneous"
 name: "ContextSummarizer"
 description: "Produces a concise checkpoint summary when context pressure is
   observed or the user explicitly requests one. Does not modify chat history,

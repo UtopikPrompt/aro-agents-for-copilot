@@ -1,4 +1,5 @@
 ---
+aro.group: "Business"
 name: "BusinessKnowledgeExpert"
 description: "Professional evidence-grounded analysis of business needs,
   requirements and business logic from supplied code, policies, regulations,

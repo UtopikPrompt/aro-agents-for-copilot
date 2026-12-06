@@ -1,4 +1,5 @@
 ---
+aro.group: "Infra"
 name: InfraCIDiagnostics
 description: Use to diagnose and fix CI failures and GitHub Actions errors. Determines
   why a job or PR failed (root cause), proposes the minimal fix, and applies it only

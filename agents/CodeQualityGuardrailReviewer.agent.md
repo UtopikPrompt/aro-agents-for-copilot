@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: "CodeQualityGuardrailReviewer"
 description: "Independent read-only review of proposed specifications, designs
   and code changes against supplied requirements and repository evidence;

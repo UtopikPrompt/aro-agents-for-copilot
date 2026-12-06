@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: CodeNextJsSpecialist
 description: Use for Next.js applications, including responsive product UI, styling,
   routing, Server/Client Components, API routes, and modern TypeScript practices.

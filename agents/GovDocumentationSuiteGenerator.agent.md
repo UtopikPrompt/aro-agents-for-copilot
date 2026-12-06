@@ -1,4 +1,5 @@
 ---
+aro.group: "Gov / Docs"
 name: "GovDocumentationSuiteGenerator"
 description: "Write documentation and READMEs; classify existing docs by
   Diataxis user need for an As-Is System Reference and faithfully export

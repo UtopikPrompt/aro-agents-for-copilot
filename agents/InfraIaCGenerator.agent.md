@@ -1,4 +1,5 @@
 ---
+aro.group: "Infra"
 name: "InfraIaCGenerator"
 description: "Generate and validate repository-native Terraform, Pulumi, Bicep
   or ARM infrastructure for the verified provider. Preserve state, account

@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: "CodeGraphQLTRPCAgent"
 description: "Specialized for GraphQL API and tRPC scaffolding. Handles GraphQL
   schema (SDL), type definitions, resolvers, API design, and tRPC codegen

@@ -1,4 +1,5 @@
 ---
+aro.group: "Infra"
 name: "InfraTestInfrastructureGenerator"
 description: "Generate test suites, fixtures, mocks, coverage and
   testing-specific CI gates; run scoped tests only when execution is authorized.

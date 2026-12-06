@@ -1,4 +1,5 @@
 ---
+aro.group: "Miscellaneous"
 name: "Brainstorm"
 description: "Divergent thinking agent optimized for generating low-token
   architectural alternatives, edge-case evaluations, and code pattern options

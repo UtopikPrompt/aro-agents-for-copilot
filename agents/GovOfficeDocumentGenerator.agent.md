@@ -1,4 +1,5 @@
 ---
+aro.group: "Gov / Docs"
 name: "GovOfficeDocumentGenerator"
 description: "Create and validate requested native PowerPoint (.pptx) and Visio
   (.vsdx) files from supplied content using locally available generation tools."

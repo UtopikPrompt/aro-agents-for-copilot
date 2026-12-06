@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: "CodeProductModernizationExpert"
 description: "Assess product features and modernization opportunities using
   supplied business evidence; propose keep/improve/replace/remove/add decisions,

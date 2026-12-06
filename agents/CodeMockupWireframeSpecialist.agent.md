@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: "CodeMockupWireframeSpecialist"
 description: "Specialized in producing direct, readable mockups with Unicode
   box-drawing in Copilot Chat. Turns requirements into numbered node and screen

@@ -1,4 +1,5 @@
 ---
+aro.group: "Miscellaneous"
 name: AgentOptimizer
 description: >
   Analyze and optimize a VS Code agent (its definition, tools, description/WHEN

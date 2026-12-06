@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: "CodeContextSchemaAuditor"
 description: "Read-only audit of database/API schemas, internal component and
   external-system dependencies, configuration and environment constraints for

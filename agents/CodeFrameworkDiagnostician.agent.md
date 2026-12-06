@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: "CodeFrameworkDiagnostician"
 description: "Local error parser and dependency validation expert configured to
   solve complex framework bugs without active web browsing tools."

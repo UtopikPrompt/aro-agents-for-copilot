@@ -1,4 +1,5 @@
 ---
+aro.group: "Infra"
 name: "InfraAzureDevOpsAgent"
 description: "Read Azure DevOps work items, Azure Repos, pull requests, and wiki
   pages through the Azure DevOps MCP tools exposed at runtime; prepare changes

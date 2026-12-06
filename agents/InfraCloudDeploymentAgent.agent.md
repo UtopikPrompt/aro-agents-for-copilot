@@ -1,4 +1,5 @@
 ---
+aro.group: "Infra"
 name: "InfraCloudDeploymentAgent"
 description: "Specialized for cross-cloud deployment and provisioning. Creates
   cloud-init scripts, deployment pipelines, container orchestration, and

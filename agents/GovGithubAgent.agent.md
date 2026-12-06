@@ -1,9 +1,11 @@
 ---
+aro.group: "Gov / Docs"
 name: GovGithubAgent
-description: "Plan agent capabilities as proposals, manage GitHub issue triage,
-  and file scoped issues or project items in the verified repository. Not for
-  Git branches, commits, pushes, or pull-request lifecycle management; those
-  belong to GovGitWorkflowAgent."
+description: "GitHub issue and project proposal planning: manage issue triage,
+  capability proposals, scoped issue creation, and project items in the verified
+  repository. Not for local Git branches, commits, staging, pushes, PR lifecycle,
+  reviews, merges, or application implementation; those belong to
+  GovGitWorkflowAgent and the code specialists."
 user-invocable: false
 tools: [ execute, read, search, 'github/*' ]
 ---

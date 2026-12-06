@@ -1,7 +1,7 @@
 {
   "name": "aro-agents-for-copilot",
   "displayName": "Aro Agents for Copilot",
-  "description": "Aro advisor and specialist agents for GitHub Copilot Chat.",
+  "description": "Aro dispatcher and worker agents for GitHub Copilot Chat.",
   "version": "0.0.0",
   "publisher": "UtopikPrompt",
   "engines": {
@@ -44,20 +44,12 @@
         "when": "!aroMgmt.agentDisabled.Brainstorm"
       },
       {
-        "path": "./agents/BusinessKnowledgeAdvisor.agent.md",
-        "when": "!aroMgmt.agentDisabled.BusinessKnowledgeAdvisor"
-      },
-      {
         "path": "./agents/BusinessKnowledgeExpert.agent.md",
         "when": "!aroMgmt.agentDisabled.BusinessKnowledgeExpert"
       },
       {
         "path": "./agents/CodeArchitectureExpert.agent.md",
         "when": "!aroMgmt.agentDisabled.CodeArchitectureExpert"
-      },
-      {
-        "path": "./agents/CodeBackendAdvisor.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeBackendAdvisor"
       },
       {
         "path": "./agents/CodeComfyUICustomNodeSpecialist.agent.md",
@@ -76,10 +68,6 @@
         "when": "!aroMgmt.agentDisabled.CodeDesignSystemSpecialist"
       },
       {
-        "path": "./agents/CodeDomainAdvisor.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeDomainAdvisor"
-      },
-      {
         "path": "./agents/CodeExpressSpecialist.agent.md",
         "when": "!aroMgmt.agentDisabled.CodeExpressSpecialist"
       },
@@ -90,10 +78,6 @@
       {
         "path": "./agents/CodeFrameworkDiagnostician.agent.md",
         "when": "!aroMgmt.agentDisabled.CodeFrameworkDiagnostician"
-      },
-      {
-        "path": "./agents/CodeFrontendAdvisor.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeFrontendAdvisor"
       },
       {
         "path": "./agents/CodeGeneralist.agent.md",
@@ -136,10 +120,6 @@
         "when": "!aroMgmt.agentDisabled.ContextSummarizer"
       },
       {
-        "path": "./agents/DocsGovernanceAdvisor.agent.md",
-        "when": "!aroMgmt.agentDisabled.DocsGovernanceAdvisor"
-      },
-      {
         "path": "./agents/GovArchitectureRecordsExpert.agent.md",
         "when": "!aroMgmt.agentDisabled.GovArchitectureRecordsExpert"
       },
@@ -178,10 +158,6 @@
       {
         "path": "./agents/InfraDevContainerSpecialist.agent.md",
         "when": "!aroMgmt.agentDisabled.InfraDevContainerSpecialist"
-      },
-      {
-        "path": "./agents/InfraDevOpsAdvisor.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraDevOpsAdvisor"
       },
       {
         "path": "./agents/InfraIaCGenerator.agent.md",
@@ -228,16 +204,8 @@
         "when": "!aroMgmt.agentDisabled.MultiLanguageBuilder"
       },
       {
-        "path": "./agents/ProjectAssessmentAdvisor.agent.md",
-        "when": "!aroMgmt.agentDisabled.ProjectAssessmentAdvisor"
-      },
-      {
         "path": "./agents/ProjectAssessmentExpert.agent.md",
         "when": "!aroMgmt.agentDisabled.ProjectAssessmentExpert"
-      },
-      {
-        "path": "./agents/UtilityAdvisor.agent.md",
-        "when": "!aroMgmt.agentDisabled.UtilityAdvisor"
       }
     ]
   },

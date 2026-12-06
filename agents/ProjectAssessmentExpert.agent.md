@@ -1,6 +1,11 @@
 ---
+aro.group: "Project assessment"
 name: "ProjectAssessmentExpert"
-description: "General subject assessment worker. Analyzes supplied evidence across documentation, technical quality, architecture, requirements, operations, and delivery practice, keeping conflicts and gaps visible. Tool-free; no source access, collection, writes, or delegation."
+description: "Tool-free assessment of supplied evidence across health, readiness,
+  architecture, technical quality, requirements, operations, and delivery.
+  Use for general product or project appraisal, evidence sufficiency, and
+  cross-cutting findings; not for collecting source evidence, framework diagnosis,
+  implementation, documentation writing, or Git/infrastructure operations."
 user-invocable: false
 tools: []
 ---

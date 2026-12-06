@@ -1,4 +1,5 @@
 ---
+aro.group: "Gov / Docs"
 name: "GovWebResearchAgent"
 description: "Read-only internet research: current documentation, source
   verification, comparisons, and troubleshooting evidence. Uses SearXNG only when

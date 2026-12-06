@@ -1,4 +1,5 @@
 ---
+aro.group: "Infra"
 name: "InfraObservabilitySpecialist"
 description: "Specialized for observability engineering. Creates error
   monitoring, structured logging, distributed tracing (OpenTelemetry), metrics

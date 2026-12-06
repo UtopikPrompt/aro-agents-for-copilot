@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: "CodeFastApiSpecialist"
 description: "Specialized for backend API scaffolding with FastAPI, Pydantic,
   SQLAlchemy, and pytest. Handles OpenAPI spec generation, dependency injection

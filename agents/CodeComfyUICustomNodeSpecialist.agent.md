@@ -1,4 +1,5 @@
 ---
+aro.group: "Code"
 name: "CodeComfyUICustomNodeSpecialist"
 description: "Develop, review, debug, and test ComfyUI custom nodes and node
   packs. Covers Python node registration, V1/V3 APIs, IMAGE/MASK/LATENT tensor

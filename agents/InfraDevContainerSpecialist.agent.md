@@ -1,4 +1,5 @@
 ---
+aro.group: "Infra"
 name: "InfraDevContainerSpecialist"
 description: "Manages VS Code dev container configurations, Dockerfile
   generation, and environment provisioning. Handles `.devcontainer` scaffolding,
