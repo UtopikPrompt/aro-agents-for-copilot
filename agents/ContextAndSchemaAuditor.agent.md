@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "Context and Schema Auditor"
+name: "Aro · Context and Schema Auditor"
 description: "Read-only audit of database/API schemas, internal component and
   external-system dependencies, configuration and environment constraints for
   design or an As-Is System Reference; returns evidence-linked boundaries and

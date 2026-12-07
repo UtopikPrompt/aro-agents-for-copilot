@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "Office Document Specialist"
+name: "Aro · Office Document Generator"
 description: "Create and validate requested native PowerPoint (.pptx) and Visio
   (.vsdx) files from supplied content using locally available generation tools."
 user-invocable: false

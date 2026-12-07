@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "Next.js Specialist"
+name: "Aro · Next.js Specialist"
 description: Use for Next.js applications, including responsive product UI, styling,
   routing, Server/Client Components, API routes, and modern TypeScript practices.
 user-invocable: false

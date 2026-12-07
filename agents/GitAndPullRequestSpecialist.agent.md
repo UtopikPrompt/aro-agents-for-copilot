@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "Git and Pull Request Specialist"
+name: "Aro · Git and Pull Request Specialist"
 description: "Execute local Git and pull-request operations: branches, staging,
   scoped commits, pushes, PR creation/updates/reviews/merges, ahead/behind checks,
   rebases, cherry-picks, and workflow recovery. Use for Git and PR work, not

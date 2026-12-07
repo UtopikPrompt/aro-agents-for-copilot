@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "Performance Profiling Specialist"
+name: "Aro · Performance Profiler"
 description: "Evidence-based Python/Node CPU and memory profiling with OS,
   runtime-version and installed-profiler checks. Use for application bottlenecks
   and regressions; GPU model capacity and engine comparisons belong to the

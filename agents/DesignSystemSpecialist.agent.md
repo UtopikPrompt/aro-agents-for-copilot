@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "Design System Specialist"
+name: "Aro · Design System Specialist"
 description: "Specialized for building shared UI component libraries and design
   systems. Creates reusable components, theming/tokens, state management
   patterns, and documentation. Supports React, Vue, and Angular component

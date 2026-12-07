@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "Architecture Expert"
+name: "Aro · Architecture Expert"
 description: "Repository architecture documentation and target-architecture
   contracts: C4 views, components, data flows, interfaces, trust boundaries,
   compatibility, and migration constraints. Use for architecture design or

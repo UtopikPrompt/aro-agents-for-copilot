@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "Test Infrastructure Specialist"
+name: "Aro · Test Infrastructure Specialist"
 description: "Generate test suites, fixtures, mocks, coverage and
   testing-specific CI gates; run scoped tests only when execution is authorized.
   Failing-job diagnosis and deployment stages remain with their dedicated

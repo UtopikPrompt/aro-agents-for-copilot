@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "MCP Server Specialist"
+name: "Aro · MCP Server Generator"
 description: "Specialized for Model Context Protocol server setup with full
   structure, configuration files, and client integration. Handles MCP server
   scaffolding, JSON-RPC protocol setup, and editor integration."

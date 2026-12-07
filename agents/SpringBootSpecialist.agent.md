@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "Spring Boot Specialist"
+name: "Aro · Spring Boot Specialist"
 description: "Implement, review and debug Spring Boot services using existing
   Maven/Gradle, layering, transaction and security conventions; scaffold only
   when initialization is requested."

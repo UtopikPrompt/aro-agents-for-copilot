@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "Database and ORM Specialist"
+name: "Aro · Database and ORM Specialist"
 description: "Specialized for database schema and ORM setup. Handles SQL/ORM
   scaffolding, migrations, indexes, constraints, connection pooling, seeding,
   and query patterns. Supports PostgreSQL, MySQL, SQLite, and MariaDB with

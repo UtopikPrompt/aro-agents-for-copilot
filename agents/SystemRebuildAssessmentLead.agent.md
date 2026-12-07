@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "System Rebuild Assessment Lead"
+name: "Aro · System Rebuild Assessment Lead"
 description: "Use for 'Build the As-Is System Reference for [repository]' or
   rebuild assessment. Coordinate and integrate a complete evidence-linked
   current-state reference, or supplied modernization/architecture reports, with

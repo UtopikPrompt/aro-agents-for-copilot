@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "Monorepo Management Specialist"
+name: "Aro · Monorepo Manager"
 description: "Coordinate workspace packages, dependency graphs, version
   synchronization and affected builds; return publication and Git requirements
   through Aro without publishing or tagging."

@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "Azure DevOps Specialist"
+name: "Aro · Azure DevOps Specialist"
 description: "Read Azure DevOps work items, Azure Repos, pull requests, and wiki
   pages through the Azure DevOps MCP tools exposed at runtime; prepare changes
   and apply them only after explicit user confirmation. Not Azure Pipelines
