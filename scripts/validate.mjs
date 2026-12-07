@@ -35,12 +35,10 @@ for (const agent of agents) {
   if (!/name:\s*\S/m.test(frontmatter)) {
     failures.push(`Missing name in ${agent.path}`);
   }
-  if (!agent.path.includes("Aro.agent.md")
-    && !/^user-invocable:\s*false/m.test(frontmatter)) {
+  if (!/^user-invocable:\s*false/m.test(frontmatter)) {
     failures.push(`Subagent worker must set user-invocable false: ${agent.path}`);
   }
-  if (!agent.path.includes("Aro.agent.md")
-    && !/^disable-model-invocation:\s*false/m.test(frontmatter)) {
+  if (!/^disable-model-invocation:\s*false/m.test(frontmatter)) {
     failures.push(`Subagent worker must allow delegation: ${agent.path}`);
   }
   if (/orchestrator/i.test(body)) {

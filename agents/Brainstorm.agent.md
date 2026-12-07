@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "Brainstorm"
+name: "Brainstorming Partner"
 description: "Divergent thinking agent optimized for generating low-token
   architectural alternatives, edge-case evaluations, and code pattern options
   under strict local sandbox limits."

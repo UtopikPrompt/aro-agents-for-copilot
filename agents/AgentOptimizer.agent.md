@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: AgentOptimizer
+name: "Agent Optimizer"
 description: >
   Analyze and optimize a VS Code agent (its definition, tools, description/WHEN
   trigger, skills, and instructions) for the explicitly named target agent, or

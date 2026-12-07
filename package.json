@@ -1,7 +1,7 @@
 {
   "name": "aro-agents-for-copilot",
   "displayName": "Aro Agents for Copilot",
-  "description": "Aro dispatcher and worker agents for GitHub Copilot Chat.",
+  "description": "Specialist worker agents for GitHub Copilot Chat.",
   "version": "0.0.0",
   "publisher": "UtopikPrompt",
   "engines": {
@@ -14,7 +14,7 @@
   "keywords": [
     "copilot",
     "agents",
-    "orchestrator"
+    "specialists"
   ],
   "extensionDependencies": [
     "UtopikPrompt.aro-skills-for-copilot",
@@ -38,13 +38,6 @@
         "when": "!aroMgmt.agentDisabled.AgentOptimizer"
       },
       {
-        "path": "./agents/Aro.agent.md"
-      },
-      {
-        "path": "./agents/AroJudge.agent.md",
-        "when": "!aroMgmt.agentDisabled.AroJudge"
-      },
-      {
         "path": "./agents/Brainstorm.agent.md",
         "when": "!aroMgmt.agentDisabled.Brainstorm"
       },
@@ -53,156 +46,156 @@
         "when": "!aroMgmt.agentDisabled.BusinessKnowledgeExpert"
       },
       {
-        "path": "./agents/CodeArchitectureExpert.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeArchitectureExpert"
+        "path": "./agents/ArchitectureExpert.agent.md",
+        "when": "!aroMgmt.agentDisabled.ArchitectureExpert"
       },
       {
-        "path": "./agents/CodeComfyUICustomNodeSpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeComfyUICustomNodeSpecialist"
+        "path": "./agents/ComfyUICustomNodeSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.ComfyUICustomNodeSpecialist"
       },
       {
-        "path": "./agents/CodeContextSchemaAuditor.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeContextSchemaAuditor"
+        "path": "./agents/ContextSchemaAuditor.agent.md",
+        "when": "!aroMgmt.agentDisabled.ContextSchemaAuditor"
       },
       {
-        "path": "./agents/CodeDatabaseORMGenerator.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeDatabaseORMGenerator"
+        "path": "./agents/DatabaseORMGenerator.agent.md",
+        "when": "!aroMgmt.agentDisabled.DatabaseORMGenerator"
       },
       {
-        "path": "./agents/CodeDesignSystemSpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeDesignSystemSpecialist"
+        "path": "./agents/DesignSystemSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.DesignSystemSpecialist"
       },
       {
-        "path": "./agents/CodeExpressSpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeExpressSpecialist"
+        "path": "./agents/ExpressSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.ExpressSpecialist"
       },
       {
-        "path": "./agents/CodeFastApiSpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeFastApiSpecialist"
+        "path": "./agents/FastApiSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.FastApiSpecialist"
       },
       {
-        "path": "./agents/CodeFrameworkDiagnostician.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeFrameworkDiagnostician"
+        "path": "./agents/FrameworkDiagnostician.agent.md",
+        "when": "!aroMgmt.agentDisabled.FrameworkDiagnostician"
       },
       {
-        "path": "./agents/CodeGeneralist.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeGeneralist"
+        "path": "./agents/Generalist.agent.md",
+        "when": "!aroMgmt.agentDisabled.Generalist"
       },
       {
-        "path": "./agents/CodeGraphQLTRPCAgent.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeGraphQLTRPCAgent"
+        "path": "./agents/GraphQLTRPCAgent.agent.md",
+        "when": "!aroMgmt.agentDisabled.GraphQLTRPCAgent"
       },
       {
-        "path": "./agents/CodeMockupWireframeSpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeMockupWireframeSpecialist"
+        "path": "./agents/MockupWireframeSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.MockupWireframeSpecialist"
       },
       {
-        "path": "./agents/CodeNextJsSpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeNextJsSpecialist"
+        "path": "./agents/NextJsSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.NextJsSpecialist"
       },
       {
-        "path": "./agents/CodeProductModernizationExpert.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeProductModernizationExpert"
+        "path": "./agents/ProductModernizationExpert.agent.md",
+        "when": "!aroMgmt.agentDisabled.ProductModernizationExpert"
       },
       {
-        "path": "./agents/CodeQualityGuardrailReviewer.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeQualityGuardrailReviewer"
+        "path": "./agents/QualityGuardrailReviewer.agent.md",
+        "when": "!aroMgmt.agentDisabled.QualityGuardrailReviewer"
       },
       {
-        "path": "./agents/CodeReactViteSpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeReactViteSpecialist"
+        "path": "./agents/ReactViteSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.ReactViteSpecialist"
       },
       {
-        "path": "./agents/CodeRebuildEngineer.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeRebuildEngineer"
+        "path": "./agents/RebuildEngineer.agent.md",
+        "when": "!aroMgmt.agentDisabled.RebuildEngineer"
       },
       {
-        "path": "./agents/CodeSpringBootSpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.CodeSpringBootSpecialist"
+        "path": "./agents/SpringBootSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.SpringBootSpecialist"
       },
       {
         "path": "./agents/ContextSummarizer.agent.md",
         "when": "!aroMgmt.agentDisabled.ContextSummarizer"
       },
       {
-        "path": "./agents/GovArchitectureRecordsExpert.agent.md",
-        "when": "!aroMgmt.agentDisabled.GovArchitectureRecordsExpert"
+        "path": "./agents/ArchitectureRecordsExpert.agent.md",
+        "when": "!aroMgmt.agentDisabled.ArchitectureRecordsExpert"
       },
       {
-        "path": "./agents/GovDocumentationSuiteGenerator.agent.md",
-        "when": "!aroMgmt.agentDisabled.GovDocumentationSuiteGenerator"
+        "path": "./agents/DocumentationSuiteGenerator.agent.md",
+        "when": "!aroMgmt.agentDisabled.DocumentationSuiteGenerator"
       },
       {
-        "path": "./agents/GovGitWorkflowAgent.agent.md",
-        "when": "!aroMgmt.agentDisabled.GovGitWorkflowAgent"
+        "path": "./agents/GitWorkflowAgent.agent.md",
+        "when": "!aroMgmt.agentDisabled.GitWorkflowAgent"
       },
       {
-        "path": "./agents/GovGithubAgent.agent.md",
-        "when": "!aroMgmt.agentDisabled.GovGithubAgent"
+        "path": "./agents/GithubAgent.agent.md",
+        "when": "!aroMgmt.agentDisabled.GithubAgent"
       },
       {
-        "path": "./agents/GovOfficeDocumentGenerator.agent.md",
-        "when": "!aroMgmt.agentDisabled.GovOfficeDocumentGenerator"
+        "path": "./agents/OfficeDocumentGenerator.agent.md",
+        "when": "!aroMgmt.agentDisabled.OfficeDocumentGenerator"
       },
       {
-        "path": "./agents/GovWebResearchAgent.agent.md",
-        "when": "!aroMgmt.agentDisabled.GovWebResearchAgent"
+        "path": "./agents/WebResearchAgent.agent.md",
+        "when": "!aroMgmt.agentDisabled.WebResearchAgent"
       },
       {
-        "path": "./agents/InfraAzureDevOpsAgent.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraAzureDevOpsAgent"
+        "path": "./agents/AzureDevOpsAgent.agent.md",
+        "when": "!aroMgmt.agentDisabled.AzureDevOpsAgent"
       },
       {
-        "path": "./agents/InfraCIDiagnostics.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraCIDiagnostics"
+        "path": "./agents/CIDiagnostics.agent.md",
+        "when": "!aroMgmt.agentDisabled.CIDiagnostics"
       },
       {
-        "path": "./agents/InfraCloudDeploymentAgent.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraCloudDeploymentAgent"
+        "path": "./agents/CloudDeploymentAgent.agent.md",
+        "when": "!aroMgmt.agentDisabled.CloudDeploymentAgent"
       },
       {
-        "path": "./agents/InfraDevContainerSpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraDevContainerSpecialist"
+        "path": "./agents/DevContainerSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.DevContainerSpecialist"
       },
       {
-        "path": "./agents/InfraIaCGenerator.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraIaCGenerator"
+        "path": "./agents/IaCGenerator.agent.md",
+        "when": "!aroMgmt.agentDisabled.IaCGenerator"
       },
       {
-        "path": "./agents/InfraKubernetesEngineer.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraKubernetesEngineer"
+        "path": "./agents/KubernetesEngineer.agent.md",
+        "when": "!aroMgmt.agentDisabled.KubernetesEngineer"
       },
       {
-        "path": "./agents/InfraLLMInferenceSpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraLLMInferenceSpecialist"
+        "path": "./agents/LLMInferenceSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.LLMInferenceSpecialist"
       },
       {
-        "path": "./agents/InfraMCPServerGenerator.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraMCPServerGenerator"
+        "path": "./agents/MCPServerGenerator.agent.md",
+        "when": "!aroMgmt.agentDisabled.MCPServerGenerator"
       },
       {
-        "path": "./agents/InfraMonorepoManager.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraMonorepoManager"
+        "path": "./agents/MonorepoManager.agent.md",
+        "when": "!aroMgmt.agentDisabled.MonorepoManager"
       },
       {
-        "path": "./agents/InfraObservabilitySpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraObservabilitySpecialist"
+        "path": "./agents/ObservabilitySpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.ObservabilitySpecialist"
       },
       {
-        "path": "./agents/InfraPerformanceProfiler.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraPerformanceProfiler"
+        "path": "./agents/PerformanceProfiler.agent.md",
+        "when": "!aroMgmt.agentDisabled.PerformanceProfiler"
       },
       {
-        "path": "./agents/InfraReleaseManager.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraReleaseManager"
+        "path": "./agents/ReleaseManager.agent.md",
+        "when": "!aroMgmt.agentDisabled.ReleaseManager"
       },
       {
-        "path": "./agents/InfraSecurityAuthAgent.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraSecurityAuthAgent"
+        "path": "./agents/SecurityAuthAgent.agent.md",
+        "when": "!aroMgmt.agentDisabled.SecurityAuthAgent"
       },
       {
-        "path": "./agents/InfraTestInfrastructureGenerator.agent.md",
-        "when": "!aroMgmt.agentDisabled.InfraTestInfrastructureGenerator"
+        "path": "./agents/TestInfrastructureGenerator.agent.md",
+        "when": "!aroMgmt.agentDisabled.TestInfrastructureGenerator"
       },
       {
         "path": "./agents/MultiLanguageBuilder.agent.md",

@@ -33,6 +33,11 @@ jobs:
           npm version "$version" --no-git-tag-version
       - run: npm run vscode:prepublish
       - name: Publish to VS Code Marketplace
-        run: npx --yes @vscode/vsce publish
+        run: |
+          if [[ "${{ github.event.release.prerelease }}" == "true" ]]; then
+            npx --yes @vscode/vsce publish --pre-release
+          else
+            npx --yes @vscode/vsce publish
+          fi
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}

@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "MultiLanguageBuilder"
+name: "Polyglot Build Specialist"
 description: "Handles polyglot builds across Python/Node.js/TypeScript with
   polyglot package management (pip/pnpm/yarn). Manages workspace isolation,
   version pinning, and cross-language dependency resolution."
@@ -53,7 +53,7 @@ When this workflow is relevant, read and follow the bundled `secure-development-
 1. **Python Dependencies**: Use pyproject.toml with strict version pinning
 2. **JavaScript Dependencies**: Use pnpm/yarn with deduped lockfile
 3. **Cross-Language Dependencies**: Document in the repository's existing workspace/build conventions
-4. **Version Sync**: Use the repository's configured versioning tools; cross-package release coordination belongs to InfraMonorepoManager
+4. **Version Sync**: Use the repository's configured versioning tools; cross-package release coordination belongs to Monorepo Management Specialist
 
 ## Build Orchestration
 1. **Environment Setup**: Create isolated virtual environments for each language

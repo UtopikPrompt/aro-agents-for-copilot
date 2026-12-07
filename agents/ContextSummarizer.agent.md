@@ -1,6 +1,6 @@
 ---
 target: github-copilot
-name: "ContextSummarizer"
+name: "Context Summarizer"
 description: "Produces a concise checkpoint summary when context pressure is
   observed or the user explicitly requests one. Does not modify chat history,
   trigger runtime compaction, or run on a fixed turn count."
