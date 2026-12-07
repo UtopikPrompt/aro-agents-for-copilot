@@ -1,0 +1,213 @@
+{
+  "name": "aro-agents-for-copilot",
+  "displayName": "Aro Agents for Copilot",
+  "description": "Specialist worker agents for GitHub Copilot Chat.",
+  "version": "0.0.0",
+  "publisher": "UtopikPrompt",
+  "engines": {
+    "vscode": "^1.111.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "keywords": [
+    "copilot",
+    "agents",
+    "specialists"
+  ],
+  "extensionDependencies": [
+    "UtopikPrompt.aro-skills-for-copilot",
+    "GitHub.copilot-chat"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UtopikPrompt/aro-agents-for-copilot.git"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node scripts/validate.mjs",
+    "plugin:build": "node scripts/build-plugin.mjs",
+    "vscode:prepublish": "npm test && npm run lint",
+    "package": "vsce package"
+  },
+  "contributes": {
+    "chatAgents": [
+      {
+        "path": "./agents/AgentOptimizer.agent.md",
+        "when": "!aroMgmt.agentDisabled.AgentOptimizer"
+      },
+      {
+        "path": "./agents/Brainstorm.agent.md",
+        "when": "!aroMgmt.agentDisabled.Brainstorm"
+      },
+      {
+        "path": "./agents/BusinessKnowledgeExpert.agent.md",
+        "when": "!aroMgmt.agentDisabled.BusinessKnowledgeExpert"
+      },
+      {
+        "path": "./agents/ArchitectureExpert.agent.md",
+        "when": "!aroMgmt.agentDisabled.ArchitectureExpert"
+      },
+      {
+        "path": "./agents/ComfyUICustomNodeSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.ComfyUICustomNodeSpecialist"
+      },
+      {
+        "path": "./agents/ContextSchemaAuditor.agent.md",
+        "when": "!aroMgmt.agentDisabled.ContextSchemaAuditor"
+      },
+      {
+        "path": "./agents/DatabaseORMGenerator.agent.md",
+        "when": "!aroMgmt.agentDisabled.DatabaseORMGenerator"
+      },
+      {
+        "path": "./agents/DesignSystemSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.DesignSystemSpecialist"
+      },
+      {
+        "path": "./agents/ExpressSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.ExpressSpecialist"
+      },
+      {
+        "path": "./agents/FastApiSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.FastApiSpecialist"
+      },
+      {
+        "path": "./agents/FrameworkDiagnostician.agent.md",
+        "when": "!aroMgmt.agentDisabled.FrameworkDiagnostician"
+      },
+      {
+        "path": "./agents/Generalist.agent.md",
+        "when": "!aroMgmt.agentDisabled.Generalist"
+      },
+      {
+        "path": "./agents/GraphQLTRPCAgent.agent.md",
+        "when": "!aroMgmt.agentDisabled.GraphQLTRPCAgent"
+      },
+      {
+        "path": "./agents/MockupWireframeSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.MockupWireframeSpecialist"
+      },
+      {
+        "path": "./agents/NextJsSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.NextJsSpecialist"
+      },
+      {
+        "path": "./agents/ProductModernizationExpert.agent.md",
+        "when": "!aroMgmt.agentDisabled.ProductModernizationExpert"
+      },
+      {
+        "path": "./agents/QualityGuardrailReviewer.agent.md",
+        "when": "!aroMgmt.agentDisabled.QualityGuardrailReviewer"
+      },
+      {
+        "path": "./agents/ReactViteSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.ReactViteSpecialist"
+      },
+      {
+        "path": "./agents/RebuildEngineer.agent.md",
+        "when": "!aroMgmt.agentDisabled.RebuildEngineer"
+      },
+      {
+        "path": "./agents/SpringBootSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.SpringBootSpecialist"
+      },
+      {
+        "path": "./agents/ContextSummarizer.agent.md",
+        "when": "!aroMgmt.agentDisabled.ContextSummarizer"
+      },
+      {
+        "path": "./agents/ArchitectureRecordsExpert.agent.md",
+        "when": "!aroMgmt.agentDisabled.ArchitectureRecordsExpert"
+      },
+      {
+        "path": "./agents/DocumentationSuiteGenerator.agent.md",
+        "when": "!aroMgmt.agentDisabled.DocumentationSuiteGenerator"
+      },
+      {
+        "path": "./agents/GitWorkflowAgent.agent.md",
+        "when": "!aroMgmt.agentDisabled.GitWorkflowAgent"
+      },
+      {
+        "path": "./agents/GithubAgent.agent.md",
+        "when": "!aroMgmt.agentDisabled.GithubAgent"
+      },
+      {
+        "path": "./agents/OfficeDocumentGenerator.agent.md",
+        "when": "!aroMgmt.agentDisabled.OfficeDocumentGenerator"
+      },
+      {
+        "path": "./agents/WebResearchAgent.agent.md",
+        "when": "!aroMgmt.agentDisabled.WebResearchAgent"
+      },
+      {
+        "path": "./agents/AzureDevOpsAgent.agent.md",
+        "when": "!aroMgmt.agentDisabled.AzureDevOpsAgent"
+      },
+      {
+        "path": "./agents/CIDiagnostics.agent.md",
+        "when": "!aroMgmt.agentDisabled.CIDiagnostics"
+      },
+      {
+        "path": "./agents/CloudDeploymentAgent.agent.md",
+        "when": "!aroMgmt.agentDisabled.CloudDeploymentAgent"
+      },
+      {
+        "path": "./agents/DevContainerSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.DevContainerSpecialist"
+      },
+      {
+        "path": "./agents/IaCGenerator.agent.md",
+        "when": "!aroMgmt.agentDisabled.IaCGenerator"
+      },
+      {
+        "path": "./agents/KubernetesEngineer.agent.md",
+        "when": "!aroMgmt.agentDisabled.KubernetesEngineer"
+      },
+      {
+        "path": "./agents/LLMInferenceSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.LLMInferenceSpecialist"
+      },
+      {
+        "path": "./agents/MCPServerGenerator.agent.md",
+        "when": "!aroMgmt.agentDisabled.MCPServerGenerator"
+      },
+      {
+        "path": "./agents/MonorepoManager.agent.md",
+        "when": "!aroMgmt.agentDisabled.MonorepoManager"
+      },
+      {
+        "path": "./agents/ObservabilitySpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.ObservabilitySpecialist"
+      },
+      {
+        "path": "./agents/PerformanceProfiler.agent.md",
+        "when": "!aroMgmt.agentDisabled.PerformanceProfiler"
+      },
+      {
+        "path": "./agents/ReleaseManager.agent.md",
+        "when": "!aroMgmt.agentDisabled.ReleaseManager"
+      },
+      {
+        "path": "./agents/SecurityAuthAgent.agent.md",
+        "when": "!aroMgmt.agentDisabled.SecurityAuthAgent"
+      },
+      {
+        "path": "./agents/TestInfrastructureGenerator.agent.md",
+        "when": "!aroMgmt.agentDisabled.TestInfrastructureGenerator"
+      },
+      {
+        "path": "./agents/MultiLanguageBuilder.agent.md",
+        "when": "!aroMgmt.agentDisabled.MultiLanguageBuilder"
+      },
+      {
+        "path": "./agents/ProjectAssessmentExpert.agent.md",
+        "when": "!aroMgmt.agentDisabled.ProjectAssessmentExpert"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.1"
+  }
+}
