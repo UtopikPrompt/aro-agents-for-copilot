@@ -66,24 +66,12 @@
         "when": "!aroMgmt.agentDisabled.DesignSystemSpecialist"
       },
       {
-        "path": "./agents/ExpressSpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.ExpressSpecialist"
-      },
-      {
-        "path": "./agents/FastAPISpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.FastAPISpecialist"
-      },
-      {
         "path": "./agents/FrameworkDiagnosticsSpecialist.agent.md",
         "when": "!aroMgmt.agentDisabled.FrameworkDiagnosticsSpecialist"
       },
       {
         "path": "./agents/GeneralCodingSpecialist.agent.md",
         "when": "!aroMgmt.agentDisabled.GeneralCodingSpecialist"
-      },
-      {
-        "path": "./agents/GraphQLAndTRPCSpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.GraphQLAndTRPCSpecialist"
       },
       {
         "path": "./agents/UIMockupAndWireframeSpecialist.agent.md",
@@ -108,10 +96,6 @@
       {
         "path": "./agents/SystemRebuildAssessmentLead.agent.md",
         "when": "!aroMgmt.agentDisabled.SystemRebuildAssessmentLead"
-      },
-      {
-        "path": "./agents/SpringBootSpecialist.agent.md",
-        "when": "!aroMgmt.agentDisabled.SpringBootSpecialist"
       },
       {
         "path": "./agents/ContextSummarizer.agent.md",
@@ -144,6 +128,10 @@
       {
         "path": "./agents/AzureDevOpsSpecialist.agent.md",
         "when": "!aroMgmt.agentDisabled.AzureDevOpsSpecialist"
+      },
+      {
+        "path": "./agents/BackendApiSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.BackendApiSpecialist"
       },
       {
         "path": "./agents/CIDiagnosticsSpecialist.agent.md",

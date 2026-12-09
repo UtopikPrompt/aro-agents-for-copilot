@@ -5,6 +5,7 @@ A VS Code extension that publishes Aro's worker agents for GitHub Copilot Chat.
 ## Structure
 
 - `agents/` - Markdown definitions for specialist worker agents contributed to Copilot.
+- `agents/BackendApiSpecialist.agent.md` covers Express, FastAPI, Spring Boot, GraphQL, and tRPC; framework-specific procedures are contributed as skills by Aro Skills. Database/ORM-only schema and migration work remains with its dedicated specialist.
 - `plugin.json` and `scripts/build-plugin.mjs` - Build a Copilot Agent Plugin distribution containing these workers plus Aro and AroJudge from the sibling Aro Management checkout.
 - `scripts/` - Validation and maintenance scripts.
 - `test/` - Tests for extension behavior.
