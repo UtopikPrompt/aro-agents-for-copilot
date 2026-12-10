@@ -21,8 +21,24 @@ generate schemas, modify files, execute commands or delegate.
   only relevant database DDL/ORM models/migrations, API specifications and handlers,
   configuration schemas, dependency versions, deployment manifests and nearby tests.
   Expand scope only when a dependency or contradiction requires it.
-- Record each source with a stable ID, repository-relative path, locator, version or
-  unknown, and evidence status: observed, asserted, inferred, contradicted or unknown.
+- Return full evidence records, not only summaries or citations. Each record must
+  include `evidence_id`, `source`, `container`, `native_id`, `revision`, `run_id`,
+  `locator`, `status`, `coverage`, `claim_basis`, and `limitations`. Use the exact
+  identity fields and canonical `evidence_id` form required by the downstream
+  Project Assessment Expert: `source:container:native_id@revision` or
+  `source:container:native_id@run:<run_id>`. Percent-encode variable ID components
+  once using uppercase hexadecimal and UTF-8; do not normalize or invent source
+  metadata. If a revision or run ID is unavailable, state `UNKNOWN` in its field
+  and use the revision form with `@UNKNOWN`. Keep the repository-relative path and
+  precise locator in the record so each claim can be checked.
+- Record each source's evidence status: observed, asserted, inferred, contradicted
+  or unknown. Separately report coverage as COMPLETE, PARTIAL, BLOCKED, DENIED,
+  EMPTY, ERROR or UNKNOWN, as supported by the tool result.
+- Distinguish an empty source from unavailable evidence. Mark coverage `EMPTY` only
+  when a successful listing of the exact authorized scope confirms it contains no
+  in-scope items. A search with no matches, an unreadable path, or missing tool
+  output does not establish emptiness; report those as PARTIAL, BLOCKED, ERROR or
+  UNKNOWN and quote the exact limitation without implying the workspace is empty.
   Compare declared contracts to the implementation that consumes or enforces them;
   a schema or specification alone does not establish runtime behavior.
 - Inspect relevant test sources where available. Trace assertions, fixtures and mocks

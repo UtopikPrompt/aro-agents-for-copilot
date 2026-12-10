@@ -9,6 +9,7 @@ const expectedWorkerNames = {
   ArchitectureExpert: "Aro · Architecture Expert",
   ArchitectureRecordsSpecialist: "Aro · Architecture Records Specialist",
   AzureDevOpsSpecialist: "Aro · Azure DevOps Specialist",
+  BackendApiSpecialist: "Aro · Backend/API Specialist",
   BrainstormingPartner: "Aro · Brainstorming Partner",
   BusinessKnowledgeExpert: "Aro · Business Knowledge Expert",
   CIDiagnosticsSpecialist: "Aro · CI Diagnostics Specialist",
@@ -20,13 +21,10 @@ const expectedWorkerNames = {
   DesignSystemSpecialist: "Aro · Design System Specialist",
   DevelopmentContainerSpecialist: "Aro · Development Container Specialist",
   DocumentationSpecialist: "Aro · Documentation Specialist",
-  ExpressSpecialist: "Aro · Express Specialist",
-  FastAPISpecialist: "Aro · FastAPI Specialist",
   FrameworkDiagnosticsSpecialist: "Aro · Framework Diagnostics Specialist",
   GeneralCodingSpecialist: "Aro · General Coding Specialist",
   GitAndPullRequestSpecialist: "Aro · Git and Pull Request Specialist",
   GitHubIssuesAndProjectsSpecialist: "Aro · GitHub Issues and Projects Specialist",
-  GraphQLAndTRPCSpecialist: "Aro · GraphQL and tRPC Specialist",
   InfrastructureAsCodeSpecialist: "Aro · Infrastructure as Code Specialist",
   KubernetesSpecialist: "Aro · Kubernetes Specialist",
   LocalLLMInferenceSpecialist: "Aro · Local LLM Inference Specialist",
@@ -45,7 +43,6 @@ const expectedWorkerNames = {
   SystemRebuildAssessmentLead: "Aro · System Rebuild Assessment Lead",
   ReleaseManager: "Aro · Release Manager",
   SecurityAndIdentitySpecialist: "Aro · Security and Identity Specialist",
-  SpringBootSpecialist: "Aro · Spring Boot Specialist",
   TestInfrastructureSpecialist: "Aro · Test Infrastructure Specialist",
   WebResearcher: "Aro · Web Researcher",
 };
@@ -65,7 +62,7 @@ test("every contributed agent exists", () => {
 
 test("worker filenames and frontmatter match the canonical roles", () => {
   const agents = manifest.contributes?.chatAgents ?? [];
-  assert.equal(agents.length, 43);
+  assert.equal(agents.length, 40);
   assert.deepEqual(
     agents.map((agent) => path.basename(agent.path).replace(/\.agent\.md$/i, "")).sort(),
     Object.keys(expectedWorkerNames).sort(),
@@ -90,6 +87,17 @@ test("worker display names are unique and do not use category prefixes", () => {
   });
 
   assert.equal(new Set(names).size, names.length, "Agent display names must be unique");
+});
+
+test("context auditor returns traceable records and does not infer empty sources from no matches", () => {
+  const auditor = fs.readFileSync(
+    "agents/ContextAndSchemaAuditor.agent.md",
+    "utf8",
+  );
+  assert.match(auditor, /Return full evidence records, not only summaries or citations/);
+  assert.match(auditor, /`evidence_id`, `source`, `container`, `native_id`, `revision`, `run_id`/);
+  assert.match(auditor, /successful listing of the exact authorized scope/);
+  assert.match(auditor, /A search with no matches.*does not establish emptiness/s);
 });
 
 test("agent extension declares its skill and Copilot dependencies", () => {
