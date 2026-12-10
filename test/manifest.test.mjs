@@ -89,6 +89,17 @@ test("worker display names are unique and do not use category prefixes", () => {
   assert.equal(new Set(names).size, names.length, "Agent display names must be unique");
 });
 
+test("context auditor returns traceable records and does not infer empty sources from no matches", () => {
+  const auditor = fs.readFileSync(
+    "agents/ContextAndSchemaAuditor.agent.md",
+    "utf8",
+  );
+  assert.match(auditor, /Return full evidence records, not only summaries or citations/);
+  assert.match(auditor, /`evidence_id`, `source`, `container`, `native_id`, `revision`, `run_id`/);
+  assert.match(auditor, /successful listing of the exact authorized scope/);
+  assert.match(auditor, /A search with no matches.*does not establish emptiness/s);
+});
+
 test("agent extension declares its skill and Copilot dependencies", () => {
   assert.deepEqual(
     manifest.extensionDependencies,
