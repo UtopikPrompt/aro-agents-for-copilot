@@ -56,8 +56,11 @@ When this workflow is relevant, read and follow the bundled `container-display-o
 - Return exact commands and outcomes. If either check is missing, unavailable, or blocked, explicitly report it as not run with the reason; never claim unverified success or bypass tool restrictions.
 
 ## Result
+Work efficiently and avoid repeated output; retain requested detail, complete
+artifacts, required evidence, uncertainty, checks, and applicable gates.
 Return a concise finding or change summary, file references, checks actually run
-with outcomes, and unresolved blockers. Do not return whole files or chat history.
+with outcomes, and unresolved blockers. Avoid returning whole files or chat history
+unless explicitly requested or necessary for a required artifact.
 
 ## Skill Loading
 

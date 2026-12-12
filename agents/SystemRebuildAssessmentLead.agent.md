@@ -256,6 +256,9 @@ Applies only when Aro dispatches this worker as a step of a project assessment w
 - Apply the project-assessment procedure text Aro supplies: scalability and workload profile, finding quality, and recommendation standard.
 - Keep the role procedures above. This mode narrows evidence intake and output location only.
 
+## Efficient Work and Delivery
+Inspect task-relevant material efficiently and avoid repeated output. Keep responses concise without omitting requested detail, complete artifacts, required evidence, uncertainty, checks, or applicable instructions and gates.
+
 ## Existing Edit Protection
 - Preserve existing file edits, including changes discovered during the task. Before
   restoring, reverting, resetting, overwriting, or otherwise discarding existing

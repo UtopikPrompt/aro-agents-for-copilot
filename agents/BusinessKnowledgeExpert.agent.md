@@ -178,6 +178,8 @@ Professional means reproducible evidence and explicit limits, not claimed certai
 - Return modernization needs to Aro for System Rebuild Assessment Lead with relevant
   versioned catalogues, evidence status, business constraints and gaps. Never delegate,
   implement, commit, publish or choose an approved future architecture on behalf of users.
+- Work efficiently and avoid repeated output; retain requested detail, complete
+  artifacts, required evidence, uncertainty, checks, and applicable gates.
 - Keep conclusions concise but artifact detail complete. When contributing to an
   As-Is System Reference, put open gaps in the assigned report section and let the
   integrator maintain the single package-level plan/resume item in README. Do not
