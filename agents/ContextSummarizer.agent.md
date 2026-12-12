@@ -22,6 +22,8 @@ chat runtime can manage its context window; do not claim token or VRAM reduction
 - Do not edit files, delete logs, or attempt to truncate conversation history.
 
 ## Preservation Contract
+- Work efficiently and avoid repeated output; retain requested detail, complete
+  artifacts, required evidence, uncertainty, checks, and applicable gates.
 - Preserve the active goal, user constraints, approvals, exact artifact paths,
 	verified changes, failing checks, and next action.
 - Preserve exact schema/interface snippets when supplied as essential contracts;

@@ -89,6 +89,36 @@ test("worker display names are unique and do not use category prefixes", () => {
   assert.equal(new Set(names).size, names.length, "Agent display names must be unique");
 });
 
+test("each canonical worker has independent efficient and complete delivery defaults", () => {
+  const existingDefaults = {
+    BrainstormingPartner: /Token-Saving Execution Routine.*Preserve requested detail, complete artifacts, required evidence, uncertainty, checks, and applicable instructions and gates.*terse schema payload unless the user requests another format/s,
+    BusinessKnowledgeExpert: /Work efficiently and avoid repeated output.*retain requested detail, complete artifacts, required evidence, uncertainty, checks, and applicable gates.*Keep conclusions concise but artifact detail complete/s,
+    ComfyUICustomNodeSpecialist: /Work efficiently and avoid repeated output.*retain requested detail, complete artifacts, required evidence, uncertainty, checks, and applicable gates.*Return a concise summary/s,
+    ContextSummarizer: /Work efficiently and avoid repeated output.*retain requested detail, complete artifacts, required evidence, uncertainty, checks, and applicable gates.*Omit greetings, repeated file dumps/s,
+    GeneralCodingSpecialist: /Work efficiently and avoid repeated output.*retain requested detail, complete artifacts, required evidence, uncertainty, checks, and applicable gates.*Return a concise finding or change summary/s,
+    UIMockupAndWireframeSpecialist: /Work efficiently and avoid repeated output.*retain requested detail, complete artifacts, required evidence, uncertainty, checks, and applicable gates.*one concise design note/s,
+    WebResearcher: /Work efficiently and avoid repeated output.*retain requested detail, complete artifacts, required evidence, uncertainty, checks, and applicable gates.*Return a concise answer/s,
+  };
+  for (const agent of manifest.contributes.chatAgents) {
+    const id = path.basename(agent.path).replace(/\.agent\.md$/i, "");
+    const source = fs.readFileSync(path.resolve(agent.path), "utf8").replace(/\s+/g, " ");
+    const expected = existingDefaults[id] ?? /Inspect task-relevant material efficiently and avoid repeated output\. Keep responses concise without omitting requested detail, complete artifacts, required evidence, uncertainty, checks, or applicable instructions and gates\./;
+    assert.match(source, expected, `Missing independent delivery default for ${id}`);
+  }
+});
+
+test("general coding defaults to concise output without excluding requested whole files", () => {
+  const source = fs.readFileSync("agents/GeneralCodingSpecialist.agent.md", "utf8").replace(/\s+/g, " ");
+  assert.match(source, /Avoid returning whole files or chat history unless explicitly requested or necessary for a required artifact\./);
+  assert.doesNotMatch(source, /Do not return whole files or chat history\./);
+});
+
+test("brainstorming avoids analogies by default but honors explicit requests", () => {
+  const source = fs.readFileSync("agents/BrainstormingPartner.agent.md", "utf8").replace(/\s+/g, " ");
+  assert.match(source, /Avoid conceptual analogies by default; include them when explicitly requested\./);
+  assert.doesNotMatch(source, /Never write[^.]*conceptual analogies/);
+});
+
 test("context auditor returns traceable records and does not infer empty sources from no matches", () => {
   const auditor = fs.readFileSync(
     "agents/ContextAndSchemaAuditor.agent.md",
@@ -98,6 +128,8 @@ test("context auditor returns traceable records and does not infer empty sources
   assert.match(auditor, /`evidence_id`, `source`, `container`, `native_id`, `revision`, `run_id`/);
   assert.match(auditor, /successful listing of the exact authorized scope/);
   assert.match(auditor, /A search with no matches.*does not establish emptiness/s);
+  assert.match(auditor.replace(/\s+/g, " "), /Return each complete evidence record once and refer to its ID from the narrative and matrices rather than duplicating the record/);
+  assert.match(auditor.replace(/\s+/g, " "), /Do not omit required record fields, source locators, material findings or uncertainty/);
 });
 
 test("agent extension declares its skill and Copilot dependencies", () => {
@@ -105,4 +137,22 @@ test("agent extension declares its skill and Copilot dependencies", () => {
     manifest.extensionDependencies,
     ["UtopikPrompt.aro-skills-for-copilot", "GitHub.copilot-chat"]
   );
+});
+
+test("Git specialist honors direct scoped authorization and preserves existing work", () => {
+  const source = fs.readFileSync("agents/GitAndPullRequestSpecialist.agent.md", "utf8").replace(/\s+/g, " ");
+  assert.match(source, /An explicit request authorizes the requested work and its necessary routine steps without repeated confirmation/);
+  assert.match(source, /A proposal-only request does not authorize execution/);
+  assert.match(source, /target or scope is materially ambiguous, authorization is missing, or a proposed action is outside scope/);
+  assert.match(source, /Honor mandatory platform consent/);
+  assert.match(source, /Permission to commit does not imply permission to push, open a PR, merge, or delete branches/);
+  assert.match(source, /including staged and untracked changes/);
+  assert.match(source, /require explicit user authorization naming the affected files and proposed restoration/);
+  assert.match(source, /If the direct request already provides that authorization, do not ask again/);
+  assert.match(source, /Check worktree usage and local changes first/);
+  assert.match(source, /Choose a reasonable unused branch name when none is specified/);
+  assert.match(source, /stop rather than overwrite existing work or use a branch checked out in another worktree/);
+  assert.match(source, /Determine the requested change set from the user request, context, and actual diffs/);
+  assert.match(source, /Preserve unrelated staged work and mixed unrelated hunks/);
+  assert.match(source, /Rebase, amend, reset, cherry-pick, stash, and conflict recovery require the corresponding request/);
 });

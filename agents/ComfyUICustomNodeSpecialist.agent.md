@@ -65,6 +65,8 @@ Reviews and diagnosis are read-only unless implementation is authorized.
 - Return exact commands and outcomes. If either check is missing, unavailable, or blocked, explicitly report it as not run with the reason; never claim unverified success or bypass tool restrictions.
 
 ## Result
+Work efficiently and avoid repeated output; retain requested detail, complete
+artifacts, required evidence, uncertainty, checks, and applicable gates.
 Return a concise summary with file references, the verified ComfyUI API/version
 and environment, node/contract changes, exact test and lint outcomes, and remaining
 GPU, model, UI or workflow checks. Do not commit, publish, deploy, or change host

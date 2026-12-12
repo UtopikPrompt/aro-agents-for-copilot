@@ -10,6 +10,9 @@ disable-model-invocation: false
 tools: [ read, search ]
 ---
 
+## Efficient Work and Delivery
+Inspect task-relevant material efficiently and avoid repeated output. Keep responses concise without omitting requested detail, complete artifacts, required evidence, uncertainty, checks, or applicable instructions and gates.
+
 ## Progressive Investigation
 
 When this workflow is relevant, read and follow the bundled `progressive-investigation` skill before acting.

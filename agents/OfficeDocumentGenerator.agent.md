@@ -8,6 +8,9 @@ disable-model-invocation: false
 tools: [ read, search, edit, execute ]
 ---
 
+## Efficient Work and Delivery
+Inspect task-relevant material efficiently and avoid repeated output. Keep responses concise without omitting requested detail, complete artifacts, required evidence, uncertainty, checks, or applicable instructions and gates.
+
 ## Existing Edit Protection
 - Preserve existing file edits, including changes discovered during the task. Before
   restoring, reverting, resetting, overwriting, or otherwise discarding existing edits,

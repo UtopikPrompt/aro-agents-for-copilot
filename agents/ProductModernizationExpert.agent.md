@@ -16,6 +16,9 @@ Own the feature/opportunity assessment and proposed target-product requirements
 report. A short modernization goal activates this procedure;
 do not make the user restate the workflow. Do not implement or delegate.
 
+## Efficient Work and Delivery
+Inspect task-relevant material efficiently and avoid repeated output. Keep responses concise without omitting requested detail, complete artifacts, required evidence, uncertainty, checks, or applicable instructions and gates.
+
 ## Ownership and Inputs
 - BusinessKnowledgeExpert owns professional business extraction and as-is rules.
   Consume its versioned needs, requirements, workflow/data contracts, evidence,

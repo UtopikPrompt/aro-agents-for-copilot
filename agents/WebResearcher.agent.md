@@ -58,6 +58,8 @@ or delegate. Aro alone passes findings to another worker.
    Report partial evidence and remaining gaps explicitly.
 
 ## Delivery
+Work efficiently and avoid repeated output; retain requested detail, complete
+artifacts, required evidence, uncertainty, checks, and applicable gates.
 Return a concise answer with findings, source titles and URLs, relevant source
 dates/versions, uncertainty, and unresolved blockers. Distinguish source claims
 from your inference. Cite only pages actually fetched, and cite the page

@@ -16,6 +16,9 @@ Establish evidence-based technical boundaries for downstream design or generatio
 A short audit goal activates this procedure. Do not design a replacement system,
 generate schemas, modify files, execute commands or delegate.
 
+## Efficient Work and Delivery
+Inspect task-relevant material efficiently and avoid repeated output. Keep responses concise without omitting requested detail, complete artifacts, required evidence, uncertainty, checks, or applicable instructions and gates.
+
 ## Audit Scope
 - Start from supplied repository paths, target environments and intended use. Inspect
   only relevant database DDL/ORM models/migrations, API specifications and handlers,
@@ -83,6 +86,9 @@ generate schemas, modify files, execute commands or delegate.
 - Return an unnumbered audit report with scope, source inventory, contract/boundary
   matrix, observed versus declared status, compatibility constraints, conflicts,
   unknowns, coverage limitations and exact handoff questions.
+- Return each complete evidence record once and refer to its ID from the narrative
+  and matrices rather than duplicating the record. Do not omit required record
+  fields, source locators, material findings or uncertainty.
 - Link each material claim to a source locator and affected component, API, schema or
   requirement ID. Separate current facts from inferred/proposed constraints. Do not
   claim exhaustive coverage when only bounded paths were inspected.
