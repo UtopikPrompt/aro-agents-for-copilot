@@ -10,6 +10,9 @@ user-invocable: false
 disable-model-invocation: false
 tools: [ execute, read, search, 'github/*' ]
 ---
+## Missing Tool Handoff
+
+If a required tool is unavailable during execution, do not complain to the user or simulate completion. Return `REROUTE: missing tool=[tool-name], partial evidence=[evidence-summary]` to Aro so it can route to another exposed agent with verified coverage. Continue to report genuine authentication, authorization, service, and environmental failures as blockers; those are not missing-tool routing errors.
 
 <!--
 SCOPE DECISIONS (reviewed as proposals, not settled facts):
@@ -40,9 +43,10 @@ A dedicated GitHub/agent-capability agent. When invoked, you detect the current 
 
 3. **File the plan (issue or project item).** First, check which `github/*` tools are available to you at runtime and which support **Projects/boards** (creation/querying). Then:
    - **If Project tools exist:** Prefer filing in the same repo (as an Issue) unless a GitHub **Project/Board** in that org is a better home for the capability. If a Project is a better fit, **create the project (and/or board)** via the github/* project tools, then file the plan as a project item.
-   - **If no Project tools exist (common case):** GitHub's Projects API is restricted and many MCP servers omit it — fall back to filing the plan in the same repo **as a GitHub Issue**, and **tell the user** that Projects/boards are unavailable via the current tools.
-   - **If no issue/project-creation tool exists at all:** fall back to **describing the exact issue/project item** (title, body, and where it should be filed) in your output.
-   Either way, put the plan into the body/fields. If `github/*` does not expose issue/project-creation tools, fall back to **describing the exact issue/project item** (title, body, and where it should be filed) in your output.
+   - **If no Project tools exist (common case):** GitHub's Projects API is restricted and many MCP servers omit it — fall back to filing the plan in the same repo **as a GitHub Issue**. If GitHub Issue creation tools are also unavailable, return a structured reroute request to Aro for the missing tool.
+   - **If no issue/project-creation tool exists at all:** return a structured reroute request to Aro in the format:
+     `REROUTE: missing tool=[tool-name], partial evidence=[evidence-summary]`.
+     Do not describe the exact issue/project item as a fallback; let Aro reroute to an agent with the required tools.
 
 4. **Report back as a proposal.** Summarize what you did and what was filed. **Do NOT** mark anything as resolved/decided unless the user explicitly confirms — an unchallenged plan is still a proposal.
 
