@@ -89,6 +89,36 @@ test("worker display names are unique and do not use category prefixes", () => {
   assert.equal(new Set(names).size, names.length, "Agent display names must be unique");
 });
 
+test("workers declare their tools and preserve intentional empty inventories", () => {
+  const toolsByWorker = new Map();
+
+  for (const agent of manifest.contributes.chatAgents) {
+    const id = path.basename(agent.path).replace(/\.agent\.md$/i, "");
+    const source = fs.readFileSync(path.resolve(agent.path), "utf8");
+    const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1];
+    assert.ok(frontmatter, `Missing frontmatter in ${agent.path}`);
+    assert.ok(/^description:\s*(?:.|[\r\n]\s+)+$/m.test(frontmatter), `Missing description in ${agent.path}`);
+
+    const toolsDeclaration = frontmatter.match(/^tools:\s*\[(.*?)\]\s*$/m)?.[1];
+    assert.ok(toolsDeclaration !== undefined, `Missing tools declaration in ${agent.path}`);
+
+    const tools = [...toolsDeclaration.matchAll(/['"]?([^'",\s]+)['"]?/g)]
+      .map((match) => match[1])
+      .filter(Boolean);
+    toolsByWorker.set(id, new Set(tools));
+  }
+
+  for (const [id, tools] of toolsByWorker) {
+    assert.ok(tools instanceof Set, `${id} must have a parsed tools inventory`);
+  }
+
+  assert.ok(toolsByWorker.get("GitAndPullRequestSpecialist")?.has("execute"), "GitAndPullRequestSpecialist must declare execute tool");
+  assert.ok(toolsByWorker.get("GitAndPullRequestSpecialist")?.has("github/*"), "GitAndPullRequestSpecialist must declare github/* tool family");
+  assert.ok(toolsByWorker.get("AzureDevOpsSpecialist")?.has("ado-remote-mcp/*"), "AzureDevOpsSpecialist must declare ado-remote-mcp/* tool family");
+  assert.ok(toolsByWorker.get("WebResearcher")?.has("web"), "WebResearcher must declare web tool");
+  assert.equal(toolsByWorker.get("ProjectAssessmentExpert")?.size, 0, "ProjectAssessmentExpert must be tool-free");
+});
+
 test("each canonical worker has independent efficient and complete delivery defaults", () => {
   const existingDefaults = {
     BrainstormingPartner: /Token-Saving Execution Routine.*Preserve requested detail, complete artifacts, required evidence, uncertainty, checks, and applicable instructions and gates.*terse schema payload unless the user requests another format/s,

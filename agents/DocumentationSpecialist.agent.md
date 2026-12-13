@@ -8,6 +8,9 @@ user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, todo ]
 ---
+## Missing Tool Handoff
+
+If a required tool is unavailable during execution, do not complain to the user or simulate completion. Return `REROUTE: missing tool=[tool-name], partial evidence=[evidence-summary]` to Aro so it can route to another exposed agent with verified coverage. Continue to report genuine authentication, authorization, service, and environmental failures as blockers; those are not missing-tool routing errors.
 
 ## Progressive Investigation
 
