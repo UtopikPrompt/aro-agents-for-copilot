@@ -45,6 +45,7 @@ const expectedWorkerNames = {
   SecurityAndIdentitySpecialist: "Aro · Security and Identity Specialist",
   TestInfrastructureSpecialist: "Aro · Test Infrastructure Specialist",
   WebResearcher: "Aro · Web Researcher",
+  DiagramSpecialist: "Aro · Diagram Specialist",
 };
 
 test("every contributed agent exists", () => {
@@ -62,7 +63,7 @@ test("every contributed agent exists", () => {
 
 test("worker filenames and frontmatter match the canonical roles", () => {
   const agents = manifest.contributes?.chatAgents ?? [];
-  assert.equal(agents.length, 40);
+  assert.equal(agents.length, 41);
   assert.deepEqual(
     agents.map((agent) => path.basename(agent.path).replace(/\.agent\.md$/i, "")).sort(),
     Object.keys(expectedWorkerNames).sort(),

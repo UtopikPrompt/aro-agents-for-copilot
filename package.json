@@ -190,6 +190,10 @@
         "when": "!aroMgmt.agentDisabled.PolyglotBuildSpecialist"
       },
       {
+        "path": "./agents/DiagramSpecialist.agent.md",
+        "when": "!aroMgmt.agentDisabled.DiagramSpecialist"
+      },
+      {
         "path": "./agents/ProjectAssessmentExpert.agent.md",
         "when": "!aroMgmt.agentDisabled.ProjectAssessmentExpert"
       }
