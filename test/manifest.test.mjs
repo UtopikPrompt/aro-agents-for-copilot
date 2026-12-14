@@ -4,6 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const manifest = JSON.parse(fs.readFileSync("plugin.json", "utf8"));
+const packageManifest = JSON.parse(fs.readFileSync("package.json", "utf8"));
+const readme = fs.readFileSync("README.md", "utf8");
 const agentDirectory = "com.github.copilot/agents";
 const agentPaths = fs.readdirSync(agentDirectory)
   .filter((entry) => entry.endsWith(".agent.md"))
@@ -170,6 +172,25 @@ test("plugin manifest uses Agent Plugins 1.0 metadata", () => {
   );
   assert.equal(manifest.name, "aro-agents");
   assert.equal(manifest.description, "Specialist worker agents for GitHub Copilot.");
+  assert.equal(packageManifest.version, manifest.version);
+});
+
+test("tooling does not restore VS Code extension or Marketplace publication", () => {
+  assert.equal(packageManifest.private, true);
+  assert.equal("publisher" in packageManifest, false);
+  assert.equal("engines" in packageManifest, false);
+  assert.equal("contributes" in packageManifest, false);
+  assert.equal("devDependencies" in packageManifest, false);
+  assert.equal(fs.existsSync(".github/workflows/publish.yml"), false);
+});
+
+test("README documents direct source installation and distinguishes Releases", () => {
+  assert.match(readme, /Chat: Install Plugin from Source/);
+  assert.match(readme, /\/plugin install UtopikPrompt\/aro-agents-for-copilot/);
+  assert.match(readme, /copilot plugin install UtopikPrompt\/aro-agents-for-copilot/);
+  assert.match(readme, /chat\.pluginLocations/);
+  assert.match(readme, /The repository itself is the installable distribution/);
+  assert.match(readme, /does not publish to a marketplace/);
 });
 
 test("Git specialist honors direct scoped authorization and preserves existing work", () => {
