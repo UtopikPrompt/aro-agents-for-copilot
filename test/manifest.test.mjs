@@ -3,7 +3,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-const manifest = JSON.parse(fs.readFileSync("package.json", "utf8"));
+const manifest = JSON.parse(fs.readFileSync("plugin.json", "utf8"));
+const agentDirectory = "com.github.copilot/agents";
+const agentPaths = fs.readdirSync(agentDirectory)
+  .filter((entry) => entry.endsWith(".agent.md"))
+  .map((entry) => path.join(agentDirectory, entry));
 const expectedWorkerNames = {
   AgentOptimizer: "Aro · Agent Optimizer",
   ArchitectureExpert: "Aro · Architecture Expert",
@@ -45,43 +49,40 @@ const expectedWorkerNames = {
   SecurityAndIdentitySpecialist: "Aro · Security and Identity Specialist",
   TestInfrastructureSpecialist: "Aro · Test Infrastructure Specialist",
   WebResearcher: "Aro · Web Researcher",
+  DiagramSpecialist: "Aro · Diagram Specialist",
 };
 
-test("every contributed agent exists", () => {
-  const agents = manifest.contributes?.chatAgents ?? [];
-  assert.ok(agents.length > 0);
-  assert.ok(!agents.some((agent) => /\/Aro(?:Judge)?\.agent\.md$/.test(agent.path)));
+test("every plugin agent exists", () => {
+  assert.ok(agentPaths.length > 0);
+  assert.ok(!agentPaths.some((agentPath) => /\/Aro(?:Judge)?\.agent\.md$/.test(agentPath)));
 
-  for (const agent of agents) {
-    assert.ok(fs.existsSync(path.resolve(agent.path)), `Missing ${agent.path}`);
-    const id = path.basename(agent.path).replace(/\.agent\.md$/i, "");
+  for (const agentPath of agentPaths) {
+    assert.ok(fs.existsSync(path.resolve(agentPath)), `Missing ${agentPath}`);
+    const id = path.basename(agentPath).replace(/\.agent\.md$/i, "");
     assert.doesNotMatch(id, /^(Code|Gov|Infra)[A-Z]/, `${id} retains a category prefix`);
-    assert.equal(agent.when, `!aroMgmt.agentDisabled.${id}`);
   }
 });
 
 test("worker filenames and frontmatter match the canonical roles", () => {
-  const agents = manifest.contributes?.chatAgents ?? [];
-  assert.equal(agents.length, 40);
+  assert.equal(agentPaths.length, 41);
   assert.deepEqual(
-    agents.map((agent) => path.basename(agent.path).replace(/\.agent\.md$/i, "")).sort(),
+    agentPaths.map((agentPath) => path.basename(agentPath).replace(/\.agent\.md$/i, "")).sort(),
     Object.keys(expectedWorkerNames).sort(),
   );
 
-  for (const agent of agents) {
-    const id = path.basename(agent.path).replace(/\.agent\.md$/i, "");
-    const source = fs.readFileSync(path.resolve(agent.path), "utf8");
+  for (const agentPath of agentPaths) {
+    const id = path.basename(agentPath).replace(/\.agent\.md$/i, "");
+    const source = fs.readFileSync(path.resolve(agentPath), "utf8");
     const name = source.match(/^name:\s*"(.+)"\s*$/m)?.[1];
     assert.equal(name, expectedWorkerNames[id], `Unexpected display name or filename for ${id}`);
   }
 });
 
 test("worker display names are unique and do not use category prefixes", () => {
-  const agents = manifest.contributes?.chatAgents ?? [];
-  const names = agents.map((agent) => {
-    const source = fs.readFileSync(path.resolve(agent.path), "utf8");
+  const names = agentPaths.map((agentPath) => {
+    const source = fs.readFileSync(path.resolve(agentPath), "utf8");
     const name = source.match(/^name:\s*[\"']?(.+?)[\"']?\s*$/m)?.[1]?.trim();
-    assert.ok(name, `Missing display name in ${agent.path}`);
+    assert.ok(name, `Missing display name in ${agentPath}`);
     assert.doesNotMatch(name, /^(Code|Gov|Infra)[A-Z]/, `${name} retains a category prefix`);
     return name;
   });
@@ -92,15 +93,15 @@ test("worker display names are unique and do not use category prefixes", () => {
 test("workers declare their tools and preserve intentional empty inventories", () => {
   const toolsByWorker = new Map();
 
-  for (const agent of manifest.contributes.chatAgents) {
-    const id = path.basename(agent.path).replace(/\.agent\.md$/i, "");
-    const source = fs.readFileSync(path.resolve(agent.path), "utf8");
+  for (const agentPath of agentPaths) {
+    const id = path.basename(agentPath).replace(/\.agent\.md$/i, "");
+    const source = fs.readFileSync(path.resolve(agentPath), "utf8");
     const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1];
-    assert.ok(frontmatter, `Missing frontmatter in ${agent.path}`);
-    assert.ok(/^description:\s*(?:.|[\r\n]\s+)+$/m.test(frontmatter), `Missing description in ${agent.path}`);
+    assert.ok(frontmatter, `Missing frontmatter in ${agentPath}`);
+    assert.ok(/^description:\s*(?:.|[\r\n]\s+)+$/m.test(frontmatter), `Missing description in ${agentPath}`);
 
     const toolsDeclaration = frontmatter.match(/^tools:\s*\[(.*?)\]\s*$/m)?.[1];
-    assert.ok(toolsDeclaration !== undefined, `Missing tools declaration in ${agent.path}`);
+    assert.ok(toolsDeclaration !== undefined, `Missing tools declaration in ${agentPath}`);
 
     const tools = [...toolsDeclaration.matchAll(/['"]?([^'",\s]+)['"]?/g)]
       .map((match) => match[1])
@@ -129,29 +130,29 @@ test("each canonical worker has independent efficient and complete delivery defa
     UIMockupAndWireframeSpecialist: /Work efficiently and avoid repeated output.*retain requested detail, complete artifacts, required evidence, uncertainty, checks, and applicable gates.*one concise design note/s,
     WebResearcher: /Work efficiently and avoid repeated output.*retain requested detail, complete artifacts, required evidence, uncertainty, checks, and applicable gates.*Return a concise answer/s,
   };
-  for (const agent of manifest.contributes.chatAgents) {
-    const id = path.basename(agent.path).replace(/\.agent\.md$/i, "");
-    const source = fs.readFileSync(path.resolve(agent.path), "utf8").replace(/\s+/g, " ");
+  for (const agentPath of agentPaths) {
+    const id = path.basename(agentPath).replace(/\.agent\.md$/i, "");
+    const source = fs.readFileSync(path.resolve(agentPath), "utf8").replace(/\s+/g, " ");
     const expected = existingDefaults[id] ?? /Inspect task-relevant material efficiently and avoid repeated output\. Keep responses concise without omitting requested detail, complete artifacts, required evidence, uncertainty, checks, or applicable instructions and gates\./;
     assert.match(source, expected, `Missing independent delivery default for ${id}`);
   }
 });
 
 test("general coding defaults to concise output without excluding requested whole files", () => {
-  const source = fs.readFileSync("agents/GeneralCodingSpecialist.agent.md", "utf8").replace(/\s+/g, " ");
+  const source = fs.readFileSync(`${agentDirectory}/GeneralCodingSpecialist.agent.md`, "utf8").replace(/\s+/g, " ");
   assert.match(source, /Avoid returning whole files or chat history unless explicitly requested or necessary for a required artifact\./);
   assert.doesNotMatch(source, /Do not return whole files or chat history\./);
 });
 
 test("brainstorming avoids analogies by default but honors explicit requests", () => {
-  const source = fs.readFileSync("agents/BrainstormingPartner.agent.md", "utf8").replace(/\s+/g, " ");
+  const source = fs.readFileSync(`${agentDirectory}/BrainstormingPartner.agent.md`, "utf8").replace(/\s+/g, " ");
   assert.match(source, /Avoid conceptual analogies by default; include them when explicitly requested\./);
   assert.doesNotMatch(source, /Never write[^.]*conceptual analogies/);
 });
 
 test("context auditor returns traceable records and does not infer empty sources from no matches", () => {
   const auditor = fs.readFileSync(
-    "agents/ContextAndSchemaAuditor.agent.md",
+    `${agentDirectory}/ContextAndSchemaAuditor.agent.md`,
     "utf8",
   );
   assert.match(auditor, /Return full evidence records, not only summaries or citations/);
@@ -162,15 +163,17 @@ test("context auditor returns traceable records and does not infer empty sources
   assert.match(auditor.replace(/\s+/g, " "), /Do not omit required record fields, source locators, material findings or uncertainty/);
 });
 
-test("agent extension declares its skill and Copilot dependencies", () => {
-  assert.deepEqual(
-    manifest.extensionDependencies,
-    ["UtopikPrompt.aro-skills-for-copilot", "GitHub.copilot-chat"]
+test("plugin manifest uses Agent Plugins 1.0 metadata", () => {
+  assert.equal(
+    manifest.$schema,
+    "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   );
+  assert.equal(manifest.name, "aro-agents");
+  assert.equal(manifest.description, "Specialist worker agents for GitHub Copilot.");
 });
 
 test("Git specialist honors direct scoped authorization and preserves existing work", () => {
-  const source = fs.readFileSync("agents/GitAndPullRequestSpecialist.agent.md", "utf8").replace(/\s+/g, " ");
+  const source = fs.readFileSync(`${agentDirectory}/GitAndPullRequestSpecialist.agent.md`, "utf8").replace(/\s+/g, " ");
   assert.match(source, /An explicit request authorizes the requested work and its necessary routine steps without repeated confirmation/);
   assert.match(source, /A proposal-only request does not authorize execution/);
   assert.match(source, /target or scope is materially ambiguous, authorization is missing, or a proposed action is outside scope/);

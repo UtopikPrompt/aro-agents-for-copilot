@@ -1,20 +1,29 @@
 # Aro Agents for Copilot
 
-A VS Code extension that publishes Aro's worker agents for GitHub Copilot Chat.
+A native Agent Plugin containing Aro's specialist worker agents for GitHub
+Copilot.
 
 ## Structure
 
-- `agents/` - Markdown definitions for specialist worker agents contributed to Copilot.
-- `agents/BackendApiSpecialist.agent.md` covers Express, FastAPI, Spring Boot, GraphQL, and tRPC; framework-specific procedures are contributed as skills by Aro Skills. Database/ORM-only schema and migration work remains with its dedicated specialist.
-- `plugin.json` and `scripts/build-plugin.mjs` - Build a Copilot Agent Plugin distribution containing these workers plus Aro and AroJudge from the sibling Aro Management checkout.
-- `scripts/` - Validation and maintenance scripts.
-- `test/` - Tests for extension behavior.
+- `plugin.json` — Agent Plugins 1.0 manifest.
+- `com.github.copilot/agents/` — Copilot-specific agent definitions.
+- `scripts/` — plugin validation and maintenance scripts.
+- `test/` — behavior and manifest tests.
 
-## Dependencies
+The plugin supplies specialist workers. Aro, Aro Judge, and executable
+management tools are owned by
+[Aro Management for Copilot](https://github.com/UtopikPrompt/aro-mgmt-for-copilot).
 
-The agent extension depends on [Aro Skills for Copilot](https://github.com/UtopikPrompt/aro-skills-for-copilot) and GitHub Copilot Chat. Aro and AroJudge are contributed by [Aro Management for Copilot](https://github.com/UtopikPrompt/aro-mgmt-for-copilot), which depends on this extension for specialist workers.
+Reusable skills are supplied separately by
+[Aro Skills for Copilot](https://github.com/UtopikPrompt/aro-skills-for-copilot).
+Agent Plugins 1.0 has no extension-dependency field, so install those plugins
+separately when their components are required.
 
-When Aro Management is installed, its agent manager can disable individual specialist workers. Specialist agents remain available by default when the management extension is not installed.
+## Installation
+
+In VS Code, use **Chat: Install Plugin from Source** and select this repository
+or a local clone. For development, the repository can also be registered with
+the `chat.pluginLocations` setting.
 
 ## Development
 
@@ -22,7 +31,6 @@ When Aro Management is installed, its agent manager can disable individual speci
 npm install
 npm test
 npm run lint
-npm run package
 ```
 
-To build the Copilot Agent Plugin, check out `aro-mgmt-for-copilot` beside this repository and run `npm run plugin:build`.
+Release tags must match the version in `plugin.json`.

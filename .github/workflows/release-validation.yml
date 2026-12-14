@@ -1,0 +1,35 @@
+name: Validate Agent Plugin Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-agent-plugin-release
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Verify release tag matches plugin version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${RELEASE_TAG#v}"
+          expected="$(node -p "require('./plugin.json').version")"
+          if [[ "$version" != "$expected" ]]; then
+            echo "Release tag $RELEASE_TAG does not match plugin version $expected" >&2
+            exit 1
+          fi
+      - run: npm test
+      - run: npm run lint
