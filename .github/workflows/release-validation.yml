@@ -1,4 +1,4 @@
-name: Validate Agent Plugin Release
+name: Validate Agent Plugin GitHub Release
 
 on:
   release:
@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   validate:
+    name: Validate release metadata and plugin
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
