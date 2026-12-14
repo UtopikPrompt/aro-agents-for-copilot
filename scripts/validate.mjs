@@ -1,49 +1,65 @@
 import fs from "node:fs";
+import path from "node:path";
 
-const manifest = JSON.parse(fs.readFileSync("package.json", "utf8"));
-const agents = manifest.contributes?.chatAgents ?? [];
-
-const UNSUPPORTED_COPILOT_KEYS = /^(aro\.group|argument-hint|agents|handoffs|advancedOptions):/m;
-const SUPPORTED_WORKER_KEYS = /^(target|name|description|tools|model|model-policy|reasoning-effort|skills|deferred-tool-loading|strict-tools-list|include-custom-instructions|github|user-invocable|disable-model-invocation|mcp-servers|hooks):/m;
-
+const pluginSchema = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
+const agentsDirectory = "com.github.copilot/agents";
+const manifest = JSON.parse(fs.readFileSync("plugin.json", "utf8"));
 const failures = [];
 
-for (const agent of agents) {
-  if (!fs.existsSync(agent.path)) {
-    failures.push(`Missing agent: ${agent.path}`);
-    continue;
+const allowedManifestKeys = new Set([
+  "$schema",
+  "name",
+  "version",
+  "description",
+  "author",
+  "homepage",
+  "repository",
+  "license",
+  "keywords",
+  "extensions",
+]);
+
+if (manifest.$schema !== pluginSchema) {
+  failures.push(`plugin.json must use ${pluginSchema}`);
+}
+if (!/^(?!.*(?:--|\.\.))[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/.test(manifest.name ?? "")) {
+  failures.push("plugin.json name does not satisfy Agent Plugins 1.0 constraints");
+}
+for (const key of Object.keys(manifest)) {
+  if (!allowedManifestKeys.has(key)) {
+    failures.push(`Unsupported plugin.json field: ${key}`);
   }
-  const text = fs.readFileSync(agent.path, "utf8");
+}
+
+const agents = fs.existsSync(agentsDirectory)
+  ? fs.readdirSync(agentsDirectory)
+    .filter((entry) => entry.endsWith(".agent.md"))
+    .map((entry) => path.join(agentsDirectory, entry))
+  : [];
+
+if (agents.length === 0) {
+  failures.push(`No agent files found in ${agentsDirectory}`);
+}
+
+const UNSUPPORTED_COPILOT_KEYS = /^(aro\.group|argument-hint|agents|handoffs|advancedOptions):/m;
+
+for (const agentPath of agents) {
+  const text = fs.readFileSync(agentPath, "utf8");
   const frontmatter = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
   const body = text.slice(text.indexOf("\n---", 4) + 4);
 
-  if (!/^name:\s*\S/m.test(frontmatter)) {
-    failures.push(`Missing name frontmatter in ${agent.path}`);
-  }
-  if (!/^description:\s*\S/m.test(frontmatter)) {
-    failures.push(`Missing description frontmatter in ${agent.path}`);
-  }
-  if (UNSUPPORTED_COPILOT_KEYS.test(frontmatter)) {
-    failures.push(`Unsupported Copilot frontmatter key in ${agent.path}`);
-  }
-  if (!/^target:\s*github-copilot/m.test(frontmatter)) {
-    failures.push(`Missing Copilot target in ${agent.path}`);
-  }
-  if (!/\.agent\.md$/i.test(agent.path)) {
-    failures.push(`Agent path must use .agent.md: ${agent.path}`);
-  }
-  if (!/name:\s*\S/m.test(frontmatter)) {
-    failures.push(`Missing name in ${agent.path}`);
-  }
-  if (!/^user-invocable:\s*false/m.test(frontmatter)) {
-    failures.push(`Subagent worker must set user-invocable false: ${agent.path}`);
-  }
-  if (!/^disable-model-invocation:\s*false/m.test(frontmatter)) {
-    failures.push(`Subagent worker must allow delegation: ${agent.path}`);
-  }
-  if (/orchestrator/i.test(body)) {
-    failures.push(`"Orchestrator" wording in ${agent.path}; the dispatcher is Aro`);
-  }
+  if (!/^name:\s*\S/m.test(frontmatter)) failures.push(`Missing name frontmatter in ${agentPath}`);
+  if (!/^description:\s*\S/m.test(frontmatter)) failures.push(`Missing description frontmatter in ${agentPath}`);
+  if (UNSUPPORTED_COPILOT_KEYS.test(frontmatter)) failures.push(`Unsupported Copilot frontmatter key in ${agentPath}`);
+  if (!/^target:\s*github-copilot/m.test(frontmatter)) failures.push(`Missing Copilot target in ${agentPath}`);
+  if (!/\.agent\.md$/i.test(agentPath)) failures.push(`Agent path must use .agent.md: ${agentPath}`);
+  if (!/^user-invocable:\s*false/m.test(frontmatter)) failures.push(`Subagent worker must set user-invocable false: ${agentPath}`);
+  if (!/^disable-model-invocation:\s*false/m.test(frontmatter)) failures.push(`Subagent worker must allow delegation: ${agentPath}`);
+  if (/orchestrator/i.test(body)) failures.push(`"Orchestrator" wording in ${agentPath}; the dispatcher is Aro`);
+}
+
+if (fs.existsSync("agents")) {
+  failures.push("Legacy root agents/ directory must be moved to com.github.copilot/agents");
 }
 
 if (failures.length > 0) {
@@ -51,4 +67,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`Validated ${agents.length} contributed agents.`);
+console.log(`Validated plugin manifest and ${agents.length} Copilot agents.`);

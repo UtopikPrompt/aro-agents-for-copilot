@@ -5,36 +5,37 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const manifest = JSON.parse(
-  fs.readFileSync(path.join(root, "package.json"), "utf8"),
-);
+const agentsDirectory = path.join(root, "com.github.copilot", "agents");
+const agentPaths = fs.readdirSync(agentsDirectory)
+  .filter((entry) => entry.endsWith(".agent.md"))
+  .map((entry) => path.join(agentsDirectory, entry));
 const azureDevOpsAgent = fs.readFileSync(
-  path.join(root, "agents", "AzureDevOpsSpecialist.agent.md"),
+  path.join(agentsDirectory, "AzureDevOpsSpecialist.agent.md"),
   "utf8",
 );
 const webResearcherAgent = fs.readFileSync(
-  path.join(root, "agents", "WebResearcher.agent.md"),
+  path.join(agentsDirectory, "WebResearcher.agent.md"),
   "utf8",
 );
 
-test("every contributed worker reroutes missing tools to Aro", () => {
-  for (const agent of manifest.contributes.chatAgents) {
-    const source = fs.readFileSync(path.join(root, agent.path), "utf8");
-    assert.match(source, /## Missing Tool Handoff/, `${agent.path} is missing the handoff contract`);
+test("every plugin worker reroutes missing tools to Aro", () => {
+  for (const agentPath of agentPaths) {
+    const source = fs.readFileSync(agentPath, "utf8");
+    assert.match(source, /## Missing Tool Handoff/, `${agentPath} is missing the handoff contract`);
     assert.match(
       source,
       /do not complain to the user or simulate completion/,
-      `${agent.path} may report a missing tool before rerouting`,
+      `${agentPath} may report a missing tool before rerouting`,
     );
     assert.match(
       source,
       /`REROUTE: missing tool=\[tool-name\], partial evidence=\[evidence-summary\]` to Aro/,
-      `${agent.path} is missing the structured reroute payload`,
+      `${agentPath} is missing the structured reroute payload`,
     );
     assert.match(
       source,
       /Continue to report genuine authentication, authorization, service, and environmental failures as blockers/,
-      `${agent.path} must preserve genuine non-routing blockers`,
+      `${agentPath} must preserve genuine non-routing blockers`,
     );
   }
 });

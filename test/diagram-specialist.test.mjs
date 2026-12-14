@@ -2,7 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
-const source = fs.readFileSync("agents/DiagramSpecialist.agent.md", "utf8");
+const source = fs.readFileSync(
+  "com.github.copilot/agents/DiagramSpecialist.agent.md",
+  "utf8",
+);
 
 test("DiagramSpecialist declares executable tools and delivery contracts", () => {
   assert.match(source, /^name:\s*"Aro · Diagram Specialist"$/m);
