@@ -4,5 +4,10 @@
   "version": "0.0.0",
   "description": "Specialist worker agents for GitHub Copilot.",
   "repository": "https://github.com/UtopikPrompt/aro-agents-for-copilot",
-  "keywords": ["copilot", "agents", "specialists"]
+  "keywords": ["copilot", "agents", "specialists"],
+  "extensions": {
+    "com.github.copilot": {
+      "icon": "./com.github.copilot/icon.png"
+    }
+  }
 }
