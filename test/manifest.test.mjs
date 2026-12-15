@@ -140,6 +140,27 @@ test("each canonical worker has independent efficient and complete delivery defa
   }
 });
 
+test("every worker follows the efficient file-reading contract", () => {
+  for (const agentPath of agentPaths) {
+    const source = fs.readFileSync(path.resolve(agentPath), "utf8").replace(/\s+/g, " ");
+    assert.match(
+      source,
+      /Read a small task-relevant file completely in one pass when it fits cleanly in a normal read without truncation/,
+      `Missing small-file reading guidance in ${agentPath}`,
+    );
+    assert.match(
+      source,
+      /For large files, locate relevant regions with search, then read broad, coherent ranges with enough surrounding context/,
+      `Missing large-file reading guidance in ${agentPath}`,
+    );
+    assert.match(
+      source,
+      /Batch independent reads when possible.*Avoid serial tiny reads and repeated rereading of the same fragment/s,
+      `Missing efficient batching guidance in ${agentPath}`,
+    );
+  }
+});
+
 test("general coding defaults to concise output without excluding requested whole files", () => {
   const source = fs.readFileSync(`${agentDirectory}/GeneralCodingSpecialist.agent.md`, "utf8").replace(/\s+/g, " ");
   assert.match(source, /Avoid returning whole files or chat history unless explicitly requested or necessary for a required artifact\./);
@@ -173,6 +194,11 @@ test("plugin manifest uses Agent Plugins 1.0 metadata", () => {
   assert.equal(manifest.name, "aro-agents");
   assert.equal(manifest.description, "Specialist worker agents for GitHub Copilot.");
   assert.equal(packageManifest.version, manifest.version);
+  assert.equal(
+    manifest.extensions?.["com.github.copilot"]?.icon,
+    "./com.github.copilot/icon.png",
+  );
+  assert.ok(fs.statSync("com.github.copilot/icon.png").isFile());
 });
 
 test("tooling does not restore VS Code extension or Marketplace publication", () => {

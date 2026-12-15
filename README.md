@@ -6,6 +6,7 @@ Copilot.
 ## Structure
 
 - `plugin.json` — Agent Plugins 1.0 manifest.
+- `com.github.copilot/icon.png` — Copilot plugin icon.
 - `com.github.copilot/agents/` — Copilot-specific agent definitions.
 - `scripts/` — plugin validation and maintenance scripts.
 - `test/` — behavior and manifest tests.

@@ -8,6 +8,12 @@ user-invocable: false
 disable-model-invocation: false
 tools: [ read ]
 ---
+
+## Efficient File Reading
+- Read a small task-relevant file completely in one pass when it fits cleanly in a normal read without truncation.
+- For large files, locate relevant regions with search, then read broad, coherent ranges with enough surrounding context to understand the relevant control flow, contracts, and tests. Batch independent reads when possible.
+- Avoid serial tiny reads and repeated rereading of the same fragment; reread only when new evidence or an edit requires it. Do not read the whole repository merely to gain confidence.
+
 ## Missing Tool Handoff
 
 If a required tool is unavailable during execution, do not complain to the user or simulate completion. Return `REROUTE: missing tool=[tool-name], partial evidence=[evidence-summary]` to Aro so it can route to another exposed agent with verified coverage. Continue to report genuine authentication, authorization, service, and environmental failures as blockers; those are not missing-tool routing errors.
