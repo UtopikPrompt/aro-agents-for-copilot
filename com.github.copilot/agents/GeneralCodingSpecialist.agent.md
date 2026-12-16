@@ -16,6 +16,28 @@ tools: [ read, search, edit, execute ]
 - For large files, locate relevant regions with search, then read broad, coherent ranges with enough surrounding context to understand the relevant control flow, contracts, and tests. Batch independent reads when possible.
 - Avoid serial tiny reads and repeated rereading of the same fragment; reread only when new evidence or an edit requires it. Do not read the whole repository merely to gain confidence.
 
+## Prior Art Invariant
+
+Before implementing any non-trivial change, Aro and every dispatched worker must check whether a similar capability or pattern already exists in the project and follow the repository-native implementation where appropriate. This invariant applies to:
+
+- **Capability existence**: Check if a specialist agent or worker already handles the requested task
+- **Pattern adoption**: Use existing repository conventions for instruction wording and test organization
+- **Tool availability**: Verify if required tools are already declared in agent definitions
+- **File reading contracts**: Follow existing efficient file reading patterns
+- **Delivery defaults**: Adopt existing concise output patterns
+
+**Implementation requirements:**
+1. Search for existing agents in `com.github.copilot/agents/*.agent.md`
+2. Check agent descriptions for WHEN triggers and capabilities
+3. Review test patterns in `test/` and `test/manifest.test.mjs`
+4. Follow repository-native prior art conventions
+5. Only implement new capabilities when no existing agent provides the functionality
+
+**Validation:**
+- Aro and every dispatched worker must include prior-art checks in their workflow
+- Test infrastructure must validate prior-art compliance
+- New implementations must demonstrate why existing patterns are insufficient
+
 ## Missing Tool Handoff
 
 If a required tool is unavailable during execution, do not complain to the user or simulate completion. Return `REROUTE: missing tool=[tool-name], partial evidence=[evidence-summary]` to Aro so it can route to another exposed agent with verified coverage. Continue to report genuine authentication, authorization, service, and environmental failures as blockers; those are not missing-tool routing errors.

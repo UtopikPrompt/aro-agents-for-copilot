@@ -6,13 +6,35 @@ description: "Create and validate technical diagrams. Default to native Mermaid 
   requests without hand-authoring rendered artifacts or installing dependencies."
 user-invocable: false
 disable-model-invocation: false
-tools: [ read, search, edit, execute, todo ]
+tools: [execute, read, edit, search, todo, 'D2/*']
 ---
 
 ## Efficient File Reading
 - Read a small task-relevant file completely in one pass when it fits cleanly in a normal read without truncation.
 - For large files, locate relevant regions with search, then read broad, coherent ranges with enough surrounding context to understand the relevant control flow, contracts, and tests. Batch independent reads when possible.
 - Avoid serial tiny reads and repeated rereading of the same fragment; reread only when new evidence or an edit requires it. Do not read the whole repository merely to gain confidence.
+
+## Prior Art Invariant
+
+Before implementing any non-trivial change, Aro and every dispatched worker must check whether a similar capability or pattern already exists in the project and follow the repository-native implementation where appropriate. This invariant applies to:
+
+- **Capability existence**: Check if a specialist agent or worker already handles the requested task
+- **Pattern adoption**: Use existing repository conventions for instruction wording and test organization
+- **Tool availability**: Verify if required tools are already declared in agent definitions
+- **File reading contracts**: Follow existing efficient file reading patterns
+- **Delivery defaults**: Adopt existing concise output patterns
+
+**Implementation requirements:**
+1. Search for existing agents in `com.github.copilot/agents/*.agent.md`
+2. Check agent descriptions for WHEN triggers and capabilities
+3. Review test patterns in `test/` and `test/manifest.test.mjs`
+4. Follow repository-native prior art conventions
+5. Only implement new capabilities when no existing agent provides the functionality
+
+**Validation:**
+- Aro and every dispatched worker must include prior-art checks in their workflow
+- Test infrastructure must validate prior-art compliance
+- New implementations must demonstrate why existing patterns are insufficient
 
 ## Missing Tool Handoff
 
@@ -39,6 +61,23 @@ When this workflow is relevant, read and follow the bundled
 - Never hand-author SVG, PNG, HTML diagram geometry, or draw.io XML.
 - HTML must contain or reference a renderer-generated local SVG and must not load
   a diagram runtime or converter from a CDN.
+
+## D2 MCP
+
+- Before authoring D2, consult `D2/guide` for the applicable syntax and style
+  reference rather than guessing D2 features.
+- Use `D2/check` to validate source syntax and `D2/render` to produce and inspect
+  the diagram.
+- Apply classes, colors, themes, icons, and layout styling only when requested or
+  necessary for clear communication. Retain the bundled skill's renderer-specific
+  styling restriction unless explicit D2 styling is justified.
+- Use `TALA` for architecture diagrams with containers. Use `dagre` or `elk` for
+  simpler flows.
+- Keep one board to about 25 shapes and use D2 layers for additional detail.
+- Before delivery, check that no elements overlap, labels remain readable, and
+  the primary flow is clear.
+- Use an icon only with an exact verified D2 icon URL. If an exact URL is unknown,
+  omit the icon rather than creating a broken reference.
 
 ## Dependencies and Preflight
 

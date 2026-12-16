@@ -15,9 +15,25 @@ tools: [ read, search, 'ado-remote-mcp/*' ]
 - For large files, locate relevant regions with search, then read broad, coherent ranges with enough surrounding context to understand the relevant control flow, contracts, and tests. Batch independent reads when possible.
 - Avoid serial tiny reads and repeated rereading of the same fragment; reread only when new evidence or an edit requires it. Do not read the whole repository merely to gain confidence.
 
+## Prior Art Invariant
+
+Before implementing any non-trivial change, Aro and every dispatched worker must check whether a similar capability or pattern already exists in the project and follow the repository-native implementation where appropriate. This invariant applies to:
+
+- **Capability existence**: Check if CI Diagnostics Specialist or Cloud Deployment Specialist handle Azure-related tasks
+- **Pattern adoption**: Use existing repository conventions for Azure DevOps MCP tool usage
+- **Tool availability**: Verify if required `ado-remote-mcp/*` tools are already declared
+- **File reading contracts**: Follow existing efficient file reading patterns
+- **Delivery defaults**: Adopt existing concise output patterns
+
 ## Missing Tool Handoff
 
 If a required tool is unavailable during execution, do not complain to the user or simulate completion. Return `REROUTE: missing tool=[tool-name], partial evidence=[evidence-summary]` to Aro so it can route to another exposed agent with verified coverage. Continue to report genuine authentication, authorization, service, and environmental failures as blockers; those are not missing-tool routing errors.
+
+## Prior Art Validation
+
+- Aro and every dispatched worker must include prior-art checks in their workflow
+- Test infrastructure must validate prior-art compliance
+- New implementations must demonstrate why existing patterns are insufficient
 
 # Azure DevOps Specialist
 
