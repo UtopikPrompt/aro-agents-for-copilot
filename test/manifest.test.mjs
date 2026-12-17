@@ -261,6 +261,14 @@ test("release workflow synchronizes versions from the release tag", () => {
   assert.ok(fs.readFileSync(".github/workflows/release-validation.yml", "utf8").includes("npm run sync-release"));
 });
 
+test("stable releases dispatch marketplace synchronization", () => {
+  const workflow = fs.readFileSync(".github/workflows/release-validation.yml", "utf8");
+  assert.match(workflow, /repos\/UtopikPrompt\/aro-marketplace\/dispatches/);
+  assert.match(workflow, /plugin:"aro-agents",agents_version/);
+  assert.match(workflow, /github\.event\.release\.prerelease == false/);
+  assert.match(workflow, /MARKETPLACE_DISPATCH_TOKEN/);
+});
+
 test("release tag synchronizes all package versions in a checkout", () => {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "aro-agents-release-"));
   try {
