@@ -9,6 +9,8 @@
   },
   "scripts": {
     "test": "node --test",
-    "lint": "node scripts/validate.mjs"
+    "lint": "node scripts/validate.mjs",
+    "bump": "node scripts/bump-plugin.mjs",
+    "validate": "node scripts/validate.mjs"
   }
 }
