@@ -25,12 +25,6 @@ jobs:
       - name: Verify release tag matches plugin version
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: |
-          version="${RELEASE_TAG#v}"
-          expected="$(node -p "require('./plugin.json').version")"
-          if [[ "$version" != "$expected" ]]; then
-            echo "Release tag $RELEASE_TAG does not match plugin version $expected" >&2
-            exit 1
-          fi
+        run: npm run validate
       - run: npm test
       - run: npm run lint
