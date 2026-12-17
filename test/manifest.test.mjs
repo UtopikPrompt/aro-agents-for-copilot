@@ -267,6 +267,7 @@ test("stable releases dispatch marketplace synchronization", () => {
   assert.match(workflow, /plugin:"aro-agents",agents_version/);
   assert.match(workflow, /github\.event\.release\.prerelease == false/);
   assert.match(workflow, /MARKETPLACE_DISPATCH_TOKEN/);
+  assert.doesNotMatch(workflow, /if:\s.*secrets\.MARKETPLACE_DISPATCH_TOKEN/);
 });
 
 test("release tag synchronizes all package versions in a checkout", () => {
