@@ -19,6 +19,8 @@ tools: [ read, search, edit, execute ]
 
 Before implementing any non-trivial change, Aro and every dispatched worker must check whether a similar capability or pattern already exists in the project and follow the repository-native implementation where appropriate. This invariant applies to:
 
+Aro and every dispatched worker must include prior-art checks in their workflow. This invariant applies to:
+
 - **Capability existence**: Check if GeneralCodingSpecialist handles ComfyUI-related tasks
 - **Pattern adoption**: Use existing repository conventions for custom node development patterns
 - **Tool availability**: Verify if required tools are already declared in agent definitions
