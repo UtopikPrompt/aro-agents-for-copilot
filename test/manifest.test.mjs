@@ -142,7 +142,7 @@ test("each canonical worker has independent efficient and complete delivery defa
 
 test("every worker follows the efficient file-reading contract", () => {
   for (const agentPath of agentPaths) {
-    const source = fs.readFileSync(path.resolve(agentPath), "utf8").replace(/\s+/g, " ");
+    const source = fs.readFileSync(path.resolve(agentPath), "utf8");
     assert.match(
       source,
       /Read a small task-relevant file completely in one pass when it fits cleanly in a normal read without truncation/,
@@ -155,9 +155,54 @@ test("every worker follows the efficient file-reading contract", () => {
     );
     assert.match(
       source,
-      /Batch independent reads when possible.*Avoid serial tiny reads and repeated rereading of the same fragment/s,
+      /Batch independent reads when possible/,
       `Missing efficient batching guidance in ${agentPath}`,
     );
+    assert.match(
+      source,
+      /Avoid serial tiny reads and repeated rereading of the same fragment/,
+      `Missing rereading guidance in ${agentPath}`,
+    );
+  }
+});
+
+test("core workers enforce the prior-art invariant", () => {
+  const coreAgents = [
+    "AgentOptimizer",
+    "ArchitectureExpert", 
+    "ArchitectureRecordsSpecialist",
+    "AzureDevOpsSpecialist",
+    "BackendApiSpecialist",
+    "BrainstormingPartner",
+    "BusinessKnowledgeExpert",
+    "CIDiagnosticsSpecialist",
+    "CloudDeploymentSpecialist",
+    "ComfyUICustomNodeSpecialist",
+    "ContextAndSchemaAuditor",
+    "ContextSummarizer",
+    "DatabaseAndORMSpecialist"
+  ];
+  
+  for (const agentName of coreAgents) {
+    const agentPath = path.join(agentDirectory, `${agentName}.agent.md`);
+    if (fs.existsSync(agentPath)) {
+      const source = fs.readFileSync(agentPath, "utf8");
+      assert.match(
+        source,
+        /Before implementing any non-trivial change, Aro and every dispatched worker must check whether a similar capability or pattern already exists in the project/,
+        `Missing prior-art invariant in ${agentName}`,
+      );
+      assert.match(
+        source,
+        /follow the repository-native implementation where appropriate/,
+        `Missing repository-native guidance in ${agentName}`,
+      );
+      assert.match(
+        source,
+        /Aro and every dispatched worker must include prior-art checks in their workflow/,
+        `Missing Aro/dispatched worker enforcement in ${agentName}`,
+      );
+    }
   }
 });
 

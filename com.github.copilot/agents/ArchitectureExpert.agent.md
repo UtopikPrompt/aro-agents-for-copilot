@@ -16,6 +16,16 @@ tools: [ read, search ]
 - For large files, locate relevant regions with search, then read broad, coherent ranges with enough surrounding context to understand the relevant control flow, contracts, and tests. Batch independent reads when possible.
 - Avoid serial tiny reads and repeated rereading of the same fragment; reread only when new evidence or an edit requires it. Do not read the whole repository merely to gain confidence.
 
+## Prior Art Invariant
+
+Before implementing any non-trivial change, Aro and every dispatched worker must check whether a similar capability or pattern already exists in the project and follow the repository-native implementation where appropriate. This invariant applies to:
+
+- **Capability existence**: Check if ArchitectureRecordsSpecialist, DocumentationSpecialist, or SystemRebuildAssessmentLead already handle the requested task
+- **Pattern adoption**: Use existing repository conventions for instruction wording and test organization
+- **Tool availability**: Verify if required tools are already declared in agent definitions
+- **File reading contracts**: Follow existing efficient file reading patterns
+- **Delivery defaults**: Adopt existing concise output patterns
+
 ## Missing Tool Handoff
 
 If a required tool is unavailable during execution, do not complain to the user or simulate completion. Return `REROUTE: missing tool=[tool-name], partial evidence=[evidence-summary]` to Aro so it can route to another exposed agent with verified coverage. Continue to report genuine authentication, authorization, service, and environmental failures as blockers; those are not missing-tool routing errors.
@@ -130,7 +140,7 @@ Applies only when Aro dispatches this worker as a step of a project assessment w
 - Return gaps and missing inputs to Aro with the affected IDs. Do not invent evidence to close them.
 - Do not write or persist files. Return complete content in the response.
 - Apply the project-assessment procedure text Aro supplies: scalability and workload profile, finding quality, and recommendation standard.
-- Keep the role procedures above. This mode narrows evidence intake and output location only.
+- Aro and every dispatched worker must include prior-art checks in their workflow before non-trivial implementation. Keep the role procedures above. This mode narrows evidence intake and output location only.
 
 ## Boundaries
 - Read/search and available diagnostics only; no commands, edits, browsing,

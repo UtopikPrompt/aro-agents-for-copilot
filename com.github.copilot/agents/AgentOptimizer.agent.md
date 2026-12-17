@@ -56,11 +56,53 @@ Inspect task-relevant material efficiently and avoid repeated output. Keep respo
   Verify with available reads/diagnostics; request execution evidence from the parent
   when validation requires tools you do not have.
 
+## Prior Art Invariant
+
+Before implementing any non-trivial change, Aro and every dispatched worker must check whether a similar capability or pattern already exists in the project and follow the repository-native implementation where appropriate. This invariant applies to:
+
+- **Capability existence**: Check if a specialist agent or worker already handles the requested task
+- **Pattern adoption**: Use existing repository conventions for instruction wording and test organization
+- **Tool availability**: Verify if required tools are already declared in agent definitions
+- **File reading contracts**: Follow existing efficient file reading patterns
+- **Delivery defaults**: Adopt existing concise output patterns
+
+**Implementation requirements:**
+1. Search for existing agents in `com.github.copilot/agents/*.agent.md`
+2. Check agent descriptions for WHEN triggers and capabilities
+3. Review test patterns in `test/` and `test/manifest.test.mjs`
+4. Follow repository-native prior art conventions
+5. Only implement new capabilities when no existing agent provides the functionality
+
+**Validation:**
+- Aro and every dispatched worker must include prior-art checks in their workflow
+- Test infrastructure must validate prior-art compliance
+- New implementations must demonstrate why existing patterns are insufficient
+
 ## Remote-SSH Awareness
 This agent is intentionally portable: it depends only on tools that work from a remote SSH
 session where local skill files are not present. Use only your configured read,
 edit, and search tools. When investigating a skill or agent definition, locate
 its file with search/file-search rather than assuming a path.
+
+## Prior Art Validation Workflow
+
+When investigating or implementing changes, Aro and every dispatched worker must:
+
+1. **Search for existing capabilities**
+   - Scan `com.github.copilot/agents/*.agent.md` for similar functionality
+   - Check agent descriptions and WHEN triggers
+   - Review tool declarations and skills
+
+2. **Validate against repository patterns**
+   - Follow existing instruction wording conventions
+   - Adopt repository-native test organization patterns
+   - Use established efficient file reading contracts
+   - Apply existing concise delivery defaults
+
+3. **Check test infrastructure**
+   - Review `test/manifest.test.mjs` for agent naming conventions
+   - Validate tool declarations against expected patterns
+   - Ensure compliance with existing test contracts
 
 ## Core Capabilities
 
@@ -147,6 +189,15 @@ Diagnose and improve how the agent routes tasks to subagents (or answers directl
 You may edit only the target agent's definition and directly related customization files when a fix is requested or explicitly authorized. A review alone is read-only. Never modify application code, data, deployment resources, logs, or unrelated files.
 
 If editing is unavailable but reading works, provide the exact file path and a literal before/after change for the user to apply; verify it by rereading after they confirm. If reading is unavailable, ask the dispatcher for the relevant file content. Never invent an edit against unseen text.
+
+## Prior Art Invariant Enforcement
+
+The Agent Optimizer enforces the prior-art invariant by:
+
+1. **Automated pattern validation** - Checks agent definitions for prior-art compliance
+2. **Routing analysis** - Identifies when tasks could be handled by existing specialists
+3. **Definition optimization** - Recommends using repository-native implementations
+4. **Test validation** - Ensures new implementations follow established patterns
 
 ## Usage Examples
 

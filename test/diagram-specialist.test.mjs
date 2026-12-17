@@ -9,9 +9,18 @@ const source = fs.readFileSync(
 
 test("DiagramSpecialist declares executable tools and delivery contracts", () => {
   assert.match(source, /^name:\s*"Aro · Diagram Specialist"$/m);
-  assert.match(source, /^tools:\s*\[ read, search, edit, execute, todo \]$/m);
+  assert.match(source, /^tools:\s*\[execute, read, edit, search, todo, 'D2\/\*'\]$/m);
   assert.match(source, /## Missing Tool Handoff/);
   assert.match(source, /## Existing Edit Protection/);
+});
+
+test("DiagramSpecialist defines D2 MCP usage and visual validation", () => {
+  assert.match(source, /## D2 MCP/);
+  assert.match(source, /consult `D2\/guide`/);
+  assert.match(source, /Use `D2\/check`.*`D2\/render`/);
+  assert.match(source, /renderer-specific\s+styling\s+restriction/);
+  assert.match(source, /no elements overlap/);
+  assert.match(source, /exact verified D2 icon URL/);
 });
 
 test("DiagramSpecialist keeps Mermaid native and renderers optional", () => {
