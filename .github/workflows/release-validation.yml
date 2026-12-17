@@ -22,9 +22,29 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Sync release version from tag
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: npm run sync-release
       - name: Verify release tag matches plugin version
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: npm run validate
+      - name: Dispatch marketplace synchronization
+        if: ${{ github.event.release.prerelease == false && secrets.MARKETPLACE_DISPATCH_TOKEN != '' }}
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          MARKETPLACE_DISPATCH_TOKEN: ${{ secrets.MARKETPLACE_DISPATCH_TOKEN }}
+        run: |
+          version="${RELEASE_TAG#v}"
+          payload="$(jq -cn --arg version "$version" '{event_type:"aro-plugin-release",client_payload:{plugin:"aro-agents",agents_version:$version}}')"
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer ${MARKETPLACE_DISPATCH_TOKEN}" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --header "Content-Type: application/json" \
+            --data "$payload" \
+            https://api.github.com/repos/UtopikPrompt/aro-marketplace/dispatches
       - run: npm test
       - run: npm run lint
