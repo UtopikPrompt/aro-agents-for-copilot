@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
+import { syncReleaseVersion } from "../scripts/sync-release-version.mjs";
 import path from "node:path";
 
 const manifest = JSON.parse(fs.readFileSync("plugin.json", "utf8"));
@@ -251,6 +253,33 @@ test("plugin, package, and lock versions are consistent", () => {
   assert.equal(packageManifest.version, manifest.version);
   assert.equal(packageLock.version, manifest.version);
   assert.equal(packageLock.packages[""].version, manifest.version);
+});
+
+test("release workflow synchronizes versions from the release tag", () => {
+  const packageScripts = JSON.parse(fs.readFileSync("package.json", "utf8")).scripts;
+  assert.equal(packageScripts["sync-release"], "node scripts/sync-release-version.mjs");
+  assert.ok(fs.readFileSync(".github/workflows/release-validation.yml", "utf8").includes("npm run sync-release"));
+});
+
+test("release tag synchronizes all package versions in a checkout", () => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "aro-agents-release-"));
+  try {
+    fs.writeFileSync(path.join(cwd, "plugin.json"), JSON.stringify({ version: "0.0.0" }));
+    fs.writeFileSync(path.join(cwd, "package.json"), JSON.stringify({ version: "0.0.0" }));
+    fs.writeFileSync(
+      path.join(cwd, "package-lock.json"),
+      JSON.stringify({ version: "0.0.0", packages: { "": { version: "0.0.0" } } }),
+    );
+
+    assert.equal(syncReleaseVersion("v0.0.9", cwd), "0.0.9");
+    assert.equal(JSON.parse(fs.readFileSync(path.join(cwd, "plugin.json"), "utf8")).version, "0.0.9");
+    assert.equal(JSON.parse(fs.readFileSync(path.join(cwd, "package.json"), "utf8")).version, "0.0.9");
+    const lock = JSON.parse(fs.readFileSync(path.join(cwd, "package-lock.json"), "utf8"));
+    assert.equal(lock.version, "0.0.9");
+    assert.equal(lock.packages[""].version, "0.0.9");
+  } finally {
+    fs.rmSync(cwd, { recursive: true, force: true });
+  }
 });
 
 test("tooling does not restore VS Code extension or Marketplace publication", () => {
