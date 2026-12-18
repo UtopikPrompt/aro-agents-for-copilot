@@ -1,10 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "aro-agents",
-  "version": "0.0.0",
+  "version": "0.0.11",
   "description": "Specialist worker agents for GitHub Copilot.",
   "repository": "https://github.com/UtopikPrompt/aro-agents-for-copilot",
-  "keywords": ["copilot", "agents", "specialists"],
+  "keywords": [
+    "copilot",
+    "agents",
+    "specialists"
+  ],
   "extensions": {
     "com.github.copilot": {
       "icon": "./com.github.copilot/icon.png"
