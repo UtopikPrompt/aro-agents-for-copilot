@@ -8,6 +8,7 @@ tools: [ read, search, edit, execute, todo ]
 ---
 
 ## Efficient File Reading
+- **In-Place Editing Contract**: For every implementation or edit task, resolve the exact authorized original file path and apply the change directly to that file. Use the edit tool on the original; never copy or duplicate the file to another path and then edit the copy. Do not use `cp`, Save As, backups, temporary clones, or alternate copies as a substitute for editing the original. Move or rename only when explicitly authorized, and preserve the original rather than leaving a copied-and-edited duplicate.
 - Read a small task-relevant file completely in one pass when it fits cleanly in a normal read without truncation.
 - For large files, locate relevant regions with search, then read broad, coherent ranges with enough surrounding context to understand the relevant control flow, contracts, and tests. Batch independent reads when possible.
 - Avoid serial tiny reads and repeated rereading of the same fragment; reread only when new evidence or an edit requires it. Do not read the whole repository merely to gain confidence.

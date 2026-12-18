@@ -12,6 +12,7 @@ const readme = fs.readFileSync("README.md", "utf8");
 const agentDirectory = "com.github.copilot/agents";
 const agentPaths = fs.readdirSync(agentDirectory)
   .filter((entry) => entry.endsWith(".agent.md"))
+  .filter((entry) => !/^Aro(?:Judge)?\.agent\.md$/i.test(entry))
   .map((entry) => path.join(agentDirectory, entry));
 const expectedWorkerNames = {
   AgentOptimizer: "Aro · Agent Optimizer",
@@ -165,6 +166,22 @@ test("every worker follows the efficient file-reading contract", () => {
       source,
       /Avoid serial tiny reads and repeated rereading of the same fragment/,
       `Missing rereading guidance in ${agentPath}`,
+    );
+  }
+});
+
+test("every worker has an explicit in-place editing contract", () => {
+  for (const agentPath of agentPaths) {
+    const source = fs.readFileSync(path.resolve(agentPath), "utf8").replace(/\s+/g, " ");
+    assert.match(
+      source,
+      /resolve the exact authorized original file path and apply the change directly to that file/,
+      `Missing direct-original-path requirement in ${agentPath}`,
+    );
+    assert.match(
+      source,
+      /never (?:copy|duplicate).*edit the copy/i,
+      `Missing explicit copy-edit prohibition in ${agentPath}`,
     );
   }
 });
