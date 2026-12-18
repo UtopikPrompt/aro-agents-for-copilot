@@ -275,7 +275,7 @@ test("plugin, package, and lock versions are consistent", () => {
 test("release workflow synchronizes versions from the release tag", () => {
   const packageScripts = JSON.parse(fs.readFileSync("package.json", "utf8")).scripts;
   assert.equal(packageScripts["sync-release"], "node scripts/sync-release-version.mjs");
-  assert.ok(fs.readFileSync(".github/workflows/release-validation.yml", "utf8").includes("npm run sync-release"));
+  assert.ok(fs.readFileSync(".github/workflows/release.yml", "utf8").includes("npm run sync-release"));
 });
 
 test("release tag synchronizes all package versions in a checkout", () => {
