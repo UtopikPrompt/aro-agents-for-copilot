@@ -20,6 +20,25 @@ Reusable skills are supplied separately by
 Agent Plugins 1.0 has no extension-dependency field, so install those plugins
 separately when their components are required.
 
+## Emergency fallback and missing-agent reports
+
+- Aro calls `aroGetModelPolicy` before worker invocations and follows the
+  returned routing matrix.
+- `Aro · Emergency Generalist` is a last-resort worker only after no dedicated
+  specialist fits. It never replaces the normal specialist roster.
+- A confirmed unsupported capability is emitted as a structured `NO_RIGHT_FIT`
+  record.
+- The record is reviewed in a post-work popup/flow, then optionally routed to
+  `Aro · GitHub Issues and Projects Specialist`.
+- Missing-agent reports are filed only in
+  `UtopikPrompt/aro-agents-for-copilot`, after explicit review and approval.
+- Reports use privacy-safe redaction and stable deduplication keys; secrets,
+  personal data, full prompts, source diffs, and unrelated logs are excluded,
+  and duplicate issues are not created.
+- Aro Management exposes the post-work review as a Requests page and in Routing
+  Insights, with review, edit, suppress, defer, and explicit issue-draft
+  routing states. The management UI never creates or submits an issue silently.
+
 ## Installation
 
 Agent Plugins are distributed as source directories, not as VS Code extensions

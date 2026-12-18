@@ -31,6 +31,7 @@ const expectedWorkerNames = {
   DesignSystemSpecialist: "Aro · Design System Specialist",
   DevelopmentContainerSpecialist: "Aro · Development Container Specialist",
   DocumentationSpecialist: "Aro · Documentation Specialist",
+  EmergencyGeneralist: "Aro · Emergency Generalist",
   FrameworkDiagnosticsSpecialist: "Aro · Framework Diagnostics Specialist",
   GeneralCodingSpecialist: "Aro · General Coding Specialist",
   GitAndPullRequestSpecialist: "Aro · Git and Pull Request Specialist",
@@ -70,7 +71,7 @@ test("every plugin agent exists", () => {
 });
 
 test("worker filenames and frontmatter match the canonical roles", () => {
-  assert.equal(agentPaths.length, 41);
+  assert.equal(agentPaths.length, 42);
   assert.deepEqual(
     agentPaths.map((agentPath) => path.basename(agentPath).replace(/\.agent\.md$/i, "")).sort(),
     Object.keys(expectedWorkerNames).sort(),
@@ -123,6 +124,12 @@ test("workers declare their tools and preserve intentional empty inventories", (
   assert.ok(toolsByWorker.get("GitAndPullRequestSpecialist")?.has("github/*"), "GitAndPullRequestSpecialist must declare github/* tool family");
   assert.ok(toolsByWorker.get("AzureDevOpsSpecialist")?.has("ado-remote-mcp/*"), "AzureDevOpsSpecialist must declare ado-remote-mcp/* tool family");
   assert.ok(toolsByWorker.get("WebResearcher")?.has("web"), "WebResearcher must declare web tool");
+  assert.ok(toolsByWorker.get("EmergencyGeneralist")?.has("read"), "EmergencyGeneralist must declare read tool");
+  assert.ok(toolsByWorker.get("EmergencyGeneralist")?.has("search"), "EmergencyGeneralist must declare search tool");
+  assert.ok(toolsByWorker.get("EmergencyGeneralist")?.has("edit"), "EmergencyGeneralist must declare edit tool");
+  assert.ok(toolsByWorker.get("EmergencyGeneralist")?.has("execute"), "EmergencyGeneralist must declare execute tool");
+  assert.ok(toolsByWorker.get("EmergencyGeneralist")?.has("todo"), "EmergencyGeneralist must declare todo tool");
+  assert.ok(toolsByWorker.get("EmergencyGeneralist")?.has("github/*"), "EmergencyGeneralist must declare github/* tool family");
   assert.equal(toolsByWorker.get("ProjectAssessmentExpert")?.size, 0, "ProjectAssessmentExpert must be tool-free");
 });
 
@@ -200,7 +207,8 @@ test("core workers enforce the prior-art invariant", () => {
     "ComfyUICustomNodeSpecialist",
     "ContextAndSchemaAuditor",
     "ContextSummarizer",
-    "DatabaseAndORMSpecialist"
+    "DatabaseAndORMSpecialist",
+    "EmergencyGeneralist"
   ];
   
   for (const agentName of coreAgents) {
@@ -236,6 +244,14 @@ test("brainstorming avoids analogies by default but honors explicit requests", (
   const source = fs.readFileSync(`${agentDirectory}/BrainstormingPartner.agent.md`, "utf8").replace(/\s+/g, " ");
   assert.match(source, /Avoid conceptual analogies by default; include them when explicitly requested\./);
   assert.doesNotMatch(source, /Never write[^.]*conceptual analogies/);
+});
+
+test("agent-request issue template uses the agent-request label", () => {
+  const templatePath = path.join(process.cwd(), ".github", "ISSUE_TEMPLATE", "agent-request.yml");
+  assert.ok(fs.existsSync(templatePath));
+  const template = fs.readFileSync(templatePath, "utf8");
+  assert.match(template, /name:\s*Agent Request/);
+  assert.match(template, /labels:\s*\r?\n\s+- agent-request/);
 });
 
 test("context auditor returns traceable records and does not infer empty sources from no matches", () => {

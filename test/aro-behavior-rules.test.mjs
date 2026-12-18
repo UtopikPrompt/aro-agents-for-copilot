@@ -122,7 +122,7 @@ test("Aro agent definition follows repository conventions", () => {
   assert.match(source, /name: "Aro · Agent Orchestrator"/);
   assert.match(source, /user-invocable: false/);
   assert.match(source, /disable-model-invocation: false/);
-  assert.match(source, /tools: \[ read, edit, search \]/);
+  assert.match(source, /tools: \[ read, edit, search, aroGetModelPolicy \]/);
   assert.match(source, /---/);
   
   // Check efficient file reading guidance
@@ -168,4 +168,36 @@ test("Aro includes all four behavior rules in description", () => {
       "Description should mention system consistency"
     );
   }
+});
+
+test("Aro uses the routing matrix and Emergency Generalist last resort", () => {
+  const source = fs.readFileSync(agentPath, "utf8");
+
+  assert.match(source, /call `aroGetModelPolicy` and follow the routing matrix/i);
+  assert.match(source, /Aro · Emergency Generalist/i);
+  assert.match(source, /only when no dedicated specialist fits/i);
+  assert.match(source, /Never route routine work to Emergency Generalist merely because it has broad tools/i);
+  assert.match(source, /NO_RIGHT_FIT/i);
+});
+
+test("Aro emits structured NO_RIGHT_FIT reports with privacy and deduplication", () => {
+  const source = fs.readFileSync(agentPath, "utf8");
+
+  assert.match(source, /NO_RIGHT_FIT: requested_task=<sanitized task>/i);
+  assert.match(source, /"attempted_specialists"/);
+  assert.match(source, /"suggested_role"/);
+  assert.match(source, /"dedup_key"/);
+  assert.match(source, /"target_repository": "UtopikPrompt\/aro-agents-for-copilot"/);
+  assert.match(source, /Exclude secrets, credentials, access tokens/i);
+  assert.match(source, /Build `dedup_key` only from normalized task category/i);
+});
+
+test("Aro requires post-work review before missing-agent report filing", () => {
+  const source = fs.readFileSync(agentPath, "utf8");
+
+  assert.match(source, /Post-Work Missing-Agent Report Review/i);
+  assert.match(source, /post-work popup\/flow/i);
+  assert.match(source, /Do not create, file, or comment automatically/i);
+  assert.match(source, /Aro · GitHub Issues and Projects Specialist/i);
+  assert.match(source, /UtopikPrompt\/aro-agents-for-copilot/i);
 });

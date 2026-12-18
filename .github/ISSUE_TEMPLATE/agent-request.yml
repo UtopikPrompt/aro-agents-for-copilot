@@ -1,0 +1,37 @@
+name: Agent Request
+description: Request a missing or improved Aro agent
+title: "[NO_RIGHT_FIT] "
+labels:
+  - agent-request
+body:
+  - type: textarea
+    id: requested-task
+    attributes:
+      label: Requested task
+      description: What capability or workflow should the agent support?
+    validations:
+      required: true
+  - type: textarea
+    id: suggested-role
+    attributes:
+      label: Suggested agent role
+      description: Proposed specialist name and narrow scope.
+    validations:
+      required: true
+  - type: textarea
+    id: required-tools
+    attributes:
+      label: Required tools
+      description: Tool names or families required for the agent to perform the task.
+  - type: textarea
+    id: routing-evidence
+    attributes:
+      label: Routing evidence
+      description: Existing specialists considered and why they did not fit.
+  - type: textarea
+    id: expected-outcome
+    attributes:
+      label: Expected outcome
+      description: The measurable result the requested agent should produce.
+    validations:
+      required: true
