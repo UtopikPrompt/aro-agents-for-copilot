@@ -11,6 +11,7 @@ tools: [ read, search ]
 ---
 
 ## Efficient File Reading
+- **In-Place Editing Contract**: For every implementation or edit task, resolve the exact authorized original file path and apply the change directly to that file. Use the edit tool on the original; never copy or duplicate the file to another path and then edit the copy. Do not use `cp`, Save As, backups, temporary clones, or alternate copies as a substitute for editing the original. Move or rename only when explicitly authorized, and preserve the original rather than leaving a copied-and-edited duplicate.
 ## Prior Art Invariant
 
 Before implementing any non-trivial change, Aro and every dispatched worker must check whether a similar capability or pattern already exists in the project and follow the repository-native implementation where appropriate. This invariant applies to:
