@@ -20,6 +20,15 @@ Reusable skills are supplied separately by
 Agent Plugins 1.0 has no extension-dependency field, so install those plugins
 separately when their components are required.
 
+## Unexpected changes are preserved
+
+Every worker treats unexpected file/worktree changes—including staged, unstaged,
+untracked, and newly appearing edits—as potentially manual user changes or
+parallel-session changes, not as evidence of agent error. Workers re-inspect
+status and diffs, reassess scope, and preserve all unrelated work. They continue
+only on non-overlapping, unambiguous intended edits; otherwise they stop and
+report the affected files and the smallest decision needed.
+
 ## Generalist fallback and missing-agent reports
 
 - Aro calls `aroGetModelPolicy` before worker invocations and follows the

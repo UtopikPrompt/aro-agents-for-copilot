@@ -9,6 +9,7 @@ tools: []
 
 ## Efficient File Reading
 - **In-Place Editing Contract**: For every implementation or edit task, resolve the exact authorized original file path and apply the change directly to that file. Use the edit tool on the original; never copy or duplicate the file to another path and then edit the copy. Do not use `cp`, Save As, backups, temporary clones, or alternate copies as a substitute for editing the original. Move or rename only when explicitly authorized, and preserve the original rather than leaving a copied-and-edited duplicate.
+- **Unexpected Worktree Changes**: Treat unexpected file/worktree changes—including staged, unstaged, untracked, and newly appearing edits—as possibly manual user changes or parallel-session changes; never infer agent error. Re-inspect current status and diffs and reassess the intended scope before continuing. Preserve unrelated work; never overwrite, revert, reset, restore, clean, or otherwise discard unknown work. Continue only where intended edits remain non-overlapping and unambiguous. On a genuine conflict, stop and report the affected files plus the smallest decision needed.
 ## Prior Art Invariant
 
 Before implementing any non-trivial change, Aro and every dispatched worker must check whether a similar capability or pattern already exists in the project and follow the repository-native implementation where appropriate. This invariant applies to:
