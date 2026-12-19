@@ -9,12 +9,15 @@ on:
         type: string
       branch:
         description: Branch to release from
-        required: true
+        required: false
         type: string
         default: main
 
 permissions:
   contents: write
+
+env:
+  RELEASE_BRANCH: ${{ inputs.branch || 'main' }}
 
 concurrency:
   group: release-${{ inputs.version }}
@@ -27,7 +30,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.branch }}
+          ref: ${{ env.RELEASE_BRANCH }}
           fetch-depth: 0
 
       - name: Setup Node.js
@@ -54,7 +57,7 @@ jobs:
             const next = `${match[1]}.${match[2]}.${Number(match[3]) + 1}`;
             fs.appendFileSync(process.env.GITHUB_ENV, `RELEASE_VERSION=${next}\n`);
             console.log(`Release patch-bump: ${pkg.version} -> ${next}`);
-            NODE
+          NODE
           fi
 
       - name: Check for existing tag
@@ -128,7 +131,6 @@ jobs:
 
       - name: Push changes and tag
         run: |
-          RELEASE_BRANCH="${{ inputs.branch }}"
           git tag "v$RELEASE_VERSION"
           git push origin "HEAD:refs/heads/$RELEASE_BRANCH" "refs/tags/v$RELEASE_VERSION:refs/tags/v$RELEASE_VERSION"
 
@@ -136,7 +138,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          RELEASE_BRANCH="${{ inputs.branch }}"
           gh release create "v$RELEASE_VERSION" \
             --target "$RELEASE_BRANCH" \
             --title "v$RELEASE_VERSION" \

@@ -99,8 +99,9 @@ that marketplace's review process.
 GitHub releases and tags may be used to record source versions. They do not
 upload a plugin package and are not the path used by the direct-install
 commands above. GitHub automatically exposes source archives for releases.
-The release workflow only validates that an already-published release tag
-matches `plugin.json`; it does not publish to a marketplace.
+The manually triggered release workflow defaults to `main` and patch-bumps
+the current package version when no version is supplied. It synchronizes
+`plugin.json` with the release version and does not publish to a marketplace.
 
 ## Development
 
