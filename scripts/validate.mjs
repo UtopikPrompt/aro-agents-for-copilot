@@ -6,6 +6,10 @@ const agentsDirectory = "com.github.copilot/agents";
 const manifest = JSON.parse(fs.readFileSync("plugin.json", "utf8"));
 const failures = [];
 const copilotIcon = manifest.extensions?.["com.github.copilot"]?.icon;
+const catalogPath = "aro.catalog.json";
+const catalog = fs.existsSync(catalogPath)
+  ? JSON.parse(fs.readFileSync(catalogPath, "utf8"))
+  : null;
 
 const allowedManifestKeys = new Set([
   "$schema",
@@ -52,6 +56,20 @@ const agents = fs.existsSync(agentsDirectory)
 
 if (agents.length === 0) {
   failures.push(`No agent files found in ${agentsDirectory}`);
+}
+if (!catalog || catalog.schemaVersion !== "1.0.0") {
+  failures.push("Missing aro.catalog.json schemaVersion 1.0.0");
+} else {
+  if (catalog.resourceType !== "specialist") failures.push("Catalog resourceType must be specialist");
+  if (catalog.topK !== 10 || catalog.lazyLoad !== true) failures.push("Catalog discovery must use lazy top-k=10");
+  if (!Array.isArray(catalog.resources) || catalog.resources.length !== agents.length) {
+    failures.push("Catalog resources must cover every specialist manifest");
+  }
+  for (const resource of catalog.resources ?? []) {
+    if (!resource.id || !resource.version || !resource.compatibility || !resource.definitionUri) {
+      failures.push(`Incomplete specialist catalog resource: ${resource.id ?? "<unknown>"}`);
+    }
+  }
 }
 
 const UNSUPPORTED_COPILOT_KEYS = /^(aro\.group|argument-hint|agents|handoffs|advancedOptions):/m;

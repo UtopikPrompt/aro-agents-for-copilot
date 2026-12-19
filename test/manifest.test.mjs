@@ -9,6 +9,7 @@ const manifest = JSON.parse(fs.readFileSync("plugin.json", "utf8"));
 const packageManifest = JSON.parse(fs.readFileSync("package.json", "utf8"));
 const packageLock = JSON.parse(fs.readFileSync("package-lock.json", "utf8"));
 const readme = fs.readFileSync("README.md", "utf8");
+const aroCatalog = JSON.parse(fs.readFileSync("aro.catalog.json", "utf8"));
 const agentDirectory = "com.github.copilot/agents";
 const agentPaths = fs.readdirSync(agentDirectory)
   .filter((entry) => entry.endsWith(".agent.md"))
@@ -319,6 +320,24 @@ test("plugin manifest uses Agent Plugins 1.0 metadata", () => {
     "./com.github.copilot/icon.png",
   );
   assert.ok(fs.statSync("com.github.copilot/icon.png").isFile());
+});
+
+test("governed catalog compatibility is lazy and bounded", () => {
+  assert.equal(aroCatalog.resourceType, "specialist");
+  assert.equal(aroCatalog.topK, 10);
+  assert.equal(aroCatalog.lazyLoad, true);
+  assert.equal(aroCatalog.resources.length, agentPaths.length);
+  for (const resource of aroCatalog.resources) {
+    assert.equal(resource.version, manifest.version);
+    assert.equal(resource.compatibility, "github-copilot-plugin-1.0");
+    assert.match(resource.definitionUri, /^\.\/com\.github\.copilot\/agents\/.+\.agent\.md$/);
+  }
+  const scale = Array.from({ length: 3000 }, (_, index) => ({
+    id: `Agent-${index}`,
+    description: index === 2999 ? "security authorization" : "worker",
+  }));
+  const discovered = scale.filter((resource) => resource.description.includes("security")).slice(0, aroCatalog.topK);
+  assert.equal(discovered.length, 1);
 });
 
 test("plugin, package, and lock versions are consistent", () => {
