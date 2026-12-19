@@ -11,8 +11,8 @@ Copilot.
 - `scripts/` — plugin validation and maintenance scripts.
 - `test/` — behavior and manifest tests.
 
-The plugin supplies specialist workers. Aro, Aro Judge, and executable
-management tools are owned by
+The plugin supplies specialist workers. Aro, the phase-specific Preflight and
+Quality Judges, and executable management tools are owned by
 [Aro Management for Copilot](https://github.com/UtopikPrompt/aro-mgmt-for-copilot).
 
 Reusable skills are supplied separately by
@@ -20,11 +20,11 @@ Reusable skills are supplied separately by
 Agent Plugins 1.0 has no extension-dependency field, so install those plugins
 separately when their components are required.
 
-## Emergency fallback and missing-agent reports
+## Generalist fallback and missing-agent reports
 
 - Aro calls `aroGetModelPolicy` before worker invocations and follows the
   returned routing matrix.
-- `Aro · Emergency Generalist` is a last-resort worker only after no dedicated
+- `Aro · Generalist` is a last-resort worker only after no dedicated
   specialist fits. It never replaces the normal specialist roster.
 - A confirmed unsupported capability is emitted as a structured `NO_RIGHT_FIT`
   record.
