@@ -38,20 +38,20 @@ Successfully implemented the four requested behavior rules in the Aro agent defi
 - Rule section: "In direct-reply fallbacks for low-risk, easy information, Aro may apply internal consistency checks to validate simple facts, definitions, or straightforward computations."
 - Limited to information verifiable without external dependencies
 
-### ✅ Rule 3: AroJudge Escalation for Complex Work
-**Requirement**: For complex, correctness-sensitive, or consequential work, invoke AroJudge for the required plan/final gate if AroJudge is exposed.
+### ✅ Rule 3: Judge Escalation for Complex Work
+**Requirement**: For complex, correctness-sensitive, or consequential work, invoke Judge for the required plan/final gate if Judge is exposed.
 
 **Implementation**:
-- Description states: "For complex, correctness-sensitive, or consequential work, invoke AroJudge for the required plan/final gate when AroJudge is exposed"
-- Rule section: "For complex, correctness-sensitive, or consequential work, Aro must invoke AroJudge for the required plan and final gate when AroJudge is exposed and available."
+- Description states: "For complex, correctness-sensitive, or consequential work, invoke Judge for the required plan/final gate when Judge is exposed"
+- Rule section: "For complex, correctness-sensitive, or consequential work, Aro must invoke Judge for the required plan and final gate when Judge is exposed and available."
 - Includes examples: multi-step workflows, tasks with significant consequences, formal planning/approval gates
 
 ### ✅ Rule 4: Blocker Reporting
-**Requirement**: If neither a specialist nor AroJudge is available, report the blocker and uncertainty rather than fabricating an approved result.
+**Requirement**: If neither a specialist nor Judge is available, report the blocker and uncertainty rather than fabricating an approved result.
 
 **Implementation**:
-- Description states: "If neither a specialist nor AroJudge is available, report the blocker and uncertainty rather than fabricating an approved result"
-- Rule section: "If neither a specialist agent nor AroJudge is available to handle a task, Aro must report the blocker and uncertainty explicitly rather than fabricating an approved result."
+- Description states: "If neither a specialist nor Judge is available, report the blocker and uncertainty rather than fabricating an approved result"
+- Rule section: "If neither a specialist agent nor Judge is available to handle a task, Aro must report the blocker and uncertainty explicitly rather than fabricating an approved result."
 - Includes detailed guidance: identify missing capability, describe uncertainty, provide partial evidence, return structured blocker report
 
 ## Repository Conventions Followed

@@ -31,6 +31,7 @@ const expectedWorkerNames = {
   DesignSystemSpecialist: "Aro · Design System Specialist",
   DevelopmentContainerSpecialist: "Aro · Development Container Specialist",
   DocumentationSpecialist: "Aro · Documentation Specialist",
+  Generalist: "Aro · Generalist",
   FrameworkDiagnosticsSpecialist: "Aro · Framework Diagnostics Specialist",
   GeneralCodingSpecialist: "Aro · General Coding Specialist",
   GitAndPullRequestSpecialist: "Aro · Git and Pull Request Specialist",
@@ -70,7 +71,7 @@ test("every plugin agent exists", () => {
 });
 
 test("worker filenames and frontmatter match the canonical roles", () => {
-  assert.equal(agentPaths.length, 41);
+  assert.equal(agentPaths.length, 42);
   assert.deepEqual(
     agentPaths.map((agentPath) => path.basename(agentPath).replace(/\.agent\.md$/i, "")).sort(),
     Object.keys(expectedWorkerNames).sort(),
@@ -121,8 +122,9 @@ test("workers declare their tools and preserve intentional empty inventories", (
 
   assert.ok(toolsByWorker.get("GitAndPullRequestSpecialist")?.has("execute"), "GitAndPullRequestSpecialist must declare execute tool");
   assert.ok(toolsByWorker.get("GitAndPullRequestSpecialist")?.has("github/*"), "GitAndPullRequestSpecialist must declare github/* tool family");
-  assert.ok(toolsByWorker.get("AzureDevOpsSpecialist")?.has("ado-remote-mcp/*"), "AzureDevOpsSpecialist must declare ado-remote-mcp/* tool family");
+  assert.ok(toolsByWorker.get("AzureDevOpsSpecialist")?.has("ado-remote-mcp/*"), "AzureDevOpsSpecialist must declare the Azure DevOps MCP tool family");
   assert.ok(toolsByWorker.get("WebResearcher")?.has("web"), "WebResearcher must declare web tool");
+  assert.deepEqual([...toolsByWorker.get("Generalist") ?? []], ["*"], "Generalist must request all harness tools");
   assert.equal(toolsByWorker.get("ProjectAssessmentExpert")?.size, 0, "ProjectAssessmentExpert must be tool-free");
 });
 
@@ -167,6 +169,37 @@ test("every worker follows the efficient file-reading contract", () => {
       /Avoid serial tiny reads and repeated rereading of the same fragment/,
       `Missing rereading guidance in ${agentPath}`,
     );
+    assert.match(
+      source,
+      /use only positive 1-based line bounds/,
+      `Missing positive line-bound guidance in ${agentPath}`,
+    );
+    assert.match(
+      source,
+      /If either bound is unknown, omit the range and request the whole file\/default read/,
+      `Missing whole-file fallback guidance in ${agentPath}`,
+    );
+    assert.match(
+      source,
+      /never use a negative line value or `-1` sentinel/,
+      `Missing negative range prohibition in ${agentPath}`,
+    );
+  }
+});
+
+test("workers do not mutate memory during ordinary delegated work", () => {
+  for (const agentPath of agentPaths) {
+    const source = fs.readFileSync(path.resolve(agentPath), "utf8");
+    assert.match(
+      source,
+      /Never call memory, preference, or voting tools unless the user explicitly requests memory maintenance/,
+      `Missing explicit memory-maintenance gate in ${agentPath}`,
+    );
+    assert.match(
+      source,
+      /Read-only, review, and delegated work do not authorize memory mutations or votes/,
+      `Missing read-only memory prohibition in ${agentPath}`,
+    );
   }
 });
 
@@ -186,6 +219,19 @@ test("every worker has an explicit in-place editing contract", () => {
   }
 });
 
+test("every worker safely reassesses unexpected worktree changes", () => {
+  for (const agentPath of agentPaths) {
+    const source = fs.readFileSync(path.resolve(agentPath), "utf8").replace(/\s+/g, " ");
+    assert.match(source, /Treat unexpected file\/worktree changes/i, `Missing unexpected-change diagnosis in ${agentPath}`);
+    assert.match(source, /manual user changes or parallel-session changes/i, `Missing benign-cause guidance in ${agentPath}`);
+    assert.match(source, /never infer agent error/i, `Missing agent-error prohibition in ${agentPath}`);
+    assert.match(source, /Re-inspect current status and diffs and reassess the intended scope/i, `Missing scope reassessment in ${agentPath}`);
+    assert.match(source, /Preserve unrelated work; never overwrite, revert, reset, restore, clean, or otherwise discard unknown work/i, `Missing preservation contract in ${agentPath}`);
+    assert.match(source, /Continue only where intended edits remain non-overlapping and unambiguous/i, `Missing safe-continuation boundary in ${agentPath}`);
+    assert.match(source, /stop and report the affected files plus the smallest decision needed/i, `Missing conflict stop in ${agentPath}`);
+  }
+});
+
 test("core workers enforce the prior-art invariant", () => {
   const coreAgents = [
     "AgentOptimizer",
@@ -200,7 +246,8 @@ test("core workers enforce the prior-art invariant", () => {
     "ComfyUICustomNodeSpecialist",
     "ContextAndSchemaAuditor",
     "ContextSummarizer",
-    "DatabaseAndORMSpecialist"
+    "DatabaseAndORMSpecialist",
+    "Generalist"
   ];
   
   for (const agentName of coreAgents) {
@@ -236,6 +283,14 @@ test("brainstorming avoids analogies by default but honors explicit requests", (
   const source = fs.readFileSync(`${agentDirectory}/BrainstormingPartner.agent.md`, "utf8").replace(/\s+/g, " ");
   assert.match(source, /Avoid conceptual analogies by default; include them when explicitly requested\./);
   assert.doesNotMatch(source, /Never write[^.]*conceptual analogies/);
+});
+
+test("agent-request issue template uses the agent-request label", () => {
+  const templatePath = path.join(process.cwd(), ".github", "ISSUE_TEMPLATE", "agent-request.yml");
+  assert.ok(fs.existsSync(templatePath));
+  const template = fs.readFileSync(templatePath, "utf8");
+  assert.match(template, /name:\s*Agent Request/);
+  assert.match(template, /labels:\s*\r?\n\s+- agent-request/);
 });
 
 test("context auditor returns traceable records and does not infer empty sources from no matches", () => {
