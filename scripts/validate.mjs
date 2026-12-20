@@ -62,6 +62,12 @@ if (!catalog || catalog.schemaVersion !== "1.0.0") {
 } else {
   if (catalog.resourceType !== "specialist") failures.push("Catalog resourceType must be specialist");
   if (catalog.topK !== 10 || catalog.lazyLoad !== true) failures.push("Catalog discovery must use lazy top-k=10");
+  if (catalog.activation !== "discovery-only") failures.push("Catalog activation must remain discovery-only");
+  if (catalog.migration?.automaticActivation !== "removed"
+    || catalog.migration?.directMutation !== "removed"
+    || catalog.migration?.proposalApplication !== "requires-explicit-human-and-release-gates") {
+    failures.push("Catalog migration metadata must remove automatic/direct activation");
+  }
   if (!Array.isArray(catalog.resources) || catalog.resources.length !== agents.length) {
     failures.push("Catalog resources must cover every specialist manifest");
   }

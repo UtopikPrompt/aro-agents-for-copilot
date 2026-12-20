@@ -326,6 +326,10 @@ test("governed catalog compatibility is lazy and bounded", () => {
   assert.equal(aroCatalog.resourceType, "specialist");
   assert.equal(aroCatalog.topK, 10);
   assert.equal(aroCatalog.lazyLoad, true);
+  assert.equal(aroCatalog.activation, "discovery-only");
+  assert.equal(aroCatalog.migration.automaticActivation, "removed");
+  assert.equal(aroCatalog.migration.directMutation, "removed");
+  assert.equal(aroCatalog.migration.proposalApplication, "requires-explicit-human-and-release-gates");
   assert.equal(aroCatalog.resources.length, agentPaths.length);
   for (const resource of aroCatalog.resources) {
     assert.equal(resource.version, manifest.version);

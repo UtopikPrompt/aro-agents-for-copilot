@@ -3,6 +3,12 @@
   "resourceType": "specialist",
   "topK": 10,
   "lazyLoad": true,
+  "activation": "discovery-only",
+  "migration": {
+    "automaticActivation": "removed",
+    "directMutation": "removed",
+    "proposalApplication": "requires-explicit-human-and-release-gates"
+  },
   "compatibility": {
     "aroManagement": ">=0.1.9",
     "contractVersion": "1.0.0"
