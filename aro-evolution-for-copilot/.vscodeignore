@@ -1,0 +1,17 @@
+.git/**
+.github/**
+.vscode/**
+.gitignore
+.vscodeignore
+package-lock.json
+node_modules/**
+test/**
+docs/**
+scripts/**
+**/*.test.*
+**/*mcp*/**
+**/*memory*/**
+**/*knowledge*/**
+**/*fine-tun*/**
+**/*release*/**
+**/*readiness*/**

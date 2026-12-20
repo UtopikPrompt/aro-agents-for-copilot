@@ -1,0 +1,47 @@
+{
+  "name": "aro-evolution-for-copilot",
+  "displayName": "Aro Evolution for Copilot",
+  "description": "Read-only extension shell and audit views for Aro evolution metadata.",
+  "version": "0.1.0",
+  "publisher": "UtopikPrompt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UtopikPrompt/aro-agents-for-copilot.git"
+  },
+  "engines": {
+    "vscode": "^1.111.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "*"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "aro-evolution.showStatus",
+        "title": "Aro Evolution: Show Status"
+      },
+      {
+        "command": "aro-evolution.runHealthCheck",
+        "title": "Aro Evolution: Run Health Check"
+      },
+      {
+        "command": "aro-evolution.inspectProposals",
+        "title": "Aro Evolution: Inspect Proposals"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs && npm --prefix .. test",
+    "lint": "node scripts/validate.mjs",
+    "validate": "node scripts/validate.mjs",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.1"
+  }
+}
