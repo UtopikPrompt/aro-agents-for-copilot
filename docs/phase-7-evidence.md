@@ -8,7 +8,7 @@ lazy discovery handoff.
 
 ## Readiness
 
-- The specialist catalog remains discovery-only and top-k=10.
+- The specialist catalog remains discovery-only and top-k=5 with forward-only lifecycle metadata.
 - 3,000-resource scale evidence remains bounded.
 - Migration metadata removes automatic activation and direct mutation.
 - New activation is restricted and retirement approval/withdrawal monitoring

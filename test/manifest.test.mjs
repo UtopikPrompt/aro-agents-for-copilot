@@ -324,9 +324,14 @@ test("plugin manifest uses Agent Plugins 1.0 metadata", () => {
 
 test("governed catalog compatibility is lazy and bounded", () => {
   assert.equal(aroCatalog.resourceType, "specialist");
-  assert.equal(aroCatalog.topK, 10);
+  assert.equal(aroCatalog.topK, 5);
   assert.equal(aroCatalog.lazyLoad, true);
   assert.equal(aroCatalog.activation, "discovery-only");
+  assert.equal(aroCatalog.contractLifecycle.state, "compatible");
+  assert.deepEqual(aroCatalog.contractLifecycle.states, [
+    "announced", "compatible", "restricted", "retired", "withdrawn",
+  ]);
+  assert.equal(aroCatalog.contractLifecycle.compatibility, "preserved");
   assert.equal(aroCatalog.migration.automaticActivation, "removed");
   assert.equal(aroCatalog.migration.directMutation, "removed");
   assert.equal(aroCatalog.migration.proposalApplication, "requires-explicit-human-and-release-gates");

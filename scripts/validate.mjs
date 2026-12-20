@@ -61,8 +61,15 @@ if (!catalog || catalog.schemaVersion !== "1.0.0") {
   failures.push("Missing aro.catalog.json schemaVersion 1.0.0");
 } else {
   if (catalog.resourceType !== "specialist") failures.push("Catalog resourceType must be specialist");
-  if (catalog.topK !== 10 || catalog.lazyLoad !== true) failures.push("Catalog discovery must use lazy top-k=10");
+  if (catalog.topK !== 5 || catalog.lazyLoad !== true) failures.push("Catalog discovery must use lazy top-k=5");
   if (catalog.activation !== "discovery-only") failures.push("Catalog activation must remain discovery-only");
+  if (catalog.contractLifecycle?.state !== "compatible"
+    || catalog.contractLifecycle?.compatibility !== "preserved"
+    || catalog.contractLifecycle?.legacyTopK !== "read-warn-clamp"
+    || JSON.stringify(catalog.contractLifecycle?.states)
+      !== JSON.stringify(["announced", "compatible", "restricted", "retired", "withdrawn"])) {
+    failures.push("Catalog contract lifecycle metadata must be exact and compatibility-preserving");
+  }
   if (catalog.migration?.automaticActivation !== "removed"
     || catalog.migration?.directMutation !== "removed"
     || catalog.migration?.proposalApplication !== "requires-explicit-human-and-release-gates"
