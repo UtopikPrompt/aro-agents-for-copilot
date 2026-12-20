@@ -7,7 +7,13 @@
   "migration": {
     "automaticActivation": "removed",
     "directMutation": "removed",
-    "proposalApplication": "requires-explicit-human-and-release-gates"
+    "proposalApplication": "requires-explicit-human-and-release-gates",
+    "compatibilityWindow": "current-supported-contract",
+    "newActivation": "restricted",
+    "retirementStatus": "pending",
+    "retirementApproval": "required",
+    "withdrawal": "old-artifacts-withdrawn-only-after-retirement-approval",
+    "monitoring": "required"
   },
   "compatibility": {
     "aroManagement": ">=0.1.9",

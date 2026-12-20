@@ -330,6 +330,12 @@ test("governed catalog compatibility is lazy and bounded", () => {
   assert.equal(aroCatalog.migration.automaticActivation, "removed");
   assert.equal(aroCatalog.migration.directMutation, "removed");
   assert.equal(aroCatalog.migration.proposalApplication, "requires-explicit-human-and-release-gates");
+  assert.equal(aroCatalog.migration.compatibilityWindow, "current-supported-contract");
+  assert.equal(aroCatalog.migration.newActivation, "restricted");
+  assert.equal(aroCatalog.migration.retirementStatus, "pending");
+  assert.equal(aroCatalog.migration.retirementApproval, "required");
+  assert.equal(aroCatalog.migration.withdrawal, "old-artifacts-withdrawn-only-after-retirement-approval");
+  assert.equal(aroCatalog.migration.monitoring, "required");
   assert.equal(aroCatalog.resources.length, agentPaths.length);
   for (const resource of aroCatalog.resources) {
     assert.equal(resource.version, manifest.version);
