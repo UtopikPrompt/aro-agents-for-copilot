@@ -31,7 +31,6 @@ const expectedWorkerNames = {
   DesignSystemSpecialist: "Aro · Design System Specialist",
   DevelopmentContainerSpecialist: "Aro · Development Container Specialist",
   DocumentationSpecialist: "Aro · Documentation Specialist",
-  Generalist: "Aro · Generalist",
   FrameworkDiagnosticsSpecialist: "Aro · Framework Diagnostics Specialist",
   GeneralCodingSpecialist: "Aro · General Coding Specialist",
   GitAndPullRequestSpecialist: "Aro · Git and Pull Request Specialist",
@@ -71,7 +70,7 @@ test("every plugin agent exists", () => {
 });
 
 test("worker filenames and frontmatter match the canonical roles", () => {
-  assert.equal(agentPaths.length, 42);
+  assert.equal(agentPaths.length, 41);
   assert.deepEqual(
     agentPaths.map((agentPath) => path.basename(agentPath).replace(/\.agent\.md$/i, "")).sort(),
     Object.keys(expectedWorkerNames).sort(),
@@ -124,7 +123,6 @@ test("workers declare their tools and preserve intentional empty inventories", (
   assert.ok(toolsByWorker.get("GitAndPullRequestSpecialist")?.has("github/*"), "GitAndPullRequestSpecialist must declare github/* tool family");
   assert.ok(toolsByWorker.get("AzureDevOpsSpecialist")?.has("ado-remote-mcp/*"), "AzureDevOpsSpecialist must declare the Azure DevOps MCP tool family");
   assert.ok(toolsByWorker.get("WebResearcher")?.has("web"), "WebResearcher must declare web tool");
-  assert.deepEqual([...toolsByWorker.get("Generalist") ?? []], ["*"], "Generalist must request all harness tools");
   assert.equal(toolsByWorker.get("ProjectAssessmentExpert")?.size, 0, "ProjectAssessmentExpert must be tool-free");
 });
 
@@ -246,8 +244,7 @@ test("core workers enforce the prior-art invariant", () => {
     "ComfyUICustomNodeSpecialist",
     "ContextAndSchemaAuditor",
     "ContextSummarizer",
-    "DatabaseAndORMSpecialist",
-    "Generalist"
+    "DatabaseAndORMSpecialist"
   ];
   
   for (const agentName of coreAgents) {

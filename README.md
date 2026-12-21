@@ -33,8 +33,9 @@ report the affected files and the smallest decision needed.
 
 - Aro calls `aroGetModelPolicy` before worker invocations and follows the
   returned routing matrix.
-- `Aro · Generalist` is a last-resort worker only after no dedicated
-  specialist fits. It never replaces the normal specialist roster.
+- `Aro · Generalist` is contributed by Aro Management so it remains available
+  as a last-resort worker when this specialist plugin is not installed or is
+  unavailable. It never replaces the normal specialist roster.
 - A confirmed unsupported capability is emitted as a structured `NO_RIGHT_FIT`
   record.
 - The record is reviewed in a post-work popup/flow, then optionally routed to
