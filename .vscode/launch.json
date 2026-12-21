@@ -1,0 +1,42 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Aro Management + Plus",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--disable-extension=UtopikPrompt.agent-roster-for-copilot-chat",
+        "--extensionDevelopmentPath=${workspaceFolder}/../aro-mgmt-for-copilot",
+        "--extensionDevelopmentPath=${workspaceFolder}/../aro-plus-for-copilot"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/../aro-mgmt-for-copilot/src/**/*.js",
+        "${workspaceFolder}/../aro-plus-for-copilot/src/**/*.js"
+      ]
+    },
+    {
+      "name": "Debug Aro Management (sibling)",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--disable-extension=UtopikPrompt.agent-roster-for-copilot-chat",
+        "--extensionDevelopmentPath=${workspaceFolder}/../aro-mgmt-for-copilot"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/../aro-mgmt-for-copilot/src/**/*.js"
+      ]
+    },
+    {
+      "name": "Debug Aro Plus (sibling)",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/../aro-plus-for-copilot"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/../aro-plus-for-copilot/src/**/*.js"
+      ]
+    }
+  ]
+}

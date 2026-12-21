@@ -111,4 +111,28 @@ npm test
 npm run lint
 ```
 
+To test the local Aro Management and Aro Plus checkouts together, use:
+
+```shell
+npm run test:aro-composition
+```
+
+The sibling checkouts must be at
+`../aro-mgmt-for-copilot` and `../aro-plus-for-copilot` relative to this
+repository. The command runs the existing Node test files that cover the
+Management/Plus integration contract and exits non-zero if either project
+fails or a checkout is missing. It is a focused smoke path, not a replacement
+for each project's full test suite.
+
+To debug both extensions in one VS Code run action, open this repository in VS
+Code, open **Run and Debug**, and select **Debug Aro Management + Plus**.
+This single Extension Host launch loads both sibling development checkouts. It
+uses workspace-relative sibling paths, so no user-specific machine path is stored
+in the launch configuration.
+
+Aro Plus is the active standalone adaptive harness. In this VS Code
+checkout, it has no separate sidebar view and remains operationally inactive.
+Open Plus through Management's Plus command/page or the VS Code Command
+Palette.
+
 Release tags, when used, must match the version in `plugin.json`.

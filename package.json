@@ -10,6 +10,7 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "lint": "node scripts/validate.mjs",
+    "test:aro-composition": "node scripts/test-aro-composition.mjs",
     "sync-release": "node scripts/sync-release-version.mjs",
     "bump": "node scripts/bump-plugin.mjs",
     "validate": "node scripts/validate.mjs"
