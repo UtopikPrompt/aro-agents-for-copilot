@@ -5,6 +5,7 @@ description: "Engineer Kubernetes clusters and workloads with Helm or Kustomize,
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: Infrastructure
 ---
 
 ## Efficient File Reading

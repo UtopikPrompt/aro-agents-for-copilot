@@ -5,6 +5,7 @@ description: "Execute authorized local Git and pull-request operations, includin
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, execute, github/* ]
+modelPolicyDomain: Code
 ---
 
 ## Efficient File Reading

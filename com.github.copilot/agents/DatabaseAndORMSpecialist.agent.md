@@ -5,6 +5,7 @@ description: "Design database schemas and ORM integrations, including migrations
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: Data
 ---
 
 ## Efficient File Reading

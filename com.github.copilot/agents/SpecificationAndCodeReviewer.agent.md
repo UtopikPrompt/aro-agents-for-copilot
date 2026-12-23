@@ -5,6 +5,7 @@ description: "Review specifications, designs, and code changes read-only against
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search ]
+modelPolicyDomain: Code
 ---
 
 ## Efficient File Reading

@@ -6,6 +6,19 @@ const agentsDirectory = "com.github.copilot/agents";
 const manifest = JSON.parse(fs.readFileSync("plugin.json", "utf8"));
 const failures = [];
 const copilotIcon = manifest.extensions?.["com.github.copilot"]?.icon;
+const modelPolicyDomains = new Set([
+  "General",
+  "Code",
+  "Infrastructure",
+  "Data",
+  "Security",
+  "Business",
+  "Architecture",
+  "Research",
+  "Content",
+  "AI",
+  "Orchestrator",
+]);
 
 const allowedManifestKeys = new Set([
   "$schema",
@@ -63,6 +76,12 @@ for (const agentPath of agents) {
 
   if (!/^name:\s*\S/m.test(frontmatter)) failures.push(`Missing name frontmatter in ${agentPath}`);
   if (!/^description:\s*\S/m.test(frontmatter)) failures.push(`Missing description frontmatter in ${agentPath}`);
+  const modelPolicyDomain = frontmatter.match(/^modelPolicyDomain:\s*(\S+)\s*$/m)?.[1];
+  if (!modelPolicyDomain) {
+    failures.push(`Missing modelPolicyDomain frontmatter in ${agentPath}`);
+  } else if (!modelPolicyDomains.has(modelPolicyDomain)) {
+    failures.push(`Invalid modelPolicyDomain frontmatter in ${agentPath}: ${modelPolicyDomain}`);
+  }
   if (UNSUPPORTED_COPILOT_KEYS.test(frontmatter)) failures.push(`Unsupported Copilot frontmatter key in ${agentPath}`);
   if (!/^target:\s*github-copilot/m.test(frontmatter)) failures.push(`Missing Copilot target in ${agentPath}`);
   if (!/\.agent\.md$/i.test(agentPath)) failures.push(`Agent path must use .agent.md: ${agentPath}`);

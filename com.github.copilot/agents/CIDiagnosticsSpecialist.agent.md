@@ -5,6 +5,7 @@ description: "Diagnose CI and GitHub Actions failures, identify root causes, pro
 user-invocable: false
 disable-model-invocation: false
 tools: [ github/*, read, search, edit, execute ]
+modelPolicyDomain: Infrastructure
 ---
 
 ## Efficient File Reading

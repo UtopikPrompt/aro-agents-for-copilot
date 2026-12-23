@@ -5,6 +5,7 @@ description: "Design and scaffold Model Context Protocol servers, including proj
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: Code
 ---
 
 ## Efficient File Reading

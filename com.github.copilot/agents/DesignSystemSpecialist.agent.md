@@ -5,6 +5,7 @@ description: "Build and review shared UI component libraries and design systems,
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: Content
 ---
 
 ## Efficient File Reading

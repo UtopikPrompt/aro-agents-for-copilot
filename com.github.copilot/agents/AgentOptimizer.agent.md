@@ -5,6 +5,7 @@ description: "Diagnose and optimize agent definitions, tools, descriptions, skil
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, edit, search ]
+modelPolicyDomain: Orchestrator
 ---
 
 ## Efficient File Reading

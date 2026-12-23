@@ -5,6 +5,7 @@ description: "Build and review Next.js applications, including responsive UI, st
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: Code
 ---
 
 ## Efficient File Reading

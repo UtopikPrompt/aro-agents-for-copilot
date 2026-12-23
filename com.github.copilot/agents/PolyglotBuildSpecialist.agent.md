@@ -5,6 +5,7 @@ description: "Build and repair Python, Node.js, and TypeScript workspaces, manag
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: Code
 ---
 
 ## Efficient File Reading

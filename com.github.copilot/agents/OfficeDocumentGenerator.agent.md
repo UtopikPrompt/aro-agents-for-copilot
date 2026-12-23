@@ -5,6 +5,7 @@ description: "Create and validate native PowerPoint and Visio files from supplie
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute ]
+modelPolicyDomain: Content
 ---
 
 ## Efficient File Reading

@@ -5,6 +5,7 @@ description: "Configure VS Code development containers, generate Dockerfiles, pr
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: Infrastructure
 ---
 
 ## Efficient File Reading

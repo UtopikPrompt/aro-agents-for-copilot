@@ -5,6 +5,7 @@ description: "Plan and manage GitHub issue triage, capability proposals, scoped 
 user-invocable: false
 disable-model-invocation: false
 tools: [ execute, read, search, 'github/*' ]
+modelPolicyDomain: Business
 ---
 
 ## Efficient File Reading

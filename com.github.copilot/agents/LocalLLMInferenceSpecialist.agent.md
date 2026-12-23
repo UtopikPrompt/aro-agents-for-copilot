@@ -5,6 +5,7 @@ description: "Diagnose and configure local LLM inference, including Ollama, llam
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: AI
 ---
 
 ## Efficient File Reading

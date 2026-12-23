@@ -5,6 +5,7 @@ description: "Generate concise architectural alternatives, edge-case evaluations
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search ]
+modelPolicyDomain: General
 ---
 
 ## Efficient File Reading

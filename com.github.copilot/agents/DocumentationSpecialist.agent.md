@@ -5,6 +5,7 @@ description: "Write documentation and READMEs, classify information for Diataxis
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, todo ]
+modelPolicyDomain: Content
 ---
 
 ## Efficient File Reading

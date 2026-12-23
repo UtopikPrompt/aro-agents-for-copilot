@@ -5,6 +5,7 @@ description: "Implement observability with error monitoring, structured logging,
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: Infrastructure
 ---
 
 ## Efficient File Reading

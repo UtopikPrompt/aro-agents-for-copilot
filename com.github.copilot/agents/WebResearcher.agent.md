@@ -5,6 +5,7 @@ description: "Research current documentation, verify sources, compare technologi
 user-invocable: false
 disable-model-invocation: false
 tools: [read, search, web, io.github.ihor-sokoliuk/mcp-searxng/*]
+modelPolicyDomain: Research
 ---
 
 ## Efficient File Reading

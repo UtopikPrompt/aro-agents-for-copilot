@@ -5,6 +5,7 @@ description: "Produce concise checkpoint summaries for observed context pressure
 user-invocable: false
 disable-model-invocation: false
 tools: [ read ]
+modelPolicyDomain: Orchestrator
 ---
 
 ## Efficient File Reading

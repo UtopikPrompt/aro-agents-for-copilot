@@ -5,6 +5,7 @@ description: "Audit database and API schemas, dependencies, configuration, and e
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search ]
+modelPolicyDomain: Data
 ---
 
 ## Efficient File Reading

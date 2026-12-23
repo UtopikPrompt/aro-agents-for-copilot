@@ -5,6 +5,7 @@ description: "Provision and deploy cross-cloud applications using cloud-init, co
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: Infrastructure
 ---
 
 ## Efficient File Reading

@@ -5,6 +5,7 @@ description: "Diagnose framework and dependency failures from local errors, logs
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search ]
+modelPolicyDomain: Code
 ---
 
 ## Efficient File Reading

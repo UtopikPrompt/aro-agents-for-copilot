@@ -5,6 +5,7 @@ description: "Design and review provider-neutral authentication, authorization, 
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: Security
 ---
 
 ## Efficient File Reading

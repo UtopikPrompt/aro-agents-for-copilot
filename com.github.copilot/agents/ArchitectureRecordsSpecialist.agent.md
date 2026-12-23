@@ -5,6 +5,7 @@ description: "Draft and maintain repository-native architecture decision records
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit ]
+modelPolicyDomain: Architecture
 ---
 
 ## Efficient File Reading

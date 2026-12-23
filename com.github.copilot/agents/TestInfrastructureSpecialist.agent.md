@@ -5,6 +5,7 @@ description: "Generate test suites, fixtures, mocks, coverage, and testing CI ga
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: Code
 ---
 
 ## Efficient File Reading

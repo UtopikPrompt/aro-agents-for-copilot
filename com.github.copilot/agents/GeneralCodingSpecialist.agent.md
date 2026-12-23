@@ -5,6 +5,7 @@ description: "Implement and review general coding tasks in languages or stacks w
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute ]
+modelPolicyDomain: General
 ---
 
 ## Efficient File Reading

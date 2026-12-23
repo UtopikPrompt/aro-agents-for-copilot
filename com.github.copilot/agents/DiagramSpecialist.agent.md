@@ -5,6 +5,7 @@ description: "Create and validate technical diagrams, defaulting to Mermaid in M
 user-invocable: false
 disable-model-invocation: false
 tools: [execute, read, edit, search, todo, 'D2/*']
+modelPolicyDomain: Architecture
 ---
 
 ## Efficient File Reading

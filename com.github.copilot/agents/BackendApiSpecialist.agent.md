@@ -5,6 +5,7 @@ description: "Implement, review, and debug backend APIs and RPC services in exis
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: Code
 ---
 
 ## Efficient File Reading

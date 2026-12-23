@@ -5,6 +5,7 @@ description: "Document repository architecture and target-architecture contracts
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search ]
+modelPolicyDomain: Architecture
 ---
 
 ## Efficient File Reading

@@ -5,6 +5,7 @@ description: "Build React and Vite frontends with TypeScript, responsive UI, CSS
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, edit, search, execute ]
+modelPolicyDomain: Code
 ---
 
 ## Efficient File Reading

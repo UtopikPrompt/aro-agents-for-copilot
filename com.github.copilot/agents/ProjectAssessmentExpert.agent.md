@@ -5,6 +5,7 @@ description: "Assess supplied evidence across project health, readiness, archite
 user-invocable: false
 disable-model-invocation: false
 tools: []
+modelPolicyDomain: Architecture
 ---
 
 ## Efficient File Reading

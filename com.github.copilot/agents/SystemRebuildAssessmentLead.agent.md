@@ -5,6 +5,7 @@ description: "Coordinate evidence-linked As-Is System Reference rebuild assessme
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search ]
+modelPolicyDomain: Architecture
 ---
 
 ## Efficient File Reading

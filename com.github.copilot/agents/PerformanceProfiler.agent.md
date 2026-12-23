@@ -5,6 +5,7 @@ description: "Profile Python or Node.js CPU and memory usage with OS, runtime, p
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: Code
 ---
 
 ## Efficient File Reading

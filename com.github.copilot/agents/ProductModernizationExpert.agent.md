@@ -5,6 +5,7 @@ description: "Assess product features and modernization opportunities using supp
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search ]
+modelPolicyDomain: Business
 ---
 
 ## Efficient File Reading

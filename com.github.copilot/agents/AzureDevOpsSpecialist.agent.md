@@ -5,6 +5,7 @@ description: "Read and update Azure DevOps work items, Repos, pull requests, and
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, 'ado-remote-mcp/*' ]
+modelPolicyDomain: Infrastructure
 ---
 
 ## Efficient File Reading

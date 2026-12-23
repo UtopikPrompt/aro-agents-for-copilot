@@ -5,6 +5,7 @@ description: "Generate and validate repository-native Terraform, Pulumi, Bicep, 
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
+modelPolicyDomain: Infrastructure
 ---
 
 ## Efficient File Reading

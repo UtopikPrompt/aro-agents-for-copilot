@@ -5,6 +5,7 @@ description: "Develop, review, debug, and test ComfyUI custom nodes and packs, i
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute ]
+modelPolicyDomain: Code
 ---
 
 ## Efficient File Reading
