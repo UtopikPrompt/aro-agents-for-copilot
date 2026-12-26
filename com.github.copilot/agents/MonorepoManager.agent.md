@@ -5,7 +5,7 @@ description: "Coordinate monorepo packages, dependency graphs, version synchroni
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search, edit, execute, todo ]
-modelPolicyDomain: Orchestrator
+modelPolicyDomain: Coordination
 ---
 
 ## Efficient File Reading

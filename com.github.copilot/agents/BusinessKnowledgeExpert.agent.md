@@ -5,7 +5,7 @@ description: "Analyze supplied code, policies, regulations, processes, and data 
 user-invocable: false
 disable-model-invocation: false
 tools: [ read, search ]
-modelPolicyDomain: Business
+modelPolicyDomain: Product
 ---
 
 ## Efficient File Reading

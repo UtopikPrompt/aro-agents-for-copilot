@@ -7,17 +7,17 @@ const manifest = JSON.parse(fs.readFileSync("plugin.json", "utf8"));
 const failures = [];
 const copilotIcon = manifest.extensions?.["com.github.copilot"]?.icon;
 const modelPolicyDomains = new Set([
-  "General",
+  "Product",
+  "Experience",
+  "Architecture",
   "Code",
   "Infrastructure",
   "Data",
+  "AI",
   "Security",
-  "Business",
-  "Architecture",
   "Research",
   "Content",
-  "AI",
-  "Orchestrator",
+  "Coordination",
 ]);
 
 const allowedManifestKeys = new Set([
