@@ -29,25 +29,13 @@ status and diffs, reassess scope, and preserve all unrelated work. They continue
 only on non-overlapping, unambiguous intended edits; otherwise they stop and
 report the affected files and the smallest decision needed.
 
-## Generalist fallback and missing-agent reports
+## Agent capability requests
 
-- Aro calls `aroGetModelPolicy` before worker invocations and follows the
-  returned routing matrix.
-- `Aro · Generalist` is contributed by Aro Management so it remains available
-  as a last-resort worker when this specialist plugin is not installed or is
-  unavailable. It never replaces the normal specialist roster.
-- A confirmed unsupported capability is emitted as a structured `NO_RIGHT_FIT`
-  record.
-- The record is reviewed in a post-work popup/flow, then optionally routed to
-  `Aro · GitHub Issues and Projects Specialist`.
-- Missing-agent reports are filed only in
-  `UtopikPrompt/aro-agents-for-copilot`, after explicit review and approval.
-- Reports use privacy-safe redaction and stable deduplication keys; secrets,
-  personal data, full prompts, source diffs, and unrelated logs are excluded,
-  and duplicate issues are not created.
-- Aro Management exposes the post-work review as a Requests page and in Routing
-  Insights, with review, edit, suppress, defer, and explicit issue-draft
-  routing states. The management UI never creates or submits an issue silently.
+To request a new specialist agent or an improvement to an existing one, open
+an issue using the [Agent Request template](.github/ISSUE_TEMPLATE/agent-request.yml).
+Describe the task the agent should support, the proposed scope, and the
+expected outcome. Include any tools the agent would need, and leave out
+sensitive information.
 
 ## Installation
 

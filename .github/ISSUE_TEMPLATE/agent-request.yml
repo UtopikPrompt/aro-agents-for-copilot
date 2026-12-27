@@ -1,6 +1,6 @@
 name: Agent Request
-description: Request a missing or improved Aro agent
-title: "[NO_RIGHT_FIT] "
+description: Request a missing or improved agent
+title: "[Agent Request] "
 labels:
   - agent-request
 body:
