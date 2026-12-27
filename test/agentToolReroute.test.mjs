@@ -18,7 +18,7 @@ const webResearcherAgent = fs.readFileSync(
   "utf8",
 );
 
-test("every plugin worker reroutes missing tools to Aro", () => {
+test("every plugin worker reroutes missing tools to its caller", () => {
   for (const agentPath of agentPaths) {
     const source = fs.readFileSync(agentPath, "utf8");
     assert.match(source, /## Missing Tool Handoff/, `${agentPath} is missing the handoff contract`);
@@ -29,8 +29,8 @@ test("every plugin worker reroutes missing tools to Aro", () => {
     );
     assert.match(
       source,
-      /`REROUTE: missing tool=\[tool-name\], partial evidence=\[evidence-summary\]` to Aro/,
-      `${agentPath} is missing the structured reroute payload`,
+      /`REROUTE: missing tool=\[tool-name\], partial evidence=\[evidence-summary\]` directly to the caller/,
+      `${agentPath} is missing the structured caller reroute payload`,
     );
     assert.match(
       source,
@@ -43,8 +43,8 @@ test("every plugin worker reroutes missing tools to Aro", () => {
 test("AzureDevOpsSpecialist returns reroute request for missing tools", () => {
   const normalizedAgent = azureDevOpsAgent.replace(/\s+/g, " ");
   assert.match(
-    azureDevOpsAgent,
-    /If a required `ado-remote-mcp` tool is absent during execution, return a structured reroute request to Aro/,
+    normalizedAgent,
+    /If a required `ado-remote-mcp` tool is absent during execution, return a structured reroute request to the caller/,
   );
   assert.match(
     azureDevOpsAgent,
@@ -64,7 +64,7 @@ test("WebResearcher returns reroute request for missing tools", () => {
   const normalizedAgent = webResearcherAgent.replace(/\s+/g, " ");
   assert.match(
     normalizedAgent,
-    /If a required tool is absent during execution, return a structured reroute request to Aro/,
+    /If a required tool is absent during execution, return a structured reroute request to the caller/,
   );
   assert.match(
     webResearcherAgent,
@@ -72,10 +72,14 @@ test("WebResearcher returns reroute request for missing tools", () => {
   );
   assert.match(
     normalizedAgent,
-    /Do not return BLOCKED for missing tools that could be available in another exposed agent/,
+    /Report the missing tool and partial evidence directly to the caller as an explicit limitation/,
   );
-  assert.doesNotMatch(
-    webResearcherAgent,
-    /mark search-dependent work BLOCKED with that missing capability/,
+  assert.match(
+    normalizedAgent,
+    /Missing runtime tools or an unreachable service are blockers, not permission to use shell commands/,
+  );
+  assert.match(
+    normalizedAgent,
+    /If no SearXNG search tool is exposed, return a structured reroute request to the caller for the missing tool/,
   );
 });

@@ -14,48 +14,61 @@ const agentPaths = fs.readdirSync(agentDirectory)
   .filter((entry) => entry.endsWith(".agent.md"))
   .filter((entry) => !/^Aro(?:Judge)?\.agent\.md$/i.test(entry))
   .map((entry) => path.join(agentDirectory, entry));
+const modelPolicyDomains = new Set([
+  "Product",
+  "Experience",
+  "Architecture",
+  "Code",
+  "Infrastructure",
+  "Data",
+  "AI",
+  "Security",
+  "Research",
+  "Content",
+  "Coordination",
+]);
 const expectedWorkerNames = {
-  AgentOptimizer: "Aro · Agent Optimizer",
-  ArchitectureExpert: "Aro · Architecture Expert",
-  ArchitectureRecordsSpecialist: "Aro · Architecture Records Specialist",
-  AzureDevOpsSpecialist: "Aro · Azure DevOps Specialist",
-  BackendApiSpecialist: "Aro · Backend/API Specialist",
-  BrainstormingPartner: "Aro · Brainstorming Partner",
-  BusinessKnowledgeExpert: "Aro · Business Knowledge Expert",
-  CIDiagnosticsSpecialist: "Aro · CI Diagnostics Specialist",
-  CloudDeploymentSpecialist: "Aro · Cloud Deployment Specialist",
-  ComfyUICustomNodeSpecialist: "Aro · ComfyUI Custom Node Specialist",
-  ContextAndSchemaAuditor: "Aro · Context and Schema Auditor",
-  ContextSummarizer: "Aro · Context Summarizer",
-  DatabaseAndORMSpecialist: "Aro · Database and ORM Specialist",
-  DesignSystemSpecialist: "Aro · Design System Specialist",
-  DevelopmentContainerSpecialist: "Aro · Development Container Specialist",
-  DocumentationSpecialist: "Aro · Documentation Specialist",
-  FrameworkDiagnosticsSpecialist: "Aro · Framework Diagnostics Specialist",
-  GeneralCodingSpecialist: "Aro · General Coding Specialist",
-  GitAndPullRequestSpecialist: "Aro · Git and Pull Request Specialist",
-  GitHubIssuesAndProjectsSpecialist: "Aro · GitHub Issues and Projects Specialist",
-  InfrastructureAsCodeSpecialist: "Aro · Infrastructure as Code Specialist",
-  KubernetesSpecialist: "Aro · Kubernetes Specialist",
-  LocalLLMInferenceSpecialist: "Aro · Local LLM Inference Specialist",
-  MCPServerGenerator: "Aro · MCP Server Generator",
-  UIMockupAndWireframeSpecialist: "Aro · UI Mockup and Wireframe Specialist",
-  MonorepoManager: "Aro · Monorepo Manager",
-  PolyglotBuildSpecialist: "Aro · Polyglot Build Specialist",
-  NextJsSpecialist: "Aro · Next.js Specialist",
-  ObservabilitySpecialist: "Aro · Observability Specialist",
-  OfficeDocumentGenerator: "Aro · Office Document Generator",
-  PerformanceProfiler: "Aro · Performance Profiler",
-  ProductModernizationExpert: "Aro · Product Modernization Expert",
-  ProjectAssessmentExpert: "Aro · Project Assessment Expert",
-  SpecificationAndCodeReviewer: "Aro · Specification and Code Reviewer",
-  ReactAndViteSpecialist: "Aro · React and Vite Specialist",
-  SystemRebuildAssessmentLead: "Aro · System Rebuild Assessment Lead",
-  ReleaseManager: "Aro · Release Manager",
-  SecurityAndIdentitySpecialist: "Aro · Security and Identity Specialist",
-  TestInfrastructureSpecialist: "Aro · Test Infrastructure Specialist",
-  WebResearcher: "Aro · Web Researcher",
-  DiagramSpecialist: "Aro · Diagram Specialist",
+  AgentOptimizer: "Agent Optimizer",
+  ArchitectureExpert: "Architecture Expert",
+  ArchitectureRecordsSpecialist: "Architecture Records Specialist",
+  AzureDevOpsSpecialist: "Azure DevOps Specialist",
+  BackendApiSpecialist: "Backend/API Specialist",
+  BrainstormingPartner: "Brainstorming Partner",
+  BusinessKnowledgeExpert: "Business Knowledge Expert",
+  CIDiagnosticsSpecialist: "CI Diagnostics Specialist",
+  CloudDeploymentSpecialist: "Cloud Deployment Specialist",
+  ComfyUICustomNodeSpecialist: "ComfyUI Custom Node Specialist",
+  ContextAndSchemaAuditor: "Context and Schema Auditor",
+  ContextSummarizer: "Context Summarizer",
+  DatabaseAndORMSpecialist: "Database and ORM Specialist",
+  DesignSystemSpecialist: "Design System Specialist",
+  DevelopmentContainerSpecialist: "Development Container Specialist",
+  DocumentationSpecialist: "Documentation Specialist",
+  FrameworkDiagnosticsSpecialist: "Framework Diagnostics Specialist",
+  GeneralCodingSpecialist: "General Coding Specialist",
+  GitAndPullRequestSpecialist: "Git and Pull Request Specialist",
+  GitHubIssuesAndProjectsSpecialist: "GitHub Issues and Projects Specialist",
+  InfrastructureAsCodeSpecialist: "Infrastructure as Code Specialist",
+  KubernetesSpecialist: "Kubernetes Specialist",
+  LocalLLMInferenceSpecialist: "Local LLM Inference Specialist",
+  MCPServerGenerator: "MCP Server Generator",
+  UIMockupAndWireframeSpecialist: "UI Mockup and Wireframe Specialist",
+  MonorepoManager: "Monorepo Manager",
+  PolyglotBuildSpecialist: "Polyglot Build Specialist",
+  NextJsSpecialist: "Next.js Specialist",
+  ObservabilitySpecialist: "Observability Specialist",
+  OfficeDocumentGenerator: "Office Document Generator",
+  PerformanceProfiler: "Performance Profiler",
+  ProductModernizationExpert: "Product Modernization Expert",
+  ProjectAssessmentExpert: "Project Assessment Expert",
+  SpecificationAndCodeReviewer: "Specification and Code Reviewer",
+  ReactAndViteSpecialist: "React and Vite Specialist",
+  SystemRebuildAssessmentLead: "System Rebuild Assessment Lead",
+  ReleaseManager: "Release Manager",
+  SecurityAndIdentitySpecialist: "Security and Identity Specialist",
+  TestInfrastructureSpecialist: "Test Infrastructure Specialist",
+  WebResearcher: "Web Researcher",
+  DiagramSpecialist: "Diagram Specialist",
 };
 
 test("every plugin agent exists", () => {
@@ -96,7 +109,7 @@ test("worker display names are unique and do not use category prefixes", () => {
   assert.equal(new Set(names).size, names.length, "Agent display names must be unique");
 });
 
-test("workers declare their tools and preserve intentional empty inventories", () => {
+test("workers declare Copilot frontmatter, tools, and model policy domains", () => {
   const toolsByWorker = new Map();
 
   for (const agentPath of agentPaths) {
@@ -105,6 +118,15 @@ test("workers declare their tools and preserve intentional empty inventories", (
     const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1];
     assert.ok(frontmatter, `Missing frontmatter in ${agentPath}`);
     assert.ok(/^description:\s*(?:.|[\r\n]\s+)+$/m.test(frontmatter), `Missing description in ${agentPath}`);
+    assert.match(frontmatter, /^target:\s*github-copilot\s*$/m, `Missing Copilot target in ${agentPath}`);
+    assert.match(frontmatter, /^user-invocable:\s*false\s*$/m, `Worker must not be user-invocable: ${agentPath}`);
+    assert.match(frontmatter, /^disable-model-invocation:\s*false\s*$/m, `Worker must allow delegation: ${agentPath}`);
+
+    const modelPolicyDomain = frontmatter.match(/^modelPolicyDomain:\s*(\S+)\s*$/m)?.[1];
+    assert.ok(
+      modelPolicyDomains.has(modelPolicyDomain),
+      `Missing or invalid modelPolicyDomain in ${agentPath}: ${modelPolicyDomain}`,
+    );
 
     const toolsDeclaration = frontmatter.match(/^tools:\s*\[(.*?)\]\s*$/m)?.[1];
     assert.ok(toolsDeclaration !== undefined, `Missing tools declaration in ${agentPath}`);
@@ -230,43 +252,24 @@ test("every worker safely reassesses unexpected worktree changes", () => {
   }
 });
 
-test("core workers enforce the prior-art invariant", () => {
-  const coreAgents = [
-    "AgentOptimizer",
-    "ArchitectureExpert", 
-    "ArchitectureRecordsSpecialist",
-    "AzureDevOpsSpecialist",
-    "BackendApiSpecialist",
-    "BrainstormingPartner",
-    "BusinessKnowledgeExpert",
-    "CIDiagnosticsSpecialist",
-    "CloudDeploymentSpecialist",
-    "ComfyUICustomNodeSpecialist",
-    "ContextAndSchemaAuditor",
-    "ContextSummarizer",
-    "DatabaseAndORMSpecialist"
-  ];
-  
-  for (const agentName of coreAgents) {
-    const agentPath = path.join(agentDirectory, `${agentName}.agent.md`);
-    if (fs.existsSync(agentPath)) {
-      const source = fs.readFileSync(agentPath, "utf8");
-      assert.match(
-        source,
-        /Before implementing any non-trivial change, Aro and every dispatched worker must check whether a similar capability or pattern already exists in the project/,
-        `Missing prior-art invariant in ${agentName}`,
-      );
-      assert.match(
-        source,
-        /follow the repository-native implementation where appropriate/,
-        `Missing repository-native guidance in ${agentName}`,
-      );
-      assert.match(
-        source,
-        /Aro and every dispatched worker must include prior-art checks in their workflow/,
-        `Missing Aro/dispatched worker enforcement in ${agentName}`,
-      );
-    }
+test("every worker enforces the caller-neutral prior-art invariant", () => {
+  for (const agentPath of agentPaths) {
+    const source = fs.readFileSync(agentPath, "utf8");
+    assert.match(
+      source,
+      /Before implementing any non-trivial change, the agent must check whether a similar capability or pattern already exists in the project/,
+      `Missing prior-art invariant in ${agentPath}`,
+    );
+    assert.match(
+      source,
+      /follow the repository-native implementation where appropriate/,
+      `Missing repository-native guidance in ${agentPath}`,
+    );
+    assert.match(
+      source,
+      /The agent must include prior-art checks in its workflow/,
+      `Missing agent workflow enforcement in ${agentPath}`,
+    );
   }
 });
 

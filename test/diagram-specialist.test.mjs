@@ -8,7 +8,7 @@ const source = fs.readFileSync(
 );
 
 test("DiagramSpecialist declares executable tools and delivery contracts", () => {
-  assert.match(source, /^name:\s*"Aro · Diagram Specialist"$/m);
+  assert.match(source, /^name:\s*"Diagram Specialist"$/m);
   assert.match(source, /^tools:\s*\[execute, read, edit, search, todo, 'D2\/\*'\]$/m);
   assert.match(source, /## Missing Tool Handoff/);
   assert.match(source, /## Existing Edit Protection/);
